@@ -1,0 +1,4421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>TECHNOVA — The Technology Encyclopedia</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+--teal:#3fb8ad;
+--teal2:#8de1d8;
+--deep:#031011;
+--panel:#081b1d;
+--panel2:#0d282a;
+--cream:#edf7f5;
+--muted:#9fb5b3;
+--gold:#d6c77a;
+--border:rgba(63,184,173,.28);
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Georgia,"Times New Roman",serif;
+background:#02090a;
+color:var(--cream);
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-10;
+
+background:
+linear-gradient(
+rgba(2,10,11,.78),
+rgba(1,7,8,.97)
+),
+url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=90")
+center/cover fixed;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-9;
+pointer-events:none;
+
+background:
+radial-gradient(
+circle at 15% 20%,
+rgba(50,190,175,.13),
+transparent 28%
+),
+radial-gradient(
+circle at 85% 75%,
+rgba(80,170,160,.09),
+transparent 30%
+);
+}
+
+/* ==========================================================
+NAVIGATION
+========================================================== */
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+
+min-height:70px;
+padding:13px 5%;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+
+background:rgba(3,12,13,.96);
+border-bottom:1px solid var(--border);
+
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+letter-spacing:5px;
+color:var(--teal2);
+white-space:nowrap;
+}
+
+.logo small{
+display:block;
+font-size:8px;
+letter-spacing:4px;
+color:#789391;
+margin-top:4px;
+}
+
+.navlinks{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+button{
+font-family:inherit;
+}
+
+.navbtn,
+.smallbtn{
+border:1px solid var(--border);
+background:#102728dd;
+color:#edf7f5;
+
+padding:9px 14px;
+border-radius:22px;
+
+cursor:pointer;
+transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+background:rgba(63,184,173,.14);
+border-color:#8de1d899;
+transform:translateY(-2px);
+}
+
+.tealbtn{
+border:0;
+
+background:
+linear-gradient(
+135deg,
+#247f78,
+#75d4c9
+);
+
+color:#03100f;
+
+padding:12px 20px;
+border-radius:25px;
+
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+}
+
+.tealbtn:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:0 8px 30px #3fb8ad55;
+}
+
+/* ==========================================================
+HERO
+========================================================== */
+
+.hero{
+min-height:78vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+padding:80px 6%;
+}
+
+.hero-inner{
+max-width:1100px;
+}
+
+.eyebrow{
+color:var(--teal2);
+letter-spacing:6px;
+font-size:12px;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+
+.hero-icons{
+font-size:29px;
+letter-spacing:13px;
+margin:25px 0;
+
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+.hero h1{
+font-size:clamp(65px,11vw,145px);
+line-height:.82;
+
+color:#f1faf8;
+
+text-shadow:
+0 12px 60px #000;
+}
+
+.hero h1 span{
+color:var(--teal2);
+}
+
+.hero p{
+max-width:850px;
+
+margin:35px auto;
+
+font-size:19px;
+line-height:1.8;
+
+color:#bfd0cd;
+}
+
+/* ==========================================================
+SEARCH
+========================================================== */
+
+.searchwrap{
+width:min(1100px,92%);
+margin:-30px auto 60px;
+
+position:relative;
+z-index:10;
+}
+
+.searchbox{
+display:flex;
+
+padding:8px;
+
+background:rgba(5,18,19,.97);
+
+border:1px solid var(--border);
+border-radius:16px;
+
+box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+flex:1;
+min-width:0;
+
+background:transparent;
+border:0;
+outline:0;
+
+color:white;
+
+font-family:inherit;
+font-size:17px;
+
+padding:15px;
+}
+
+.searchbox button{
+border:0;
+
+background:var(--teal2);
+color:#03100f;
+
+border-radius:10px;
+
+padding:0 25px;
+
+font-weight:bold;
+
+cursor:pointer;
+}
+
+.status{
+min-height:22px;
+
+text-align:center;
+
+color:#91aaa7;
+
+padding:13px;
+}
+
+/* ==========================================================
+SECTIONS
+========================================================== */
+
+.section{
+width:min(1250px,92%);
+margin:95px auto;
+}
+
+.heading{
+text-align:center;
+margin-bottom:38px;
+}
+
+.heading small{
+color:var(--teal2);
+
+letter-spacing:4px;
+text-transform:uppercase;
+
+font-size:11px;
+}
+
+.heading h2{
+font-size:43px;
+margin-top:8px;
+}
+
+.heading p{
+max-width:750px;
+
+margin:12px auto;
+
+color:#91a4a2;
+
+line-height:1.7;
+}
+
+/* ==========================================================
+CATEGORY GRID
+========================================================== */
+
+.grid{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(230px,1fr));
+
+gap:18px;
+}
+
+.category{
+min-height:205px;
+
+border:1px solid var(--border);
+border-radius:16px;
+
+overflow:hidden;
+
+padding:25px;
+
+cursor:pointer;
+
+position:relative;
+
+background:
+linear-gradient(
+145deg,
+rgba(4,17,18,.58),
+rgba(3,9,10,.96)
+),
+var(--bg) center/cover;
+
+transition:.3s;
+}
+
+.category:hover{
+transform:translateY(-8px);
+
+border-color:#8de1d899;
+
+box-shadow:0 20px 50px #000a;
+}
+
+.category .emoji{
+font-size:38px;
+margin-bottom:18px;
+}
+
+.category h3{
+font-size:20px;
+color:var(--teal2);
+}
+
+.category p{
+font-size:13px;
+
+line-height:1.55;
+
+color:#aabebb;
+
+margin-top:8px;
+}
+
+/* ==========================================================
+FEATURED TOPICS
+========================================================== */
+
+.topicgrid{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(245px,1fr));
+
+gap:20px;
+}
+
+.topic{
+background:rgba(6,20,21,.96);
+
+border:1px solid rgba(63,184,173,.2);
+
+border-radius:15px;
+
+overflow:hidden;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.topic:hover{
+transform:translateY(-7px);
+
+border-color:#8de1d899;
+
+box-shadow:0 18px 45px #000a;
+}
+
+.topic img{
+width:100%;
+height:175px;
+
+object-fit:cover;
+
+display:block;
+
+background:#102728;
+}
+
+.topicbody{
+padding:18px;
+}
+
+.topicbody h3{
+color:var(--teal2);
+
+margin-bottom:8px;
+
+font-size:19px;
+}
+
+.topicbody p{
+color:#aebfbc;
+
+font-size:13px;
+
+line-height:1.6;
+}
+
+/* ==========================================================
+TECHNOLOGY IN INDIA
+========================================================== */
+
+.explorer{
+background:
+
+linear-gradient(
+rgba(5,25,26,.80),
+rgba(5,17,18,.96)
+),
+
+url("https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1800&q=85")
+
+center/cover;
+
+border:1px solid var(--border);
+
+border-radius:20px;
+
+padding:50px;
+
+text-align:center;
+}
+
+.explorer h2{
+font-size:42px;
+
+color:var(--teal2);
+
+margin:12px 0;
+}
+
+.explorer p{
+color:#aebfbc;
+
+max-width:750px;
+
+margin:0 auto 25px;
+
+line-height:1.8;
+}
+
+/* ==========================================================
+FACTS
+========================================================== */
+
+.factstrip{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(180px,1fr));
+
+gap:12px;
+}
+
+.factbox{
+padding:22px;
+
+border-radius:13px;
+
+background:
+linear-gradient(
+rgba(5,20,21,.78),
+rgba(5,16,17,.96)
+),
+var(--bg) center/cover;
+
+border:1px solid var(--border);
+
+text-align:center;
+}
+
+.factbox b{
+font-size:27px;
+
+display:block;
+
+color:var(--teal2);
+}
+
+.factbox span{
+font-size:12px;
+
+color:#a9b8b6;
+
+line-height:1.5;
+}
+
+/* ==========================================================
+RABBIT HOLES
+========================================================== */
+
+.rabbit{
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+}
+
+.rabbit-card{
+min-height:250px;
+
+padding:30px;
+
+border-radius:18px;
+
+border:1px solid var(--border);
+
+background:
+linear-gradient(
+145deg,
+rgba(5,18,19,.55),
+rgba(4,10,11,.96)
+),
+var(--bg) center/cover;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.rabbit-card:hover{
+transform:scale(1.015);
+}
+
+.rabbit-card h3{
+font-size:27px;
+
+color:var(--teal2);
+
+margin-bottom:12px;
+}
+
+.rabbit-card p{
+color:#b4c2c0;
+
+line-height:1.7;
+}
+
+/* ==========================================================
+QUIZ
+========================================================== */
+
+.quiz{
+max-width:850px;
+
+margin:auto;
+
+padding:35px;
+
+border-radius:18px;
+
+background:rgba(6,20,21,.95);
+
+border:1px solid var(--border);
+
+text-align:center;
+}
+
+.quiz-image{
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+margin-bottom:25px;
+}
+
+.quiz h3{
+font-size:27px;
+
+color:var(--teal2);
+
+margin-bottom:22px;
+}
+
+.quiz-options{
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:12px;
+}
+
+.quiz-option{
+padding:14px;
+
+background:#122d2e;
+
+border:1px solid #ffffff12;
+
+border-radius:10px;
+
+color:#eee;
+
+cursor:pointer;
+
+transition:.2s;
+}
+
+.quiz-option:hover{
+background:#205354;
+
+border-color:var(--teal2);
+}
+
+.quiz-score{
+margin-top:20px;
+
+color:var(--teal2);
+}
+
+/* ==========================================================
+SAVED
+========================================================== */
+
+.favorites{
+display:flex;
+
+justify-content:center;
+
+gap:12px;
+
+flex-wrap:wrap;
+}
+
+.saved-item{
+display:flex;
+
+align-items:center;
+
+gap:6px;
+}
+
+.favorite{
+padding:10px 16px;
+
+border-radius:20px;
+
+border:1px solid var(--border);
+
+background:#122b2c;
+
+color:#ddd;
+
+cursor:pointer;
+}
+
+.unsave-btn{
+background:rgba(90,30,30,.75);
+
+border:1px solid rgba(220,100,100,.35);
+
+color:#ffd4d4;
+
+padding:9px 13px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.25s;
+}
+
+.unsave-btn:hover{
+background:rgba(150,45,45,.8);
+
+transform:translateY(-2px);
+}
+
+/* ==========================================================
+MODAL
+========================================================== */
+
+.modal{
+display:none;
+
+position:fixed;
+
+inset:0;
+
+z-index:500;
+
+background:#000d;
+
+backdrop-filter:blur(9px);
+
+padding:20px;
+
+align-items:center;
+
+justify-content:center;
+}
+
+.modal.show{
+display:flex;
+}
+
+.modalbox{
+width:min(1100px,97vw);
+
+max-height:93vh;
+
+overflow-y:auto;
+
+background:
+
+linear-gradient(
+rgba(5,19,20,.97),
+rgba(4,13,14,.99)
+),
+
+url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80")
+
+center/cover;
+
+border:1px solid var(--border);
+
+border-radius:20px;
+
+box-shadow:0 30px 100px #000;
+
+position:relative;
+}
+
+.close{
+position:absolute;
+
+right:18px;
+top:17px;
+
+z-index:10;
+
+width:42px;
+height:42px;
+
+border-radius:50%;
+
+background:#061516dd;
+
+border:1px solid var(--border);
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+}
+
+.modaltop{
+display:grid;
+
+grid-template-columns:42% 58%;
+
+min-height:350px;
+}
+
+.modalimg{
+width:100%;
+
+height:100%;
+
+min-height:350px;
+
+object-fit:cover;
+
+background:#102728;
+}
+
+.modalintro{
+padding:45px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+}
+
+.tag{
+color:var(--teal2);
+
+letter-spacing:4px;
+
+font-size:11px;
+
+text-transform:uppercase;
+}
+
+.modalintro h2{
+font-size:46px;
+
+color:var(--teal2);
+
+margin:13px 0;
+}
+
+.description{
+color:#aebfbc;
+
+font-size:16px;
+
+line-height:1.6;
+}
+
+.modalbody{
+padding:35px 45px 50px;
+}
+
+.infoblock{
+margin-bottom:35px;
+}
+
+.infoblock h3{
+color:var(--teal2);
+
+font-size:24px;
+
+padding-bottom:9px;
+
+border-bottom:1px solid #3fb8ad22;
+
+margin-bottom:14px;
+}
+
+.infoblock p{
+font-size:16px;
+
+line-height:1.9;
+
+color:#d0d9d7;
+}
+
+.facts{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(170px,1fr));
+
+gap:12px;
+
+margin-bottom:35px;
+}
+
+.fact{
+padding:17px;
+
+background:#ffffff06;
+
+border:1px solid #3fb8ad1c;
+
+border-radius:10px;
+}
+
+.fact strong{
+display:block;
+
+font-size:11px;
+
+letter-spacing:1px;
+
+color:var(--teal2);
+
+text-transform:uppercase;
+
+margin-bottom:6px;
+}
+
+.fact span{
+color:#ddd;
+}
+
+.related{
+display:flex;
+
+flex-wrap:wrap;
+
+gap:9px;
+}
+
+.related button{
+padding:9px 13px;
+
+border-radius:20px;
+
+border:1px solid var(--border);
+
+background:#102829;
+
+color:#dce8e6;
+
+cursor:pointer;
+}
+
+.actions{
+display:flex;
+
+flex-wrap:wrap;
+
+gap:10px;
+}
+
+/* ==========================================================
+LOADER
+========================================================== */
+
+.loader{
+padding:70px;
+
+text-align:center;
+
+color:var(--teal2);
+}
+
+.spinner{
+width:48px;
+
+height:48px;
+
+margin:0 auto 20px;
+
+border:3px solid #ffffff18;
+
+border-top-color:var(--teal2);
+
+border-radius:50%;
+
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+/* ==========================================================
+TOAST
+========================================================== */
+
+.toast{
+position:fixed;
+
+left:50%;
+
+bottom:25px;
+
+transform:translate(-50%,130px);
+
+background:#122c2d;
+
+border:1px solid var(--border);
+
+padding:13px 20px;
+
+border-radius:30px;
+
+z-index:1000;
+
+transition:.3s;
+
+box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{
+transform:translate(-50%,0);
+}
+
+/* ==========================================================
+FOOTER
+========================================================== */
+
+footer{
+padding:65px 7%;
+
+margin-top:100px;
+
+text-align:center;
+
+background:#020708;
+
+border-top:1px solid var(--border);
+}
+
+footer h2{
+font-size:32px;
+
+color:var(--teal2);
+
+letter-spacing:5px;
+}
+
+footer p{
+color:#777f7e;
+
+line-height:1.8;
+
+margin-top:12px;
+}
+
+footer small{
+display:block;
+
+color:#555;
+
+margin-top:20px;
+}
+
+/* ==========================================================
+MOBILE
+========================================================== */
+
+@media(max-width:760px){
+
+nav{
+flex-direction:column;
+
+align-items:flex-start;
+}
+
+.navlinks{
+justify-content:flex-start;
+}
+
+.hero{
+min-height:70vh;
+
+padding-top:50px;
+}
+
+.hero h1{
+font-size:65px;
+}
+
+.searchbox{
+flex-direction:column;
+}
+
+.searchbox button{
+height:48px;
+}
+
+.rabbit{
+grid-template-columns:1fr;
+}
+
+.quiz-options{
+grid-template-columns:1fr;
+}
+
+.modaltop{
+grid-template-columns:1fr;
+}
+
+.modalimg{
+min-height:250px;
+
+max-height:350px;
+}
+
+.modalintro,
+.modalbody{
+padding:25px;
+}
+
+.modalintro h2{
+font-size:35px;
+}
+
+.saved-item{
+width:100%;
+
+justify-content:center;
+}
+
+.explorer{
+padding:30px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================================
+NAVIGATION
+========================================================== -->
+
+<nav>
+
+<div class="logo">
+
+TECHNOVA
+
+<small>
+THE TECHNOLOGY ENCYCLOPEDIA
+</small>
+
+</div>
+
+<div class="navlinks">
+
+<button class="navbtn"
+onclick="go('categories')">
+Explore
+</button>
+
+<button class="navbtn"
+onclick="go('topicsSection')">
+Topics
+</button>
+
+<button class="navbtn"
+onclick="go('quiz')">
+Quiz
+</button>
+
+<button class="navbtn"
+onclick="randomTopic()">
+🎲 Surprise Me
+</button>
+
+<button class="navbtn"
+onclick="showFavorites()">
+❤️ Saved
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- ==========================================================
+HERO
+========================================================== -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+Machines • Code • Intelligence • Innovation
+</div>
+
+<div class="hero-icons">
+💻 🤖 🧬 ⚡ 🛰️ 🔬
+</div>
+
+<h1>
+THE<br>
+<span>TECHNOLOGY OF TOMORROW.</span>
+</h1>
+
+<p>
+How does a computer think?
+How does the internet connect the world?
+How do robots perceive their surroundings?
+How does artificial intelligence learn?
+How are medicines engineered?
+How do satellites explore space?
+
+Explore technology from hardware and software
+to artificial intelligence, biotechnology,
+robotics, cybersecurity, quantum computing
+and the technologies shaping our future.
+</p>
+
+<button class="tealbtn"
+onclick="go('categories')">
+EXPLORE TECHNOLOGY ↓
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+SEARCH
+========================================================== -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search anything... AI, robotics, quantum computing, DNA, cybersecurity..."
+onkeydown="if(event.key==='Enter')search()">
+
+<button onclick="search()">
+SEARCH
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+</section>
+
+
+<!-- ==========================================================
+CATEGORIES
+========================================================== -->
+
+<section class="section" id="categories">
+
+<div class="heading">
+
+<small>
+Choose your rabbit hole
+</small>
+
+<h2>
+Explore Technology
+</h2>
+
+<p>
+Technology spans everything from physical machines
+and computer programs to biological engineering,
+artificial intelligence, space exploration
+and the infrastructure connecting modern society.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<!-- HARDWARE -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1591405351990-4726e331f141?auto=format&fit=crop&w=900&q=80')"
+onclick="category('hardware')">
+
+<div class="emoji">🖥️</div>
+
+<h3>
+Computer Hardware
+</h3>
+
+<p>
+Processors, memory, storage, motherboards,
+GPUs, sensors and computer architecture.
+</p>
+
+</div>
+
+
+<!-- SOFTWARE -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80')"
+onclick="category('software')">
+
+<div class="emoji">💻</div>
+
+<h3>
+Software & Programming
+</h3>
+
+<p>
+Programming languages, operating systems,
+applications, algorithms and software engineering.
+</p>
+
+</div>
+
+
+<!-- AI -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80')"
+onclick="category('ai')">
+
+<div class="emoji">🧠</div>
+
+<h3>
+Artificial Intelligence
+</h3>
+
+<p>
+Machine learning, neural networks, deep learning,
+generative AI, computer vision and NLP.
+</p>
+
+</div>
+
+
+<!-- ROBOTICS -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80')"
+onclick="category('robotics')">
+
+<div class="emoji">🤖</div>
+
+<h3>
+Robotics
+</h3>
+
+<p>
+Industrial robots, autonomous systems,
+sensors, actuators, control and humanoids.
+</p>
+
+</div>
+
+
+<!-- CYBERSECURITY -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80')"
+onclick="category('cybersecurity')">
+
+<div class="emoji">🔐</div>
+
+<h3>
+Cybersecurity
+</h3>
+
+<p>
+Encryption, authentication, network security,
+privacy, vulnerabilities and digital defense.
+</p>
+
+</div>
+
+
+<!-- NETWORKING -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80')"
+onclick="category('networking')">
+
+<div class="emoji">🌐</div>
+
+<h3>
+Networks & Internet
+</h3>
+
+<p>
+Internet protocols, routing, wireless networks,
+data communication and the web.
+</p>
+
+</div>
+
+
+<!-- DATABASE -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80')"
+onclick="category('databases')">
+
+<div class="emoji">🗄️</div>
+
+<h3>
+Databases
+</h3>
+
+<p>
+Data storage, SQL, NoSQL, database systems,
+transactions, indexing and information management.
+</p>
+
+</div>
+
+
+<!-- CLOUD -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80')"
+onclick="category('cloud')">
+
+<div class="emoji">☁️</div>
+
+<h3>
+Cloud Computing
+</h3>
+
+<p>
+Virtual machines, distributed systems,
+cloud platforms, containers and serverless computing.
+</p>
+
+</div>
+
+
+<!-- BIOTECH -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80')"
+onclick="category('biotechnology')">
+
+<div class="emoji">🧬</div>
+
+<h3>
+Biotechnology
+</h3>
+
+<p>
+Genetic engineering, CRISPR, bioinformatics,
+synthetic biology and biomedical technology.
+</p>
+
+</div>
+
+
+<!-- NANOTECH -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&q=80')"
+onclick="category('nanotechnology')">
+
+<div class="emoji">🔬</div>
+
+<h3>
+Nanotechnology
+</h3>
+
+<p>
+Materials and devices engineered at the nanoscale,
+nanomedicine and molecular technologies.
+</p>
+
+</div>
+
+
+<!-- SPACE -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80')"
+onclick="category('space')">
+
+<div class="emoji">🚀</div>
+
+<h3>
+Space Technology
+</h3>
+
+<p>
+Satellites, rockets, propulsion, navigation,
+space stations and planetary exploration.
+</p>
+
+</div>
+
+
+<!-- QUANTUM -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80')"
+onclick="category('quantum')">
+
+<div class="emoji">⚛️</div>
+
+<h3>
+Quantum Technology
+</h3>
+
+<p>
+Quantum computers, qubits, quantum communication,
+sensing and emerging quantum applications.
+</p>
+
+</div>
+
+
+<!-- MEDICAL -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80')"
+onclick="category('medical')">
+
+<div class="emoji">🏥</div>
+
+<h3>
+Medical Technology
+</h3>
+
+<p>
+Medical imaging, prosthetics, diagnostics,
+wearables and healthcare engineering.
+</p>
+
+</div>
+
+
+<!-- ENERGY -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=80')"
+onclick="category('energy')">
+
+<div class="emoji">⚡</div>
+
+<h3>
+Energy Technology
+</h3>
+
+<p>
+Solar power, batteries, nuclear energy,
+smart grids and energy storage.
+</p>
+
+</div>
+
+
+<!-- TRANSPORT -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=900&q=80')"
+onclick="category('transport')">
+
+<div class="emoji">🚄</div>
+
+<h3>
+Transportation Technology
+</h3>
+
+<p>
+Electric vehicles, autonomous vehicles,
+high-speed transport, aviation and navigation.
+</p>
+
+</div>
+
+
+<!-- AGRITECH -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80')"
+onclick="category('agritech')">
+
+<div class="emoji">🌱</div>
+
+<h3>
+Agricultural Technology
+</h3>
+
+<p>
+Precision farming, drones, smart irrigation,
+biotechnology and automated agriculture.
+</p>
+
+</div>
+
+
+<!-- ELECTRONICS -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80')"
+onclick="category('electronics')">
+
+<div class="emoji">🔌</div>
+
+<h3>
+Electronics
+</h3>
+
+<p>
+Circuits, semiconductors, transistors,
+microcontrollers and embedded systems.
+</p>
+
+</div>
+
+
+<!-- AR VR -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1592478411213-6153e4ebc696?auto=format&fit=crop&w=900&q=80')"
+onclick="category('arvr')">
+
+<div class="emoji">🥽</div>
+
+<h3>
+AR, VR & XR
+</h3>
+
+<p>
+Augmented reality, virtual reality,
+mixed reality and immersive interfaces.
+</p>
+
+</div>
+
+
+<!-- COMMUNICATION -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80')"
+onclick="category('communication')">
+
+<div class="emoji">📡</div>
+
+<h3>
+Communication Technology
+</h3>
+
+<p>
+Mobile networks, fiber optics, satellites,
+5G, wireless communication and broadcasting.
+</p>
+
+</div>
+
+
+<!-- MATERIALS -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80')"
+onclick="category('materials')">
+
+<div class="emoji">🧱</div>
+
+<h3>
+Materials Technology
+</h3>
+
+<p>
+Advanced materials, composites, ceramics,
+metals, polymers and smart materials.
+</p>
+
+</div>
+
+
+<!-- INDIA -->
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=900&q=80')"
+onclick="category('india')">
+
+<div class="emoji">🇮🇳</div>
+
+<h3>
+Technology in India
+</h3>
+
+<p>
+Indian technology, space research,
+IT, biotechnology, startups and innovation.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+INDIA
+========================================================== -->
+
+<section class="section">
+
+<div class="explorer">
+
+<div style="font-size:50px">
+🇮🇳
+</div>
+
+<h2>
+Technology in India
+</h2>
+
+<p>
+Explore India's contributions to computing,
+space technology, biotechnology, telecommunications,
+digital infrastructure, artificial intelligence,
+software and emerging technologies.
+</p>
+
+<button class="tealbtn"
+onclick="category('india')">
+EXPLORE INDIA
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+FACTS
+========================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Technology at a glance
+</small>
+
+<h2>
+Did You Know?
+</h2>
+
+</div>
+
+<div class="factstrip">
+
+<div class="factbox"
+style="--bg:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80')">
+
+<b>
+💻 COMPUTING
+</b>
+
+<span>
+Modern computers perform billions of
+operations every second.
+</span>
+
+</div>
+
+
+<div class="factbox"
+style="--bg:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80')">
+
+<b>
+🤖 ROBOTS
+</b>
+
+<span>
+Robotics combines mechanical engineering,
+electronics, control and computing.
+</span>
+
+</div>
+
+
+<div class="factbox"
+style="--bg:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80')">
+
+<b>
+🧬 BIOTECH
+</b>
+
+<span>
+Biotechnology uses biological systems
+to develop useful products and technologies.
+</span>
+
+</div>
+
+
+<div class="factbox"
+style="--bg:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80')">
+
+<b>
+☁️ CLOUD
+</b>
+
+<span>
+Cloud computing allows computing resources
+to be accessed remotely over networks.
+</span>
+
+</div>
+
+
+<div class="factbox"
+style="--bg:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80')">
+
+<b>
+🚀 SPACE
+</b>
+
+<span>
+Space technology supports communication,
+navigation, science and Earth observation.
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+FEATURED TOPICS
+========================================================== -->
+
+<section class="section" id="topicsSection">
+
+<div class="heading">
+
+<small>
+Begin exploring
+</small>
+
+<h2>
+Featured Technology
+</h2>
+
+<p id="topicDescription">
+Choose a technology field above to discover
+its important concepts.
+</p>
+
+</div>
+
+<div class="topicgrid" id="topics">
+
+<div style="
+grid-column:1/-1;
+text-align:center;
+padding:50px;
+color:#788e8c;
+">
+Choose a category above to load featured topics.
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+RABBIT HOLES
+========================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Follow the connections
+</small>
+
+<h2>
+Technology Rabbit Holes
+</h2>
+
+<p>
+One technological idea almost always leads to another.
+Start somewhere and keep exploring.
+</p>
+
+</div>
+
+<div class="rabbit">
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Artificial intelligence')">
+
+<h3>
+🧠 How does artificial intelligence learn?
+</h3>
+
+<p>
+Follow data → algorithms → machine learning →
+neural networks → deep learning → generative AI.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Robotics')">
+
+<h3>
+🤖 How do robots perceive the world?
+</h3>
+
+<p>
+Follow sensors → perception → control →
+actuators → navigation → autonomous systems.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Biotechnology')">
+
+<h3>
+🧬 How can biology become technology?
+</h3>
+
+<p>
+Follow DNA → genes → genetic engineering →
+CRISPR → synthetic biology → biotechnology.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Quantum computing')">
+
+<h3>
+⚛️ What could quantum computers change?
+</h3>
+
+<p>
+Follow quantum mechanics → qubits →
+superposition → entanglement → quantum algorithms.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+QUIZ
+========================================================== -->
+
+<section class="section" id="quiz">
+
+<div class="heading">
+
+<small>
+Test your brain
+</small>
+
+<h2>
+🧠 Technology Challenge
+</h2>
+
+<p>
+How well do you understand the technologies
+shaping the modern world?
+</p>
+
+</div>
+
+<div class="quiz">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80">
+
+<h3 id="quizQuestion">
+Loading question...
+</h3>
+
+<div
+class="quiz-options"
+id="quizOptions">
+</div>
+
+<div
+class="quiz-score"
+id="quizScore">
+Score: 0
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+SAVED
+========================================================== -->
+
+<section class="section" id="saved">
+
+<div class="heading">
+
+<small>
+Your personal technology library
+</small>
+
+<h2>
+❤️ Saved Topics
+</h2>
+
+<p>
+Save interesting technologies and remove them whenever you want.
+</p>
+
+</div>
+
+<div
+class="favorites"
+id="favorites">
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+FOOTER
+========================================================== -->
+
+<footer>
+
+<h2>
+TECHNOVA
+</h2>
+
+<p>
+Technology is not just about machines.<br>
+It is about turning human ideas into possibilities.
+</p>
+
+<small>
+Topic information and imagery are retrieved dynamically
+from Wikipedia/Wikimedia when available.
+</small>
+
+</footer>
+
+
+<!-- ==========================================================
+MODAL
+========================================================== -->
+
+<div
+class="modal"
+id="modal">
+
+<div class="modalbox">
+
+<button
+class="close"
+onclick="closeModal()">
+×
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching the technology archive...
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+<script>
+
+/* ==========================================================
+ELEMENTS
+========================================================== */
+
+const modal=
+document.getElementById("modal");
+
+const modalContent=
+document.getElementById("modalContent");
+
+
+/* ==========================================================
+CATEGORY DATA
+========================================================== */
+
+/*
+IMPORTANT:
+
+Each featured topic has its OWN thumbnail.
+
+The thumbnail is also used immediately while browsing
+featured topics.
+
+When the topic itself is opened, Wikipedia is queried
+and its actual image is displayed inside the modal.
+*/
+
+const data={
+
+hardware:[
+["CPU","https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80","The central processing unit of a computer."],
+["GPU","https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1000&q=80","Processors designed for massively parallel computation."],
+["RAM","https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=1000&q=80","Short-term computer memory used for active tasks."],
+["Solid-state drive","https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1000&q=80","Fast non-volatile digital storage."],
+["Computer motherboard","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","The main circuit board connecting computer components."],
+["Computer architecture","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","The organization and design of computer systems."]
+],
+
+software:[
+["Operating system","https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1000&q=80","Software that manages computer hardware and applications."],
+["Programming language","https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1000&q=80","Formal languages used to instruct computers."],
+["Algorithm","https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=80","A sequence of steps used to solve a computational problem."],
+["Software engineering","https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80","Systematic methods for designing and maintaining software."],
+["Open-source software","https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1000&q=80","Software whose source code is made available for use and modification."],
+["Web development","https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80","Technology used to build websites and web applications."]
+],
+
+ai:[
+["Artificial intelligence","https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80","The field of creating systems capable of intelligent behavior."],
+["Machine learning","https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80","Algorithms that learn patterns from data."],
+["Artificial neural network","https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80","Computational models inspired by networks of biological neurons."],
+["Deep learning","https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1000&q=80","Machine learning using multi-layer neural networks."],
+["Computer vision","https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80","Technology for interpreting visual information."],
+["Natural language processing","https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=1000&q=80","Technology for processing and understanding human language."],
+["Generative artificial intelligence","https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=1000&q=80","AI systems capable of generating new content."]
+],
+
+robotics:[
+["Robot","https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80","A programmable machine capable of carrying out tasks."],
+["Industrial robot","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80","Robots used for automated industrial operations."],
+["Humanoid robot","https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1000&q=80","A robot designed with a human-like body structure."],
+["Robot arm","https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=1000&q=80","A robotic manipulator used for controlled movement."],
+["Autonomous robot","https://images.unsplash.com/photo-1516192518150-0d8fee5425e5?auto=format&fit=crop&w=1000&q=80","A robot capable of making decisions with limited human control."],
+["Robot perception","https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=1000&q=80","Methods robots use to sense and interpret their surroundings."]
+],
+
+cybersecurity:[
+["Cybersecurity","https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80","Protection of computer systems and networks from threats."],
+["Cryptography","https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1000&q=80","Techniques for securing information through mathematical transformation."],
+["Encryption","https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&w=1000&q=80","Converting information into a protected form."],
+["Firewall","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","A system that controls network traffic according to security rules."],
+["Malware","https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1000&q=80","Malicious software designed to disrupt or compromise systems."],
+["Digital privacy","https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80","Protection and control of personal digital information."]
+],
+
+networking:[
+["Computer network","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","A collection of connected computing devices."],
+["Internet","https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80","A global system of interconnected computer networks."],
+["Router","https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=1000&q=80","A device that forwards data between networks."],
+["Wi-Fi","https://images.unsplash.com/photo-1551703599-6b3e8379aa8d?auto=format&fit=crop&w=1000&q=80","Wireless networking technology."],
+["5G","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","A generation of mobile communication technology."],
+["Fiber-optic communication","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","Communication using light transmitted through optical fibers."]
+],
+
+databases:[
+["Database","https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80","An organized collection of structured information."],
+["SQL","https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=80","A language for managing relational databases."],
+["Relational database","https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1000&q=80","A database organized into tables and relationships."],
+["NoSQL","https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1000&q=80","Database systems designed for flexible data models."],
+["Database index","https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80","A structure that helps databases retrieve information efficiently."],
+["Data warehouse","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","A system designed for large-scale analytical data."]
+],
+
+cloud:[
+["Cloud computing","https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80","Delivery of computing resources over networks."],
+["Virtual machine","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","A software-based computer running inside another system."],
+["Containerization","https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=1000&q=80","Packaging software and dependencies into portable environments."],
+["Serverless computing","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","Cloud computing where infrastructure management is abstracted away."],
+["Cloud storage","https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80","Remote storage accessed through networks."],
+["Distributed computing","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","Computing performed across multiple connected machines."]
+],
+
+biotechnology:[
+["Biotechnology","https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80","Technology based on biological systems and organisms."],
+["Genetic engineering","https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80","Direct modification of an organism's genetic material."],
+["CRISPR","https://images.unsplash.com/photo-1581093458791-9d42e3c7c814?auto=format&fit=crop&w=1000&q=80","A powerful technology for targeted genetic modification."],
+["Synthetic biology","https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80","Designing and constructing biological systems."],
+["Bioinformatics","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","Using computation to analyze biological information."],
+["Gene therapy","https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80","Using genetic material as part of medical treatment."]
+],
+
+nanotechnology:[
+["Nanotechnology","https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80","Technology involving structures at the nanoscale."],
+["Nanomaterials","https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80","Materials engineered at extremely small scales."],
+["Carbon nanotube","https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=80","Cylindrical carbon nanostructures with unusual properties."],
+["Graphene","https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=80","A one-atom-thick sheet of carbon atoms."],
+["Nanomedicine","https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80","Application of nanotechnology in medicine."],
+["Molecular machine","https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80","Machine-like structures operating at molecular scales."]
+],
+
+space:[
+["Rocket","https://images.unsplash.com/photo-1517976547714-720226b864c1?auto=format&fit=crop&w=1000&q=80","A vehicle propelled by rocket engines."],
+["Satellite","https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80","An object placed into orbit around a celestial body."],
+["Space station","https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80","A spacecraft designed for long-term human habitation in orbit."],
+["Space telescope","https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1000&q=80","A telescope operating beyond Earth's atmosphere."],
+["Satellite navigation","https://images.unsplash.com/photo-1470214304380-aadaedcfff1b?auto=format&fit=crop&w=1000&q=80","Technology using satellites to determine position and navigation."],
+["Mars exploration","https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=80","Technologies used to study and explore Mars."]
+],
+
+quantum:[
+["Quantum computing","https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=80","Computing based on quantum mechanical principles."],
+["Qubit","https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=80","The basic unit of quantum information."],
+["Quantum entanglement","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=80","A quantum correlation between systems."],
+["Quantum cryptography","https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1000&q=80","Cryptographic techniques based on quantum mechanics."],
+["Quantum sensor","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","Sensors exploiting quantum effects for precise measurement."],
+["Quantum communication","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","Communication systems using quantum information."]
+],
+
+medical:[
+["Medical imaging","https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1000&q=80","Technology for creating images of structures inside the body."],
+["MRI","https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80","Imaging technology based on magnetic resonance."],
+["Prosthesis","https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=80","An artificial replacement for a missing body part."],
+["Medical robot","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80","Robotic technology used in medical applications."],
+["Wearable technology","https://images.unsplash.com/photo-1551816230-ef5deaed4a26?auto=format&fit=crop&w=1000&q=80","Electronic devices worn on the body."],
+["Biomedical engineering","https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1000&q=80","Engineering applied to biology and medicine."]
+],
+
+energy:[
+["Solar power","https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80","Electricity generated from sunlight."],
+["Wind power","https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80","Electricity generated using wind turbines."],
+["Battery","https://images.unsplash.com/photo-1609592424635-d2f7f2a0c5d6?auto=format&fit=crop&w=1000&q=80","A device that stores chemical energy and produces electrical energy."],
+["Nuclear power","https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80","Energy generated from nuclear reactions."],
+["Hydrogen technology","https://images.unsplash.com/photo-1621360841013-c7683c659ec6?auto=format&fit=crop&w=1000&q=80","Technologies using hydrogen for energy and industrial applications."],
+["Smart grid","https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80","Modern electrical grids incorporating digital monitoring and control."]
+],
+
+transport:[
+["Electric vehicle","https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1000&q=80","A vehicle powered partly or entirely by electricity."],
+["Autonomous vehicle","https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80","A vehicle capable of navigating with limited human control."],
+["High-speed rail","https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80","Rail systems designed for high-speed passenger travel."],
+["Electric aircraft","https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80","Aircraft using electric propulsion systems."],
+["Drone","https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=1000&q=80","An unmanned aerial vehicle."],
+["Maglev train","https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1000&q=80","A train using magnetic levitation."]
+],
+
+agritech:[
+["Precision agriculture","https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=80","Technology-assisted management of agricultural fields."],
+["Agricultural drone","https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1000&q=80","Drones used to monitor and manage crops."],
+["Smart irrigation","https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1000&q=80","Irrigation systems using sensors and automated control."],
+["Vertical farming","https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=1000&q=80","Growing crops in vertically stacked environments."],
+["Agricultural robotics","https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80","Robotic systems designed for agricultural tasks."],
+["Smart greenhouse","https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80","Controlled growing environments using technology."]
+],
+
+electronics:[
+["Semiconductor","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","Materials whose electrical properties can be controlled."],
+["Transistor","https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80","A semiconductor device used for switching and amplification."],
+["Microcontroller","https://images.unsplash.com/photo-1553406830-ef2513450d04?auto=format&fit=crop&w=1000&q=80","A compact computer embedded into electronic systems."],
+["Integrated circuit","https://images.unsplash.com/photo-1563770660941-10a3f8c1b4f4?auto=format&fit=crop&w=1000&q=80","A circuit containing many electronic components on one chip."],
+["Embedded system","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","A computer system designed for a specific function."],
+["Printed circuit board","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","A board mechanically supporting and electrically connecting components."]
+],
+
+arvr:[
+["Virtual reality","https://images.unsplash.com/photo-1592478411213-6153e4ebc696?auto=format&fit=crop&w=1000&q=80","Computer-generated immersive environments."],
+["Augmented reality","https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1000&q=80","Technology that overlays digital information onto the physical world."],
+["Mixed reality","https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=1000&q=80","Technology combining physical and digital environments."],
+["Head-mounted display","https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1000&q=80","A wearable display positioned near the user's eyes."],
+["Haptic technology","https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1000&q=80","Technology that provides tactile feedback."],
+["Virtual environment","https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80","A digitally created environment that users can interact with."]
+],
+
+communication:[
+["5G","https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80","Fifth-generation mobile communication technology."],
+["Fiber optics","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","Technology transmitting information through light."],
+["Satellite communication","https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80","Communication using satellites as relay stations."],
+["Bluetooth","https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1000&q=80","Short-range wireless communication technology."],
+["Mobile network","https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80","Wireless communication infrastructure for mobile devices."],
+["Optical communication","https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80","Communication using optical signals."]
+],
+
+materials:[
+["Advanced materials","https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80","Materials engineered for specialized properties."],
+["Composite material","https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1000&q=80","Material made from two or more constituent materials."],
+["Smart material","https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1000&q=80","Material capable of responding to environmental changes."],
+["Biomaterial","https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=80","Material designed for interaction with biological systems."],
+["Superconductor","https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=80","A material exhibiting zero electrical resistance under suitable conditions."],
+["Metamaterial","https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=80","Artificially structured material with unusual physical properties."]
+],
+
+india:[
+["Indian Space Research Organisation","https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80","India's national space research organization."],
+["Chandrayaan programme","https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=80","India's lunar exploration programme."],
+["Mangalyaan","https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80","India's Mars Orbiter Mission."],
+["Indian IT industry","https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80","India's major software and information technology sector."],
+["Aadhaar","https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80","India's biometric digital identity system."],
+["UPI","https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=80","India's real-time digital payments infrastructure."],
+["Biotechnology in India","https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80","The development and application of biotechnology in India."],
+["Artificial intelligence in India","https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80","AI research, applications and development in India."]
+]
+
+};
+
+
+/* ==========================================================
+CATEGORY TITLES
+========================================================== */
+
+const categoryNames={
+
+hardware:"Computer Hardware",
+
+software:"Software & Programming",
+
+ai:"Artificial Intelligence",
+
+robotics:"Robotics",
+
+cybersecurity:"Cybersecurity",
+
+networking:"Networks & Internet",
+
+databases:"Databases",
+
+cloud:"Cloud Computing",
+
+biotechnology:"Biotechnology",
+
+nanotechnology:"Nanotechnology",
+
+space:"Space Technology",
+
+quantum:"Quantum Technology",
+
+medical:"Medical Technology",
+
+energy:"Energy Technology",
+
+transport:"Transportation Technology",
+
+agritech:"Agricultural Technology",
+
+electronics:"Electronics",
+
+arvr:"AR, VR & XR",
+
+communication:"Communication Technology",
+
+materials:"Materials Technology",
+
+india:"Technology in India"
+
+};
+
+
+/* ==========================================================
+GO TO SECTION
+========================================================== */
+
+function go(id){
+
+const element=
+document.getElementById(id);
+
+if(element){
+
+element.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+}
+
+
+/* ==========================================================
+CATEGORY
+
+IMPORTANT FLOW:
+
+CATEGORY
+↓
+FEATURED TOPICS
+↓
+TOPIC CARD
+↓
+MODAL
+========================================================== */
+
+function category(type){
+
+const list=data[type];
+
+if(!list){
+
+return;
+}
+
+const topics=
+document.getElementById("topics");
+
+const description=
+document.getElementById("topicDescription");
+
+
+description.textContent=
+"Explore important concepts, technologies and ideas in "+
+categoryNames[type]+".";
+
+
+topics.innerHTML="";
+
+
+list.forEach(item=>{
+
+const title=item[0];
+const image=item[1];
+const desc=item[2];
+
+
+const card=
+document.createElement("div");
+
+card.className="topic";
+
+
+/*
+Use the topic-specific image directly.
+We DO NOT fetch one generic image for every card.
+*/
+
+card.innerHTML=`
+
+<img
+src="${escapeHTML(image)}"
+alt="${escapeHTML(title)}"
+loading="lazy"
+onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80'"
+>
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(title)}
+</h3>
+
+<p>
+${escapeHTML(desc)}
+</p>
+
+</div>
+
+`;
+
+
+/*
+THIS is the important click.
+
+Clicking the featured card opens its information.
+
+It does NOT directly open the modal
+when clicking the category.
+*/
+
+card.addEventListener(
+"click",
+function(){
+
+openTopic(title);
+
+}
+);
+
+
+topics.appendChild(card);
+
+});
+
+
+go("topicsSection");
+
+}
+
+
+/* ==========================================================
+SEARCH
+========================================================== */
+
+function search(){
+
+const input=
+document.getElementById("searchInput");
+
+const query=
+input.value.trim();
+
+if(!query){
+
+return;
+}
+
+openTopic(query);
+
+}
+
+
+/* ==========================================================
+OPEN TOPIC
+========================================================== */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching
+<b>${escapeHTML(topic)}</b>...
+
+</div>
+
+`;
+
+
+try{
+
+const url=
+"https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(
+topic.replace(/ /g,"_")
+);
+
+
+const response=
+await fetch(url);
+
+
+if(!response.ok){
+
+throw new Error("Article unavailable");
+
+}
+
+
+const article=
+await response.json();
+
+
+let image=
+article.originalimage?.source ||
+article.thumbnail?.source ||
+"";
+
+
+if(!image){
+
+image=
+await findImage(topic);
+
+}
+
+
+renderArticle(
+article,
+topic,
+image
+);
+
+
+}catch(error){
+
+console.log(
+"Wikipedia lookup failed:",
+topic
+);
+
+
+try{
+
+const result=
+await fallbackSearch(topic);
+
+
+if(result){
+
+renderArticle(
+result,
+topic,
+result.originalimage?.source ||
+result.thumbnail?.source ||
+""
+);
+
+}else{
+
+showError(topic);
+
+}
+
+}catch(err){
+
+showError(topic);
+
+}
+
+}
+
+}
+
+
+/* ==========================================================
+FIND WIKIPEDIA IMAGE
+========================================================== */
+
+async function findImage(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=original"+
+"&format=json"+
+"&origin=*";
+
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+
+if(
+json.query &&
+json.query.pages
+){
+
+const page=
+Object.values(
+json.query.pages
+)[0];
+
+
+if(
+page &&
+page.original &&
+page.original.source
+){
+
+return page.original.source;
+
+}
+
+}
+
+}catch(error){
+
+console.log(
+"Image lookup failed:",
+topic
+);
+
+}
+
+return "";
+
+}
+
+
+/* ==========================================================
+FALLBACK SEARCH
+========================================================== */
+
+async function fallbackSearch(topic){
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=extracts|pageimages|info"+
+"&explaintext=1"+
+"&exintro=1"+
+"&exchars=4000"+
+"&piprop=thumbnail|original"+
+"&pithumbsize=1000"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+
+if(
+json.query &&
+json.query.pages
+){
+
+const p=
+Object.values(
+json.query.pages
+)[0];
+
+
+return{
+
+title:p.title,
+
+extract:p.extract,
+
+description:p.description || "",
+
+thumbnail:p.thumbnail,
+
+originalimage:p.original,
+
+content_urls:{
+desktop:{
+page:
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+p.title.replace(/ /g,"_")
+)
+}
+
+}
+
+};
+
+}
+
+return null;
+
+}
+
+
+/* ==========================================================
+ARTICLE MODAL
+========================================================== */
+
+function renderArticle(
+article,
+topic,
+image
+){
+
+const title=
+article.title ||
+topic;
+
+
+const description=
+article.description ||
+"Technology topic";
+
+
+const text=
+article.extract ||
+"No summary is available.";
+
+
+const wiki=
+article.content_urls?.desktop?.page ||
+
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+title.replace(/ /g,"_")
+);
+
+
+const paragraphs=
+makeParagraphs(text);
+
+
+const finalImage=
+image ||
+
+"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80";
+
+
+const related=
+getRelatedTopics(title);
+
+
+modalContent.innerHTML=`
+
+<div class="modaltop">
+
+<div>
+
+<img
+class="modalimg"
+src="${escapeHTML(finalImage)}"
+alt="${escapeHTML(title)}"
+onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'"
+>
+
+</div>
+
+
+<div class="modalintro">
+
+<div class="tag">
+TECHNOLOGY ARCHIVE
+</div>
+
+<h2>
+${escapeHTML(title)}
+</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="tealbtn">
+❤️ Save
+</button>
+
+
+<button
+class="smallbtn"
+id="wikiButton">
+📖 Full Article
+</button>
+
+
+<button
+class="smallbtn"
+id="rabbitButton">
+🕳️ Rabbit Hole
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modalbody">
+
+
+<div class="facts">
+
+<div class="fact">
+
+<strong>
+Topic
+</strong>
+
+<span>
+${escapeHTML(title)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Category
+</strong>
+
+<span>
+${escapeHTML(
+getCategoryForTopic(title)
+)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Source
+</strong>
+
+<span>
+Wikipedia / Wikimedia
+</span>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+💡 Technology Overview
+</h3>
+
+${paragraphs.map(
+p=>`
+
+<p style="margin-bottom:15px">
+${escapeHTML(p)}
+</p>
+
+`
+).join("")}
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🧠 How to Understand This Topic
+</h3>
+
+<p>
+
+Technology becomes easier to understand
+when you connect a technology with the
+problem it solves, the scientific principles
+behind it, the hardware and software involved,
+the data it uses, and the people who use it.
+
+A technology rarely exists alone.
+
+Computing connects to mathematics.
+
+Software connects to hardware.
+
+Artificial intelligence connects to data.
+
+Robotics connects to sensors and control.
+
+Biotechnology connects engineering with biology.
+
+Networks connect computers across the world.
+
+And emerging technologies often combine
+multiple fields into something entirely new.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🔎 You Might Also Want to Explore
+</h3>
+
+<div class="related">
+
+${
+related.length
+?
+related.map(
+item=>`
+
+<button
+data-related="${escapeHTML(item)}">
+
+${escapeHTML(item)}
+
+</button>
+
+`
+).join("")
+:
+
+`
+
+<button
+id="relatedButton">
+
+Explore related technology
+
+</button>
+
+`
+
+}
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🕳️ Follow the Technology Rabbit Hole
+</h3>
+
+<p>
+
+Don't stop at one technology.
+
+Follow the connections between
+computing, information, biology,
+machines, communication, energy,
+space and intelligence.
+
+One invention can lead to an
+entire ecosystem of technologies.
+
+</p>
+
+<br>
+
+
+<div class="actions">
+
+<button
+class="tealbtn"
+id="takeRabbitButton">
+🕳️ Take Me Somewhere
+</button>
+
+
+<button
+class="smallbtn"
+id="wikiButton2">
+🌐 Read Full Wikipedia Article
+</button>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🌐 External Exploration
+</h3>
+
+<p>
+
+Wikipedia provides references,
+additional images, diagrams,
+citations and links for deeper exploration.
+
+</p>
+
+<br>
+
+<div class="actions">
+
+<button
+class="tealbtn"
+id="openWikiButton">
+📖 Open Wikipedia
+</button>
+
+
+<button
+class="smallbtn"
+id="searchWebButton">
+🔎 Search More Sources
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+
+/* ==========================================================
+EVENT LISTENERS
+
+Using addEventListener here keeps the generated modal
+stable and avoids broken inline JavaScript.
+========================================================== */
+
+const saveButton=
+document.getElementById("saveButton");
+
+saveButton.onclick=
+function(){
+
+if(isFavorite(title)){
+
+unsaveFavorite(title);
+
+}else{
+
+saveFavorite(title);
+
+}
+
+};
+
+
+document.getElementById(
+"wikiButton"
+).onclick=
+function(){
+
+window.open(
+wiki,
+"_blank"
+);
+
+};
+
+
+document.getElementById(
+"wikiButton2"
+).onclick=
+function(){
+
+window.open(
+wiki,
+"_blank"
+);
+
+};
+
+
+document.getElementById(
+"openWikiButton"
+).onclick=
+function(){
+
+window.open(
+wiki,
+"_blank"
+);
+
+};
+
+
+document.getElementById(
+"searchWebButton"
+).onclick=
+function(){
+
+searchWeb(title);
+
+};
+
+
+document.getElementById(
+"rabbitButton"
+).onclick=
+function(){
+
+rabbitHole(title);
+
+};
+
+
+document.getElementById(
+"takeRabbitButton"
+).onclick=
+function(){
+
+rabbitHole(title);
+
+};
+
+
+document
+.querySelectorAll(
+"[data-related]"
+)
+.forEach(button=>{
+
+button.onclick=
+function(){
+
+openTopic(
+button.dataset.related
+);
+
+};
+
+});
+
+
+const relatedButton=
+document.getElementById(
+"relatedButton"
+);
+
+if(relatedButton){
+
+relatedButton.onclick=
+function(){
+
+rabbitHole(title);
+
+};
+
+}
+
+
+updateSaveButton(title);
+
+}
+
+
+/* ==========================================================
+RELATED TOPICS
+========================================================== */
+
+function getRelatedTopics(topic){
+
+const lower=
+topic.toLowerCase();
+
+const related=[];
+
+
+for(const key in data){
+
+const list=
+data[key];
+
+
+if(
+list.some(
+item=>
+item[0].toLowerCase()===lower
+)
+){
+
+list.forEach(item=>{
+
+if(
+item[0].toLowerCase()!==lower &&
+related.length<8
+){
+
+related.push(
+item[0]
+);
+
+}
+
+});
+
+}
+
+}
+
+
+return related;
+
+}
+
+
+/* ==========================================================
+CATEGORY LOOKUP
+========================================================== */
+
+function getCategoryForTopic(topic){
+
+const lower=
+topic.toLowerCase();
+
+
+for(const key in data){
+
+if(
+data[key].some(
+item=>
+item[0].toLowerCase()===lower
+)
+){
+
+return categoryNames[key];
+
+}
+
+}
+
+
+return "Technology";
+
+}
+
+
+/* ==========================================================
+RABBIT HOLE MAP
+========================================================== */
+
+const rabbitMap={
+
+"Artificial intelligence":[
+"Machine learning",
+"Artificial neural network",
+"Deep learning",
+"Computer vision",
+"Natural language processing",
+"Generative artificial intelligence"
+],
+
+"Machine learning":[
+"Artificial intelligence",
+"Deep learning",
+"Artificial neural network",
+"Computer vision",
+"Natural language processing"
+],
+
+"Robotics":[
+"Robot",
+"Industrial robot",
+"Humanoid robot",
+"Robot arm",
+"Autonomous robot",
+"Robot perception"
+],
+
+"Biotechnology":[
+"Genetic engineering",
+"CRISPR",
+"Synthetic biology",
+"Bioinformatics",
+"Gene therapy",
+"Nanomedicine"
+],
+
+"Quantum computing":[
+"Qubit",
+"Quantum entanglement",
+"Quantum cryptography",
+"Quantum sensor",
+"Quantum communication"
+],
+
+"Computer hardware":[
+"CPU",
+"GPU",
+"RAM",
+"Solid-state drive",
+"Computer motherboard",
+"Computer architecture"
+],
+
+"Internet":[
+"Computer network",
+"Router",
+"Wi-Fi",
+"5G",
+"Fiber-optic communication",
+"Satellite communication"
+],
+
+"Cybersecurity":[
+"Cryptography",
+"Encryption",
+"Firewall",
+"Malware",
+"Digital privacy"
+],
+
+"Space technology":[
+"Rocket",
+"Satellite",
+"Space station",
+"Space telescope",
+"Satellite navigation",
+"Mars exploration"
+],
+
+"Technology in India":[
+"Indian Space Research Organisation",
+"Chandrayaan programme",
+"Mangalyaan",
+"Indian IT industry",
+"Aadhaar",
+"UPI"
+]
+
+};
+
+
+/* ==========================================================
+RABBIT HOLE
+========================================================== */
+
+function rabbitHole(topic){
+
+const known=
+rabbitMap[topic];
+
+
+if(known){
+
+const next=
+known[
+Math.floor(
+Math.random()*known.length
+)
+];
+
+
+closeModal();
+
+
+setTimeout(
+function(){
+
+openTopic(next);
+
+},
+250
+);
+
+return;
+
+}
+
+
+const related=
+getRelatedTopics(topic);
+
+
+if(related.length){
+
+const next=
+related[
+Math.floor(
+Math.random()*related.length
+)
+];
+
+
+closeModal();
+
+
+setTimeout(
+function(){
+
+openTopic(next);
+
+},
+250
+);
+
+return;
+
+}
+
+
+const choices=[
+
+"Artificial intelligence",
+"Robotics",
+"Biotechnology",
+"Quantum computing",
+"Cybersecurity",
+"Internet",
+"Space technology"
+
+];
+
+
+const next=
+choices[
+Math.floor(
+Math.random()*choices.length
+)
+];
+
+
+closeModal();
+
+
+setTimeout(
+function(){
+
+openTopic(next);
+
+},
+250
+);
+
+}
+
+
+/* ==========================================================
+ERROR
+========================================================== */
+
+function showError(topic){
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div style="font-size:70px">
+💻
+</div>
+
+<h2
+style="
+margin:18px;
+color:#8de1d8
+">
+
+${escapeHTML(topic)}
+
+</h2>
+
+<p
+style="
+color:#999;
+line-height:1.8
+">
+
+We couldn't retrieve this technology article.
+
+Try another spelling or search for a broader
+technology concept.
+
+</p>
+
+<br>
+
+<button
+class="tealbtn"
+id="errorSearchButton">
+
+SEARCH THE WEB
+
+</button>
+
+</div>
+
+`;
+
+
+document.getElementById(
+"errorSearchButton"
+).onclick=
+function(){
+
+searchFor(topic);
+
+};
+
+}
+
+
+/* ==========================================================
+WEB SEARCH
+========================================================== */
+
+function searchFor(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" technology"
+),
+"_blank"
+);
+
+}
+
+
+function searchWeb(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" technology"
+),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+FAVORITES
+========================================================== */
+
+function getFavorites(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(
+"technovaFavorites"
+)
+)||[];
+
+}catch(error){
+
+return[];
+
+}
+
+}
+
+
+function isFavorite(topic){
+
+return getFavorites()
+.includes(topic);
+
+}
+
+
+function saveFavorite(topic){
+
+let favorites=
+getFavorites();
+
+
+if(
+!favorites.includes(topic)
+){
+
+favorites.push(topic);
+
+
+localStorage.setItem(
+"technovaFavorites",
+JSON.stringify(favorites)
+);
+
+
+showToast(
+"❤️ Saved to your technology library."
+);
+
+}else{
+
+showToast(
+"Already saved ❤️"
+);
+
+}
+
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+function unsaveFavorite(topic){
+
+let favorites=
+getFavorites();
+
+
+favorites=
+favorites.filter(
+item=>item!==topic
+);
+
+
+localStorage.setItem(
+"technovaFavorites",
+JSON.stringify(favorites)
+);
+
+
+showToast(
+"🗑️ Removed from your technology library."
+);
+
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+/* ==========================================================
+SAVE BUTTON
+========================================================== */
+
+function updateSaveButton(topic){
+
+const button=
+document.getElementById(
+"saveButton"
+);
+
+
+if(!button){
+
+return;
+
+}
+
+
+if(
+isFavorite(topic)
+){
+
+button.textContent=
+"💔 Unsave";
+
+button.style.background=
+"linear-gradient(135deg,#6f3434,#c76c6c)";
+
+button.style.color="#fff";
+
+}else{
+
+button.textContent=
+"❤️ Save";
+
+button.style.background=
+"linear-gradient(135deg,#247f78,#75d4c9)";
+
+button.style.color="#03100f";
+
+}
+
+}
+
+
+/* ==========================================================
+DISPLAY FAVORITES
+========================================================== */
+
+function renderFavorites(){
+
+const box=
+document.getElementById(
+"favorites"
+);
+
+
+const favorites=
+getFavorites();
+
+
+if(!favorites.length){
+
+box.innerHTML=`
+
+<p
+style="
+color:#777;
+text-align:center;
+width:100%;
+padding:25px;
+">
+
+Your technology library is empty.<br>
+
+Open a topic and click
+❤️ Save.
+
+</p>
+
+`;
+
+return;
+
+}
+
+
+box.innerHTML="";
+
+
+favorites.forEach(topic=>{
+
+const wrapper=
+document.createElement("div");
+
+wrapper.className=
+"saved-item";
+
+
+const openButton=
+document.createElement("button");
+
+openButton.className=
+"favorite";
+
+openButton.textContent=
+"💻 "+topic;
+
+openButton.onclick=
+function(){
+
+openTopic(topic);
+
+};
+
+
+const removeButton=
+document.createElement("button");
+
+removeButton.className=
+"unsave-btn";
+
+removeButton.textContent=
+"✕ Unsave";
+
+removeButton.onclick=
+function(event){
+
+event.stopPropagation();
+
+unsaveFavorite(topic);
+
+};
+
+
+wrapper.appendChild(
+openButton
+);
+
+wrapper.appendChild(
+removeButton
+);
+
+box.appendChild(
+wrapper
+);
+
+});
+
+}
+
+
+/* ==========================================================
+SHOW FAVORITES
+========================================================== */
+
+function showFavorites(){
+
+renderFavorites();
+
+
+document
+.getElementById("saved")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ==========================================================
+QUIZ
+========================================================== */
+
+const questions=[
+
+{
+
+q:"What does CPU stand for?",
+
+a:[
+"Central Processing Unit",
+"Computer Power Utility",
+"Central Program User",
+"Control Processing Utility"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which technology allows machines to learn patterns from data?",
+
+a:[
+"Machine learning",
+"Fiber optics",
+"Bluetooth",
+"Encryption"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which technology is commonly associated with genetic editing?",
+
+a:[
+"CRISPR",
+"Wi-Fi",
+"GPU",
+"Router"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"What is the basic unit of quantum information?",
+
+a:[
+"Byte",
+"Qubit",
+"Pixel",
+"Bitrate"
+],
+
+correct:1,
+
+image:
+"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which technology protects information using mathematical transformations?",
+
+a:[
+"Cryptography",
+"Robotics",
+"Cloud computing",
+"GPS"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"What does IoT stand for?",
+
+a:[
+"Internet of Things",
+"Input of Technology",
+"Internal Online Transfer",
+"Internet of Terminals"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which technology is used to create immersive digital environments?",
+
+a:[
+"Virtual reality",
+"SQL",
+"Encryption",
+"Semiconductor"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1592478411213-6153e4ebc696?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which organization is India's national space agency?",
+
+a:[
+"NASA",
+"ESA",
+"ISRO",
+"JAXA"
+],
+
+correct:2,
+
+image:
+"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80"
+
+}
+
+];
+
+
+let quizIndex=0;
+let score=0;
+
+
+function loadQuiz(){
+
+const q=
+questions[
+quizIndex%
+questions.length
+];
+
+
+document.getElementById(
+"quizQuestion"
+).textContent=
+q.q;
+
+
+document.getElementById(
+"quizImage"
+).src=
+q.image;
+
+
+const options=
+document.getElementById(
+"quizOptions"
+);
+
+
+options.innerHTML="";
+
+
+q.a.forEach(
+(answer,index)=>{
+
+const button=
+document.createElement("button");
+
+button.className=
+"quiz-option";
+
+button.textContent=
+answer;
+
+
+button.onclick=
+function(){
+
+answerQuiz(index);
+
+};
+
+
+options.appendChild(
+button
+);
+
+}
+);
+
+
+document.getElementById(
+"quizScore"
+).textContent=
+"Score: "+score;
+
+}
+
+
+function answerQuiz(index){
+
+const q=
+questions[
+quizIndex%
+questions.length
+];
+
+
+if(
+index===q.correct
+){
+
+score++;
+
+showToast(
+"🎉 Correct!"
+);
+
+}else{
+
+showToast(
+"Not quite! Answer: "+
+q.a[q.correct]
+);
+
+}
+
+
+quizIndex++;
+
+
+setTimeout(
+loadQuiz,
+700
+);
+
+}
+
+
+/* ==========================================================
+ALL TOPICS
+========================================================== */
+
+const allTopics=[
+...new Set(
+Object.values(data)
+.flat()
+.map(item=>item[0])
+)
+];
+
+
+/* ==========================================================
+RANDOM TOPIC
+========================================================== */
+
+function randomTopic(){
+
+const topic=
+allTopics[
+Math.floor(
+Math.random()*
+allTopics.length
+)
+];
+
+
+openTopic(topic);
+
+}
+
+
+/* ==========================================================
+TEXT HELPERS
+========================================================== */
+
+function makeParagraphs(text){
+
+const sentences=
+text.match(
+/[^.!?]+[.!?]+/g
+);
+
+
+if(!sentences){
+
+return[text];
+
+}
+
+
+const paragraphs=[];
+
+let current="";
+
+
+sentences.forEach(
+sentence=>{
+
+current+=sentence;
+
+
+if(
+current.length>500
+){
+
+paragraphs.push(
+current.trim()
+);
+
+current="";
+
+}
+
+}
+);
+
+
+if(
+current.trim()
+){
+
+paragraphs.push(
+current.trim()
+);
+
+}
+
+
+return paragraphs;
+
+}
+
+
+/* ==========================================================
+SECURITY HELPERS
+========================================================== */
+
+function escapeHTML(value){
+
+return String(value)
+
+.replace(/&/g,"&amp;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/'/g,"&#039;");
+
+}
+
+
+/* ==========================================================
+MODAL
+========================================================== */
+
+function closeModal(){
+
+modal.classList.remove("show");
+
+}
+
+
+modal.addEventListener(
+"click",
+function(event){
+
+if(
+event.target===modal
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+document.addEventListener(
+"keydown",
+function(event){
+
+if(
+event.key==="Escape"
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+/* ==========================================================
+TOAST
+========================================================== */
+
+function showToast(message){
+
+const toast=
+document.getElementById(
+"toast"
+);
+
+
+toast.textContent=
+message;
+
+
+toast.classList.add(
+"show"
+);
+
+
+setTimeout(
+function(){
+
+toast.classList.remove(
+"show"
+);
+
+},
+2500
+);
+
+}
+
+
+/* ==========================================================
+INITIALIZE
+========================================================== */
+
+renderFavorites();
+
+loadQuiz();
+
+
+setTimeout(
+function(){
+
+showToast(
+"💻 Welcome to TECHNOVA."
+);
+
+},
+1200
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,5034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>CHRONOS — The History Encyclopedia</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+--gold:#d8b36a;
+--gold2:#f0d89b;
+--dark:#080704;
+--panel:rgba(18,14,8,.94);
+--panel2:#171108;
+--cream:#eee6d3;
+--muted:#aaa394;
+--red:#8d4439;
+--green:#4f6747;
+--border:rgba(216,179,106,.25);
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Georgia,"Times New Roman",serif;
+color:var(--cream);
+background:#070604;
+overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-10;
+
+background:
+linear-gradient(
+rgba(5,4,2,.68),
+rgba(5,4,2,.94)
+),
+url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=90")
+center/cover fixed;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-9;
+pointer-events:none;
+
+background:
+radial-gradient(
+circle at 20% 20%,
+rgba(180,140,60,.10),
+transparent 30%
+),
+radial-gradient(
+circle at 80% 70%,
+rgba(110,45,30,.12),
+transparent 30%
+);
+}
+
+
+/* ================= PARTICLES ================= */
+
+.particle{
+position:fixed;
+top:-30px;
+z-index:50;
+pointer-events:none;
+animation:fall linear forwards;
+opacity:.65;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-30px) rotate(0deg);
+opacity:0;
+}
+
+15%{
+opacity:.7;
+}
+
+100%{
+transform:
+translateY(105vh)
+rotate(360deg);
+
+opacity:0;
+}
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+gap:20px;
+
+padding:13px 5%;
+
+background:rgba(8,6,3,.96);
+
+border-bottom:
+1px solid var(--border);
+
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+letter-spacing:5px;
+color:var(--gold2);
+}
+
+.logo small{
+display:block;
+font-size:8px;
+letter-spacing:4px;
+color:#8c8678;
+margin-top:4px;
+}
+
+.navlinks{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+justify-content:flex-end;
+}
+
+button{
+font-family:inherit;
+}
+
+.navbtn,
+.smallbtn{
+border:1px solid var(--border);
+background:#171208dd;
+color:#eee5d3;
+
+padding:9px 14px;
+
+border-radius:22px;
+
+cursor:pointer;
+
+transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+background:#d8b36a18;
+border-color:#d8b36a88;
+transform:translateY(-2px);
+}
+
+.goldbtn{
+border:0;
+
+background:
+linear-gradient(
+135deg,
+#86652f,
+#edcf84
+);
+
+color:#171006;
+
+padding:12px 20px;
+
+border-radius:25px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.25s;
+}
+
+.goldbtn:hover{
+transform:translateY(-3px);
+box-shadow:
+0 10px 35px #d8b36a44;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+min-height:80vh;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+
+padding:80px 6%;
+}
+
+.hero-inner{
+max-width:1050px;
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:7px;
+color:var(--gold);
+text-transform:uppercase;
+margin-bottom:22px;
+}
+
+.hero-icons{
+font-size:27px;
+letter-spacing:15px;
+margin-bottom:25px;
+
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+.hero h1{
+font-size:
+clamp(65px,11vw,150px);
+
+line-height:.8;
+
+text-shadow:
+0 15px 60px #000;
+}
+
+.hero h1 span{
+color:var(--gold);
+}
+
+.hero p{
+max-width:800px;
+
+margin:38px auto;
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#bdb7a8;
+}
+
+
+/* ================= SEARCH ================= */
+
+.searchwrap{
+width:min(1100px,92%);
+
+margin:-30px auto 70px;
+}
+
+.searchbox{
+display:flex;
+
+padding:7px;
+
+background:#090704f7;
+
+border:1px solid var(--border);
+
+border-radius:15px;
+
+box-shadow:
+0 20px 70px #000c;
+}
+
+.searchbox input{
+flex:1;
+
+min-width:0;
+
+background:transparent;
+
+border:0;
+outline:0;
+
+color:white;
+
+font-family:inherit;
+
+font-size:17px;
+
+padding:15px;
+}
+
+.searchbox button{
+border:0;
+
+background:var(--gold);
+
+color:#1a1206;
+
+border-radius:10px;
+
+padding:0 25px;
+
+font-weight:bold;
+
+cursor:pointer;
+}
+
+.status{
+text-align:center;
+
+min-height:25px;
+
+padding:13px;
+
+color:#999286;
+}
+
+
+/* ================= GENERAL SECTIONS ================= */
+
+.section{
+width:min(1250px,92%);
+
+margin:100px auto;
+}
+
+.heading{
+text-align:center;
+
+margin-bottom:40px;
+}
+
+.heading small{
+display:block;
+
+font-size:11px;
+
+letter-spacing:5px;
+
+text-transform:uppercase;
+
+color:var(--gold);
+}
+
+.heading h2{
+font-size:43px;
+
+margin-top:8px;
+}
+
+.heading p{
+max-width:750px;
+
+margin:13px auto;
+
+color:#9f9a8d;
+
+line-height:1.8;
+}
+
+
+/* ================= CATEGORY CARDS ================= */
+
+.grid{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(230px,1fr));
+
+gap:18px;
+}
+
+.category{
+height:195px;
+
+padding:25px;
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:15px;
+
+border:1px solid var(--border);
+
+cursor:pointer;
+
+background:
+linear-gradient(
+145deg,
+rgba(13,9,4,.55),
+rgba(7,5,3,.96)
+),
+var(--bg)
+center/cover;
+
+transition:.3s;
+}
+
+.category:hover{
+transform:translateY(-8px);
+
+border-color:#d8b36a88;
+
+box-shadow:
+0 20px 50px #000b;
+}
+
+.category .emoji{
+font-size:38px;
+
+margin-bottom:18px;
+}
+
+.category h3{
+font-size:21px;
+
+color:var(--gold2);
+}
+
+.category p{
+font-size:13px;
+
+line-height:1.6;
+
+color:#a9a397;
+
+margin-top:7px;
+}
+
+
+/* ================= TOPICS ================= */
+
+.topicgrid{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(245px,1fr));
+
+gap:20px;
+}
+
+.topic{
+overflow:hidden;
+
+border-radius:14px;
+
+background:
+rgba(15,11,6,.96);
+
+border:1px solid #d8b36a25;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.topic:hover{
+transform:translateY(-7px);
+
+border-color:#d8b36a88;
+
+box-shadow:
+0 18px 45px #000b;
+}
+
+.topic img{
+width:100%;
+
+height:175px;
+
+object-fit:cover;
+
+display:block;
+
+background:#181209;
+}
+
+.topicbody{
+padding:18px;
+}
+
+.topicbody h3{
+font-size:19px;
+
+color:var(--gold2);
+
+margin-bottom:8px;
+}
+
+.topicbody p{
+font-size:13px;
+
+line-height:1.6;
+
+color:#aaa59a;
+}
+
+
+/* ================= TIMELINE ================= */
+
+.timeline{
+position:relative;
+
+max-width:900px;
+
+margin:auto;
+
+padding:20px 0;
+}
+
+.timeline:before{
+content:"";
+
+position:absolute;
+
+left:50%;
+
+top:0;
+bottom:0;
+
+width:2px;
+
+background:
+linear-gradient(
+transparent,
+var(--gold),
+transparent
+);
+}
+
+.timeitem{
+width:50%;
+
+padding:15px 35px;
+
+position:relative;
+}
+
+.timeitem:nth-child(odd){
+text-align:right;
+}
+
+.timeitem:nth-child(even){
+margin-left:50%;
+}
+
+.timeitem:after{
+content:"";
+
+position:absolute;
+
+top:27px;
+
+width:13px;
+height:13px;
+
+border-radius:50%;
+
+background:var(--gold);
+
+box-shadow:
+0 0 20px #d8b36a88;
+}
+
+.timeitem:nth-child(odd):after{
+right:-7px;
+}
+
+.timeitem:nth-child(even):after{
+left:-7px;
+}
+
+.timecard{
+padding:20px;
+
+background:#110d08e8;
+
+border:
+1px solid var(--border);
+
+border-radius:12px;
+
+cursor:pointer;
+
+transition:.25s;
+}
+
+.timecard:hover{
+background:#1d160c;
+transform:scale(1.02);
+}
+
+.timecard h3{
+color:var(--gold2);
+
+margin-bottom:7px;
+}
+
+.timecard p{
+font-size:13px;
+
+line-height:1.6;
+
+color:#aaa499;
+}
+
+
+/* ================= INDIA FEATURE ================= */
+
+.india{
+padding:50px;
+
+border-radius:20px;
+
+text-align:center;
+
+border:1px solid var(--border);
+
+background:
+linear-gradient(
+rgba(17,9,4,.65),
+rgba(8,5,3,.96)
+),
+url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1800&q=90")
+center/cover;
+}
+
+.india h2{
+font-size:43px;
+
+color:var(--gold2);
+
+margin:12px 0;
+}
+
+.india p{
+max-width:750px;
+
+margin:0 auto 25px;
+
+line-height:1.8;
+
+color:#b5aea0;
+}
+
+
+/* ================= FACTS ================= */
+
+.factgrid{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(180px,1fr));
+
+gap:12px;
+}
+
+.fact{
+padding:22px;
+
+border-radius:12px;
+
+text-align:center;
+
+background:
+linear-gradient(
+rgba(18,13,7,.8),
+rgba(8,6,3,.95)
+),
+url("https://images.unsplash.com/photo-1461360370896-922624d12b86?auto=format&fit=crop&w=900&q=80")
+center/cover;
+
+border:1px solid var(--border);
+}
+
+.fact b{
+display:block;
+
+font-size:27px;
+
+color:var(--gold2);
+
+margin-bottom:7px;
+}
+
+.fact span{
+font-size:12px;
+
+color:#aaa498;
+}
+
+
+/* ================= QUIZ ================= */
+
+.quiz{
+max-width:850px;
+
+margin:auto;
+
+padding:35px;
+
+background:#110d08f5;
+
+border:1px solid var(--border);
+
+border-radius:18px;
+
+text-align:center;
+}
+
+.quiz img{
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+margin-bottom:25px;
+}
+
+.quiz h3{
+font-size:27px;
+
+color:var(--gold2);
+
+margin-bottom:22px;
+}
+
+.options{
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:12px;
+}
+
+.option{
+padding:14px;
+
+background:#1a140b;
+
+border:1px solid #ffffff10;
+
+border-radius:10px;
+
+color:#eee;
+
+cursor:pointer;
+
+transition:.2s;
+}
+
+.option:hover{
+background:#30230f;
+
+border-color:var(--gold);
+}
+
+.score{
+color:var(--gold);
+
+margin-top:20px;
+}
+
+
+/* ================= RABBIT HOLE ================= */
+
+.rabbit{
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:20px;
+}
+
+.rabbitcard{
+min-height:250px;
+
+padding:30px;
+
+border-radius:17px;
+
+border:1px solid var(--border);
+
+cursor:pointer;
+
+background:
+linear-gradient(
+145deg,
+rgba(10,7,3,.58),
+rgba(7,5,3,.96)
+),
+var(--bg)
+center/cover;
+
+transition:.3s;
+}
+
+.rabbitcard:hover{
+transform:scale(1.015);
+
+border-color:#d8b36a88;
+}
+
+.rabbitcard h3{
+font-size:27px;
+
+color:var(--gold2);
+
+margin-bottom:12px;
+}
+
+.rabbitcard p{
+color:#b3aea1;
+
+line-height:1.8;
+}
+
+
+/* ================= FAVORITES ================= */
+
+.favorites{
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:10px;
+}
+
+.favorite{
+padding:10px 16px;
+
+border-radius:20px;
+
+background:#171107;
+
+border:1px solid var(--border);
+
+color:#ddd;
+
+cursor:pointer;
+}
+
+.saved-item{display:flex;align-items:center;gap:6px;}
+.saved-item .favorite{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.unsave-btn{background:rgba(90,30,30,.75);border:1px solid rgba(220,100,100,.35);color:#ffd4d4;padding:9px 13px;border-radius:20px;cursor:pointer;transition:.25s;}
+.unsave-btn:hover{background:rgba(150,45,45,.8);transform:translateY(-2px);}
+
+
+
+/* ================= MODAL ================= */
+
+.modal{
+display:none;
+
+position:fixed;
+
+inset:0;
+
+z-index:500;
+
+background:#000e;
+
+backdrop-filter:blur(10px);
+
+padding:20px;
+
+align-items:center;
+
+justify-content:center;
+}
+
+.modal.show{
+display:flex;
+}
+
+.modalbox{
+width:min(1100px,97vw);
+
+max-height:94vh;
+
+overflow-y:auto;
+
+background:
+linear-gradient(
+rgba(13,9,4,.97),
+rgba(8,6,3,.99)
+);
+
+border:1px solid var(--border);
+
+border-radius:20px;
+
+box-shadow:
+0 30px 100px #000;
+
+position:relative;
+}
+
+.close{
+position:absolute;
+
+right:17px;
+top:17px;
+
+z-index:20;
+
+width:42px;
+height:42px;
+
+border-radius:50%;
+
+background:#090704dd;
+
+border:1px solid var(--border);
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+}
+
+.modaltop{
+display:grid;
+
+grid-template-columns:
+42% 58%;
+
+min-height:360px;
+}
+
+.modalimg{
+width:100%;
+
+height:100%;
+
+min-height:360px;
+
+object-fit:cover;
+
+background:#181208;
+}
+
+.modalintro{
+padding:45px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+}
+
+.tag{
+font-size:11px;
+
+letter-spacing:4px;
+
+color:var(--gold);
+
+text-transform:uppercase;
+}
+
+.modalintro h2{
+font-size:45px;
+
+color:var(--gold2);
+
+margin:13px 0;
+}
+
+.description{
+font-size:16px;
+
+line-height:1.7;
+
+color:#aaa397;
+}
+
+.modalbody{
+padding:35px 45px 50px;
+}
+
+.infoblock{
+margin-bottom:34px;
+}
+
+.infoblock h3{
+font-size:24px;
+
+color:var(--gold2);
+
+padding-bottom:9px;
+
+border-bottom:
+1px solid #d8b36a22;
+
+margin-bottom:15px;
+}
+
+.infoblock p{
+font-size:16px;
+
+line-height:1.9;
+
+color:#d0cbbd;
+
+margin-bottom:15px;
+}
+
+.facts{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(170px,1fr));
+
+gap:12px;
+
+margin-bottom:35px;
+}
+
+.factsmall{
+padding:17px;
+
+background:#ffffff06;
+
+border:1px solid #d8b36a18;
+
+border-radius:10px;
+}
+
+.factsmall strong{
+display:block;
+
+font-size:10px;
+
+letter-spacing:2px;
+
+color:var(--gold);
+
+margin-bottom:6px;
+
+text-transform:uppercase;
+}
+
+.factsmall span{
+color:#ddd;
+}
+
+.actions{
+display:flex;
+
+flex-wrap:wrap;
+
+gap:10px;
+}
+
+
+/* ================= RELATED ================= */
+
+.related{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(180px,1fr));
+
+gap:10px;
+
+margin-top:15px;
+}
+
+.related button{
+padding:14px;
+
+border-radius:10px;
+
+border:1px solid #d8b36a22;
+
+background:#171107;
+
+color:#ddd;
+
+cursor:pointer;
+
+transition:.2s;
+}
+
+.related button:hover{
+background:#30220f;
+
+border-color:var(--gold);
+}
+
+
+/* ================= LOADER ================= */
+
+.loader{
+padding:80px;
+
+text-align:center;
+
+color:var(--gold);
+}
+
+.spinner{
+width:50px;
+height:50px;
+
+border:3px solid #ffffff18;
+
+border-top-color:var(--gold);
+
+border-radius:50%;
+
+margin:0 auto 20px;
+
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+
+/* ================= TOAST ================= */
+
+.toast{
+position:fixed;
+
+left:50%;
+bottom:25px;
+
+transform:
+translate(-50%,140px);
+
+z-index:1000;
+
+padding:13px 20px;
+
+background:#1b150a;
+
+border:1px solid var(--border);
+
+border-radius:30px;
+
+box-shadow:
+0 10px 35px #000b;
+
+transition:.3s;
+}
+
+.toast.show{
+transform:
+translate(-50%,0);
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+margin-top:100px;
+
+padding:70px 7%;
+
+text-align:center;
+
+background:#040302;
+
+border-top:1px solid var(--border);
+}
+
+footer h2{
+font-size:34px;
+
+letter-spacing:6px;
+
+color:var(--gold);
+}
+
+footer p{
+margin-top:13px;
+
+color:#777166;
+
+line-height:1.8;
+}
+
+footer small{
+display:block;
+
+margin-top:20px;
+
+color:#514d45;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:760px){
+
+nav{
+flex-direction:column;
+
+align-items:flex-start;
+}
+
+.navlinks{
+justify-content:flex-start;
+}
+
+.hero{
+min-height:70vh;
+
+padding-top:50px;
+}
+
+.hero h1{
+font-size:67px;
+}
+
+.searchbox{
+flex-direction:column;
+}
+
+.searchbox button{
+height:48px;
+}
+
+.rabbit{
+grid-template-columns:1fr;
+}
+
+.options{
+grid-template-columns:1fr;
+}
+
+.timeline:before{
+left:8px;
+}
+
+.timeitem,
+.timeitem:nth-child(even){
+width:100%;
+
+margin-left:0;
+
+padding-left:35px;
+
+text-align:left;
+}
+
+.timeitem:nth-child(odd):after,
+.timeitem:nth-child(even):after{
+left:2px;
+}
+
+.modaltop{
+grid-template-columns:1fr;
+}
+
+.modalimg{
+min-height:260px;
+
+max-height:350px;
+}
+
+.modalintro,
+.modalbody{
+padding:25px;
+}
+
+.modalintro h2{
+font-size:35px;
+}
+
+.india{
+padding:30px 20px;
+}
+
+}
+
+
+/* ================= END STYLE ================= */
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ======================================================
+     NAVIGATION
+====================================================== -->
+
+<nav>
+
+<div class="logo">
+
+CHRONOS
+
+<small>
+THE HISTORY ENCYCLOPEDIA
+</small>
+
+</div>
+
+
+<div class="navlinks">
+
+<button
+class="navbtn"
+onclick="scrollToID('categories')"
+>
+Explore
+</button>
+
+<button
+class="navbtn"
+onclick="scrollToID('timeline')"
+>
+Timeline
+</button>
+
+<button
+class="navbtn"
+onclick="scrollToID('quiz')"
+>
+Quiz
+</button>
+
+<button
+class="navbtn"
+onclick="randomTopic()"
+>
+🎲 Surprise Me
+</button>
+
+<button
+class="navbtn"
+onclick="showFavorites()"
+>
+❤️ Saved
+</button>
+
+</div>
+
+</nav>
+
+
+
+<!-- ======================================================
+     HERO
+====================================================== -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+Civilizations • People • Empires • Ideas
+</div>
+
+<div class="hero-icons">
+🏺 ⚔️ 👑 📜 🏛️ 🗺️
+</div>
+
+<h1>
+THE<br>
+<span>PAST.</span>
+</h1>
+
+<p>
+
+Humanity has been building cities, crossing oceans,
+fighting wars, creating religions, inventing machines,
+writing laws and telling stories for thousands of years.
+
+Explore the people, civilizations, empires, revolutions,
+discoveries and events that shaped the world.
+
+</p>
+
+<button
+class="goldbtn"
+onclick="scrollToID('categories')"
+>
+ENTER THE ARCHIVE ↓
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     SEARCH
+====================================================== -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search history... Ashoka, Rome, Chola dynasty, Silk Road, WW2..."
+onkeydown="if(event.key==='Enter')searchHistory()"
+>
+
+<button onclick="searchHistory()">
+SEARCH
+</button>
+
+</div>
+
+<div
+class="status"
+id="status"
+></div>
+
+</section>
+
+
+
+<!-- ======================================================
+     CATEGORIES
+====================================================== -->
+
+<section
+class="section"
+id="categories"
+>
+
+<div class="heading">
+
+<small>
+Choose your era
+</small>
+
+<h2>
+Explore History
+</h2>
+
+<p>
+
+There is far more to history than kings and wars.
+Explore civilizations, ordinary people, science,
+trade, religion, art, technology, migration and ideas.
+
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<!-- ANCIENT -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=85')"
+onclick="category('ancient')"
+>
+
+<div class="emoji">
+🏺
+</div>
+
+<h3>
+Ancient Civilizations
+</h3>
+
+<p>
+Egypt, Mesopotamia, Greece, Rome, Persia, India, China, Maya and more.
+</p>
+
+</div>
+
+
+<!-- INDIA -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85')"
+onclick="category('india')"
+>
+
+<div class="emoji">
+🇮🇳
+</div>
+
+<h3>
+Indian History
+</h3>
+
+<p>
+From the Indus Valley to independence and modern India.
+</p>
+
+</div>
+
+
+<!-- EMPIRES -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85')"
+onclick="category('empires')"
+>
+
+<div class="emoji">
+👑
+</div>
+
+<h3>
+Empires & Dynasties
+</h3>
+
+<p>
+Mauryas, Mughals, Romans, Ottomans, Mongols, Cholas and more.
+</p>
+
+</div>
+
+
+<!-- WARS -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=900&q=85')"
+onclick="category('wars')"
+>
+
+<div class="emoji">
+⚔️
+</div>
+
+<h3>
+Wars & Battles
+</h3>
+
+<p>
+The conflicts that changed borders, governments and societies.
+</p>
+
+</div>
+
+
+<!-- PEOPLE -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85')"
+onclick="category('people')"
+>
+
+<div class="emoji">
+👤
+</div>
+
+<h3>
+Historical People
+</h3>
+
+<p>
+Rulers, scientists, artists, philosophers, activists and explorers.
+</p>
+
+</div>
+
+
+<!-- RELIGION -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85')"
+onclick="category('religion')"
+>
+
+<div class="emoji">
+🛕
+</div>
+
+<h3>
+Religion & Ideas
+</h3>
+
+<p>
+Buddhism, Hinduism, Christianity, Islam and the ideas that shaped societies.
+</p>
+
+</div>
+
+
+<!-- REVOLUTIONS -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=900&q=85')"
+onclick="category('revolutions')"
+>
+
+<div class="emoji">
+🔥
+</div>
+
+<h3>
+Revolutions
+</h3>
+
+<p>
+Political and social revolutions from France to Russia and beyond.
+</p>
+
+</div>
+
+
+<!-- EXPLORATION -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1470214304380-aadaedcfff1b?auto=format&fit=crop&w=900&q=85')"
+onclick="category('exploration')"
+>
+
+<div class="emoji">
+🧭
+</div>
+
+<h3>
+Exploration
+</h3>
+
+<p>
+Voyages, navigation, expeditions and the mapping of the world.
+</p>
+
+</div>
+
+
+<!-- SCIENCE -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=85')"
+onclick="category('science')"
+>
+
+<div class="emoji">
+🔬
+</div>
+
+<h3>
+History of Science
+</h3>
+
+<p>
+Astronomy, medicine, mathematics, physics and scientific revolutions.
+</p>
+
+</div>
+
+
+<!-- TECHNOLOGY -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85')"
+onclick="category('technology')"
+>
+
+<div class="emoji">
+⚙️
+</div>
+
+<h3>
+Technology
+</h3>
+
+<p>
+Printing, steam power, electricity, computers and the digital age.
+</p>
+
+</div>
+
+
+<!-- INDUSTRIAL -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85')"
+onclick="category('industrial')"
+>
+
+<div class="emoji">
+🏭
+</div>
+
+<h3>
+Industrial Revolution
+</h3>
+
+<p>
+Factories, railways, machines, cities and the transformation of work.
+</p>
+
+</div>
+
+
+<!-- CULTURE -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=900&q=85')"
+onclick="category('culture')"
+>
+
+<div class="emoji">
+🎨
+</div>
+
+<h3>
+Art & Culture
+</h3>
+
+<p>
+Architecture, literature, music, art movements and cultural history.
+</p>
+
+</div>
+
+
+<!-- TRADE -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85')"
+onclick="category('trade')"
+>
+
+<div class="emoji">
+💰
+</div>
+
+<h3>
+Trade & Economics
+</h3>
+
+<p>
+Silk Roads, maritime trade, currencies, capitalism and globalization.
+</p>
+
+</div>
+
+
+<!-- COLONIAL -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=900&q=85')"
+onclick="category('colonial')"
+>
+
+<div class="emoji">
+🌎
+</div>
+
+<h3>
+Colonialism
+</h3>
+
+<p>
+Expansion, colonial societies, resistance and decolonization.
+</p>
+
+</div>
+
+
+<!-- WORLD WARS -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1594736797933-d0d1e5d7a3b8?auto=format&fit=crop&w=900&q=85')"
+onclick="category('worldwars')"
+>
+
+<div class="emoji">
+🕊️
+</div>
+
+<h3>
+World Wars
+</h3>
+
+<p>
+The First World War, Second World War and their global consequences.
+</p>
+
+</div>
+
+
+<!-- COLD WAR -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=85')"
+onclick="category('coldwar')"
+>
+
+<div class="emoji">
+☢️
+</div>
+
+<h3>
+Cold War
+</h3>
+
+<p>
+USA, USSR, nuclear politics, proxy wars, space race and espionage.
+</p>
+
+</div>
+
+
+<!-- ARCHAEOLOGY -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=85')"
+onclick="category('archaeology')"
+>
+
+<div class="emoji">
+🏺
+</div>
+
+<h3>
+Archaeology
+</h3>
+
+<p>
+Ruins, excavations, lost cities, ancient objects and discoveries.
+</p>
+
+</div>
+
+
+<!-- SOCIAL -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=85')"
+onclick="category('social')"
+>
+
+<div class="emoji">
+👥
+</div>
+
+<h3>
+Social History
+</h3>
+
+<p>
+Families, workers, education, slavery, gender and everyday life.
+</p>
+
+</div>
+
+
+<!-- MODERN -->
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85')"
+onclick="category('modern')"
+>
+
+<div class="emoji">
+🌐
+</div>
+
+<h3>
+Modern History
+</h3>
+
+<p>
+The 20th and 21st centuries and the world we inherited.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     INDIA
+====================================================== -->
+
+<section class="section">
+
+<div class="india">
+
+<div style="font-size:55px">
+🇮🇳
+</div>
+
+<h2>
+India: Thousands of Years of History
+</h2>
+
+<p>
+
+Explore the Indus Valley Civilization, Vedic period,
+Mahajanapadas, Mauryas, Satavahanas, Guptas,
+Cholas, Delhi Sultanate, Vijayanagara, Mughals,
+Marathas, colonial India, freedom movement,
+partition and independent India.
+
+</p>
+
+<button
+class="goldbtn"
+onclick="openTopic('History of India')"
+>
+EXPLORE INDIAN HISTORY
+</button>
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     TIMELINE
+====================================================== -->
+
+<section
+class="section"
+id="timeline"
+>
+
+<div class="heading">
+
+<small>
+A journey through time
+</small>
+
+<h2>
+The Big Timeline
+</h2>
+
+<p>
+Click an era to begin exploring it.
+</p>
+
+</div>
+
+
+<div class="timeline">
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Prehistory')"
+>
+
+<h3>
+🪨 Prehistory
+</h3>
+
+<p>
+Human origins, stone tools, migration, hunter-gatherers and early settlements.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Ancient history')"
+>
+
+<h3>
+🏺 Ancient World
+</h3>
+
+<p>
+Early civilizations, writing, cities, states and empires.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Classical antiquity')"
+>
+
+<h3>
+🏛️ Classical Age
+</h3>
+
+<p>
+Greece, Rome, Persia, India, China and the intellectual traditions they created.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Middle Ages')"
+>
+
+<h3>
+🏰 Medieval World
+</h3>
+
+<p>
+Kingdoms, religions, trade networks, cities and dynasties.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Renaissance')"
+>
+
+<h3>
+🎨 Renaissance
+</h3>
+
+<p>
+Art, humanism, science, printing and changing European societies.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Early modern period')"
+>
+
+<h3>
+🧭 Early Modern World
+</h3>
+
+<p>
+Oceanic exploration, empires, trade and political transformation.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Industrial Revolution')"
+>
+
+<h3>
+🏭 Industrial Revolution
+</h3>
+
+<p>
+Machines, factories, railways, cities and industrial capitalism.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('World War I')"
+>
+
+<h3>
+⚔️ World War I
+</h3>
+
+<p>
+The conflict that transformed Europe and the international order.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('World War II')"
+>
+
+<h3>
+🌍 World War II
+</h3>
+
+<p>
+The largest global conflict in recorded history.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Cold War')"
+>
+
+<h3>
+☢️ Cold War
+</h3>
+
+<p>
+A global rivalry between the United States and Soviet Union.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeitem">
+
+<div
+class="timecard"
+onclick="openTopic('Contemporary history')"
+>
+
+<h3>
+🌐 Contemporary World
+</h3>
+
+<p>
+Globalization, digital technology and the rapidly changing modern world.
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FEATURED
+====================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Start somewhere
+</small>
+
+<h2>
+Famous Historical Subjects
+</h2>
+
+<p>
+Click anything. Then follow the rabbit hole.
+</p>
+
+</div>
+
+<div
+class="topicgrid"
+id="topics"
+></div>
+
+</section>
+
+
+
+<!-- ======================================================
+     RABBIT HOLES
+====================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+History is connected
+</small>
+
+<h2>
+🕳️ Rabbit Holes
+</h2>
+
+<p>
+One historical question can lead to another... and another...
+</p>
+
+</div>
+
+
+<div class="rabbit">
+
+
+<div
+class="rabbitcard"
+style="--bg:url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1100&q=85')"
+onclick="openTopic('Ashoka')"
+>
+
+<h3>
+🇮🇳 How did Ashoka change India?
+</h3>
+
+<p>
+Ashoka → Maurya Empire → Kalinga War → Buddhism →
+Sanchi → ancient Indian political history.
+</p>
+
+</div>
+
+
+<div
+class="rabbitcard"
+style="--bg:url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1100&q=85')"
+onclick="openTopic('Roman Empire')"
+>
+
+<h3>
+🏛️ How did Rome become an empire?
+</h3>
+
+<p>
+Rome → Republic → Julius Caesar → Augustus →
+Roman expansion → Christianity → transformation.
+</p>
+
+</div>
+
+
+<div
+class="rabbitcard"
+style="--bg:url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1100&q=85')"
+onclick="openTopic('Silk Road')"
+>
+
+<h3>
+🐫 What was the Silk Road really like?
+</h3>
+
+<p>
+Silk Road → China → Central Asia → Persia → Rome →
+religion → technology → disease → cultural exchange.
+</p>
+
+</div>
+
+
+<div
+class="rabbitcard"
+style="--bg:url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1100&q=85')"
+onclick="openTopic('Mongol Empire')"
+>
+
+<h3>
+🐎 How did the Mongols build such a huge empire?
+</h3>
+
+<p>
+Genghis Khan → steppe warfare → China → Persia →
+Russia → trade networks → empire.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FACTS
+====================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+The archive at a glance
+</small>
+
+<h2>
+History Is Bigger Than You Think
+</h2>
+
+</div>
+
+
+<div class="factgrid">
+
+<div class="fact">
+
+<b>🏺</b>
+
+<span>
+Civilizations rose and disappeared long before modern nations existed.
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<b>🗺️</b>
+
+<span>
+Borders have changed repeatedly throughout history.
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<b>🗣️</b>
+
+<span>
+Languages preserve evidence of ancient migrations and cultural contact.
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<b>⚙️</b>
+
+<span>
+Technology repeatedly changed how humans lived and worked.
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<b>🌎</b>
+
+<span>
+Events in distant regions often influenced one another.
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     QUIZ
+====================================================== -->
+
+<section
+class="section"
+id="quiz"
+>
+
+<div class="heading">
+
+<small>
+Test yourself
+</small>
+
+<h2>
+🧠 History Challenge
+</h2>
+
+<p>
+No cheating. Probably.
+</p>
+
+</div>
+
+
+<div class="quiz">
+
+<img
+id="quizImage"
+src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+>
+
+<h3 id="quizQuestion">
+Loading...
+</h3>
+
+<div
+class="options"
+id="quizOptions"
+></div>
+
+<div
+class="score"
+id="quizScore"
+>
+Score: 0
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FAVORITES
+====================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Your personal archive
+</small>
+
+<h2>
+❤️ Saved History
+</h2>
+
+</div>
+
+<div
+class="favorites"
+id="favorites"
+></div>
+
+</section>
+
+
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+<h2>
+CHRONOS
+</h2>
+
+<p>
+
+History isn't just a list of dates.<br>
+It is the story of how humans became what we are.
+
+</p>
+
+<small>
+Historical summaries and images are retrieved dynamically
+from Wikipedia/Wikimedia where available.
+
+</small>
+
+</footer>
+
+
+
+<!-- ======================================================
+     MODAL
+====================================================== -->
+
+<div
+class="modal"
+id="modal"
+>
+
+<div class="modalbox">
+
+<button
+class="close"
+onclick="closeModal()"
+>
+×
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Opening historical archive...
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div
+class="toast"
+id="toast"
+></div>
+
+
+
+<script>
+
+/* ==========================================================
+   CHRONOS
+   HISTORY ENCYCLOPEDIA
+========================================================== */
+
+
+/* ==========================================================
+   LARGE TOPIC DATABASE
+========================================================== */
+
+const data={
+
+
+ancient:[
+
+"Ancient Egypt",
+"Mesopotamia",
+"Sumer",
+"Akkadian Empire",
+"Babylon",
+"Assyria",
+"Ancient Persia",
+"Achaemenid Empire",
+"Ancient Greece",
+"Classical Athens",
+"Sparta",
+"Hellenistic period",
+"Roman Republic",
+"Roman Empire",
+"Byzantine Empire",
+"Phoenicia",
+"Carthage",
+"Ancient China",
+"Shang dynasty",
+"Zhou dynasty",
+"Qin dynasty",
+"Han dynasty",
+"Indus Valley Civilisation",
+"Ancient India",
+"Vedic period",
+"Olmec civilization",
+"Maya civilization",
+"Aztec Empire",
+"Inca Empire",
+"Ancient Nubia",
+"Kingdom of Kush"
+
+],
+
+
+india:[
+
+"Indus Valley Civilisation",
+"Harappan civilisation",
+"Mohenjo-daro",
+"Harappa",
+"Vedic period",
+"Mahajanapadas",
+"Magadha",
+"Nanda Empire",
+"Maurya Empire",
+"Chandragupta Maurya",
+"Ashoka",
+"Kalinga War",
+"Gupta Empire",
+"Chola dynasty",
+"Chalukya dynasty",
+"Pallava dynasty",
+"Satavahana dynasty",
+"Rashtrakuta dynasty",
+"Pala Empire",
+"Pratihara Empire",
+"Delhi Sultanate",
+"Mamluk dynasty",
+"Khalji dynasty",
+"Tughlaq dynasty",
+"Vijayanagara Empire",
+"Bahmani Sultanate",
+"Mughal Empire",
+"Akbar",
+"Shah Jahan",
+"Aurangzeb",
+"Maratha Empire",
+"Chhatrapati Shivaji Maharaj",
+"Sikh Empire",
+"East India Company",
+"British Raj",
+"Indian Rebellion of 1857",
+"Indian independence movement",
+"Indian National Congress",
+"Partition of India",
+"Independence of India",
+"Constitution of India",
+"History of Andhra Pradesh",
+"Kakatiya dynasty",
+"Amaravati",
+"Satavahana dynasty",
+"Krishna Deva Raya"
+
+],
+
+
+empires:[
+
+"Maurya Empire",
+"Gupta Empire",
+"Mughal Empire",
+"Maratha Empire",
+"Roman Empire",
+"Byzantine Empire",
+"Ottoman Empire",
+"Mongol Empire",
+"British Empire",
+"Spanish Empire",
+"Portuguese Empire",
+"French colonial empire",
+"Russian Empire",
+"Qing dynasty",
+"Achaemenid Empire",
+"Sasanian Empire",
+"Umayyad Caliphate",
+"Abbasid Caliphate",
+"Mali Empire",
+"Songhai Empire",
+"Aztec Empire",
+"Inca Empire",
+"Chola dynasty",
+"Vijayanagara Empire",
+"Sikh Empire"
+
+],
+
+
+wars:[
+
+"Peloponnesian War",
+"Pun​ic Wars",
+"Gallic Wars",
+"Battle of Hastings",
+"Crusades",
+"Battle of Agincourt",
+"Thirty Years' War",
+"Seven Years' War",
+"American Revolutionary War",
+"French Revolutionary Wars",
+"Napoleonic Wars",
+"Crimean War",
+"Indian Rebellion of 1857",
+"American Civil War",
+"First Sino-Japanese War",
+"Second Sino-Japanese War",
+"World War I",
+"World War II",
+"Battle of Britain",
+"Battle of Stalingrad",
+"Battle of Midway",
+"Normandy landings",
+"Korean War",
+"Vietnam War",
+"Arab–Israeli conflict",
+"Indo-Pakistani wars",
+"Bangladesh Liberation War",
+"Soviet–Afghan War"
+
+],
+
+
+people:[
+
+"Chandragupta Maurya",
+"Ashoka",
+"Samudragupta",
+"Rajaraja Chola I",
+"Krishnadevaraya",
+"Shivaji",
+"Akbar",
+"Rani Lakshmibai",
+"Mahatma Gandhi",
+"Jawaharlal Nehru",
+"Subhas Chandra Bose",
+"B. R. Ambedkar",
+"Sardar Vallabhbhai Patel",
+"Nelson Mandela",
+"Martin Luther King Jr.",
+"Abraham Lincoln",
+"George Washington",
+"Napoleon",
+"Julius Caesar",
+"Augustus",
+"Cleopatra",
+"Alexander the Great",
+"Genghis Khan",
+"Kublai Khan",
+"Confucius",
+"Sun Tzu",
+"Socrates",
+"Plato",
+"Aristotle",
+"Leonardo da Vinci",
+"Galileo Galilei",
+"Isaac Newton",
+"Marie Curie",
+"Albert Einstein",
+"Charles Darwin",
+"Ada Lovelace",
+"Alan Turing",
+"Amelia Earhart",
+"Marco Polo",
+"Christopher Columbus",
+"Ibn Battuta",
+"Zheng He"
+
+],
+
+
+religion:[
+
+"Hinduism",
+"Buddhism",
+"Jainism",
+"Sikhism",
+"Christianity",
+"Islam",
+"Judaism",
+"Zoroastrianism",
+"Confucianism",
+"Taoism",
+"Shinto",
+"Ancient Greek religion",
+"Ancient Egyptian religion",
+"Roman religion",
+"Vedic religion",
+"Protestant Reformation",
+"Great Schism",
+"Edict of Milan",
+"Council of Nicaea",
+"Crusades"
+
+],
+
+
+revolutions:[
+
+"American Revolution",
+"French Revolution",
+"Haitian Revolution",
+"Industrial Revolution",
+"Revolutions of 1848",
+"Russian Revolution",
+"Chinese Communist Revolution",
+"Xinhai Revolution",
+"Mexican Revolution",
+"Iranian Revolution",
+"Glorious Revolution",
+"Green Revolution",
+"Indian independence movement",
+"Arab Spring"
+
+],
+
+
+exploration:[
+
+"Age of Discovery",
+"Silk Road",
+"Indian Ocean trade",
+"Vasco da Gama",
+"Christopher Columbus",
+"Ferdinand Magellan",
+"James Cook",
+"Marco Polo",
+"Ibn Battuta",
+"Zheng He",
+"Amerigo Vespucci",
+"Roald Amundsen",
+"Ernest Shackleton",
+"Lewis and Clark Expedition",
+"European exploration of Africa",
+"Exploration of Antarctica",
+"Space Race",
+"Apollo program"
+
+],
+
+
+science:[
+
+"History of astronomy",
+"History of mathematics",
+"History of medicine",
+"History of physics",
+"History of chemistry",
+"History of biology",
+"Scientific Revolution",
+"Copernican Revolution",
+"Galileo Galilei",
+"Isaac Newton",
+"Charles Darwin",
+"Louis Pasteur",
+"Marie Curie",
+"Albert Einstein",
+"James Clerk Maxwell",
+"Gregor Mendel",
+"Nicolaus Copernicus",
+"Antonie van Leeuwenhoek",
+"Avicenna",
+"Aryabhata",
+"Brahmagupta",
+"Srinivasa Ramanujan"
+
+],
+
+
+technology:[
+
+"History of technology",
+"Printing press",
+"Gunpowder",
+"Compass",
+"Steam engine",
+"Telegraph",
+"Telephone",
+"Electricity",
+"Internal combustion engine",
+"Automobile",
+"Airplane",
+"Radio",
+"Television",
+"Computer",
+"Internet",
+"World Wide Web",
+"Artificial intelligence",
+"Industrial Revolution",
+"Green Revolution",
+"Space technology"
+
+],
+
+
+industrial:[
+
+"Industrial Revolution",
+"First Industrial Revolution",
+"Second Industrial Revolution",
+"Steam engine",
+"Factory system",
+"Textile industry",
+"Rail transport",
+"Coal mining",
+"Urbanization",
+"Labor movement",
+"Chartism",
+"Capitalism",
+"Socialism",
+"Industrialization",
+"Mass production",
+"Henry Ford",
+"Electric power"
+
+],
+
+
+culture:[
+
+"Renaissance",
+"Baroque",
+"Enlightenment",
+"Romanticism",
+"Modernism",
+"Impressionism",
+"Ancient Greek art",
+"Roman art",
+"Islamic art",
+"Indian classical music",
+"Indian literature",
+"Sanskrit literature",
+"English literature",
+"Chinese art",
+"Japanese art",
+"Architecture",
+"Gothic architecture",
+"Romanesque architecture",
+"Modern architecture",
+"History of cinema",
+"History of photography",
+"History of music"
+
+],
+
+
+trade:[
+
+"Silk Road",
+"Indian Ocean trade",
+"Spice trade",
+"Trans-Saharan trade",
+"Triangular trade",
+"Atlantic slave trade",
+"East India Company",
+"Venice",
+"Maritime republics",
+"Age of Commerce",
+"Mercantilism",
+"Capitalism",
+"Banking",
+"History of money",
+"History of currency",
+"Industrial capitalism",
+"Globalization"
+
+],
+
+
+colonial:[
+
+"Colonialism",
+"European colonialism",
+"British Empire",
+"British Raj",
+"French colonial empire",
+"Spanish Empire",
+"Portuguese Empire",
+"Dutch Empire",
+"Scramble for Africa",
+"Colonial India",
+"Colonialism in Africa",
+"Colonization of the Americas",
+"Decolonization of Africa",
+"Decolonization of Asia",
+"Indian independence movement",
+"Algerian War",
+"Indonesian National Revolution"
+
+],
+
+
+worldwars:[
+
+"World War I",
+"World War II",
+"Causes of World War I",
+"Treaty of Versailles",
+"League of Nations",
+"Rise of fascism",
+"Rise of Nazism",
+"Holocaust",
+"Battle of Britain",
+"Operation Barbarossa",
+"Battle of Stalingrad",
+"Pearl Harbor",
+"Battle of Midway",
+"D-Day",
+"Atomic bombings of Hiroshima and Nagasaki",
+"United Nations",
+"Nuremberg trials"
+
+],
+
+
+coldwar:[
+
+"Cold War",
+"Truman Doctrine",
+"Marshall Plan",
+"NATO",
+"Warsaw Pact",
+"Berlin Blockade",
+"Berlin Wall",
+"Cuban Missile Crisis",
+"Space Race",
+"Arms race",
+"Korean War",
+"Vietnam War",
+"Soviet–Afghan War",
+"Prague Spring",
+"Detente",
+"Fall of the Berlin Wall",
+"Dissolution of the Soviet Union"
+
+],
+
+
+archaeology:[
+
+"Archaeology",
+"Mohenjo-daro",
+"Harappa",
+"Troy",
+"Pompeii",
+"Terracotta Army",
+"Rosetta Stone",
+"Stonehenge",
+"Great Zimbabwe",
+"Machu Picchu",
+"Petra",
+"Angkor",
+"Teotihuacan",
+"Valley of the Kings",
+"Knossos",
+"Çatalhöyük",
+"Olduvai Gorge",
+"Taxila",
+"Sanchi",
+"Ajanta Caves",
+"Ellora Caves"
+
+],
+
+
+social:[
+
+"History of slavery",
+"Abolitionism",
+"Women's suffrage",
+"History of education",
+"History of childhood",
+"Labor history",
+"Working class",
+"Peasant",
+"Urban history",
+"Migration history",
+"History of family",
+"History of marriage",
+"Feminism",
+"Civil rights movement",
+"Social history",
+"Human migration",
+"Population history"
+
+],
+
+
+modern:[
+
+"Modern history",
+"World War I",
+"World War II",
+"Cold War",
+"Decolonization",
+"United Nations",
+"European Union",
+"Indian independence",
+"Partition of India",
+"Chinese Communist Revolution",
+"Fall of the Soviet Union",
+"Digital Revolution",
+"Globalization",
+"September 11 attacks",
+"Arab Spring",
+"History of the Internet"
+
+]
+
+};
+
+
+/* ==========================================================
+   FEATURED
+========================================================== */
+
+const featured=[
+
+"Indus Valley Civilisation",
+"Ancient Egypt",
+"Roman Empire",
+"Maurya Empire",
+"Gupta Empire",
+"Chola dynasty",
+"Mughal Empire",
+"Silk Road",
+"Mongol Empire",
+"Renaissance",
+"Industrial Revolution",
+"French Revolution",
+"World War I",
+"World War II",
+"Cold War",
+"Indian independence movement",
+"History of China",
+"History of Africa",
+"History of Japan",
+"History of the Americas"
+
+];
+
+
+/* ==========================================================
+   DOM
+========================================================== */
+
+const modal=
+document.getElementById("modal");
+
+const modalContent=
+document.getElementById("modalContent");
+
+const status=
+document.getElementById("status");
+
+
+/* ==========================================================
+   SCROLL
+========================================================== */
+
+function scrollToID(id){
+
+const el=
+document.getElementById(id);
+
+if(el){
+
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+}
+
+
+/* ==========================================================
+   FEATURED TOPICS
+========================================================== */
+
+function renderFeatured(){
+
+const box=
+document.getElementById("topics");
+
+box.innerHTML="";
+
+featured.forEach(topic=>{
+
+const card=
+document.createElement("div");
+
+card.className="topic";
+
+card.innerHTML=`
+
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg"
+alt="${escapeHTML(topic)}"
+>
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(topic)}
+</h3>
+
+<p>
+Click to open the historical archive.
+</p>
+
+</div>
+
+`;
+
+card.onclick=
+()=>openTopic(topic);
+
+box.appendChild(card);
+
+loadImage(
+topic,
+card.querySelector("img")
+);
+
+});
+
+}
+
+
+/* ==========================================================
+   CATEGORY
+========================================================== */
+
+function category(type){
+
+const list=
+data[type];
+
+if(!list)return;
+
+const box=
+document.getElementById("topics");
+
+box.innerHTML="";
+
+list.forEach(topic=>{
+
+const card=
+document.createElement("div");
+
+card.className="topic";
+
+card.innerHTML=`
+
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg"
+alt="${escapeHTML(topic)}"
+>
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(topic)}
+</h3>
+
+<p>
+Explore ${escapeHTML(topic)}
+and discover related history.
+</p>
+
+</div>
+
+`;
+
+card.onclick=
+()=>openTopic(topic);
+
+box.appendChild(card);
+
+loadImage(
+topic,
+card.querySelector("img")
+);
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+showToast(
+"📜 Archive loaded."
+);
+
+}
+
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+async function loadImage(topic,img){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+
+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=thumbnail"+
+"&pithumbsize=700"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const page=
+Object.values(
+json.query.pages
+)[0];
+
+if(
+page.thumbnail &&
+page.thumbnail.source
+){
+
+img.src=
+page.thumbnail.source;
+
+}
+
+}
+
+}catch(e){
+
+console.log(
+"Image unavailable:",
+topic
+);
+
+}
+
+}
+
+
+/* ==========================================================
+   SEARCH
+========================================================== */
+
+async function searchHistory(){
+
+const input=
+document.getElementById(
+"searchInput"
+);
+
+const query=
+input.value.trim();
+
+if(!query){
+
+showToast(
+"Type something from history first 📜"
+);
+
+return;
+
+}
+
+status.textContent=
+"🔎 Searching the historical archive...";
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+
+encodeURIComponent(query)+
+"&gsrlimit=15"+
+"&prop=pageimages|extracts|info"+
+"&exintro=1"+
+"&explaintext=1"+
+"&exchars=350"+
+"&piprop=thumbnail"+
+"&pithumbsize=600"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+!json.query ||
+!json.query.pages
+){
+
+status.textContent=
+"No historical subjects found.";
+
+return;
+
+}
+
+const pages=
+Object.values(
+json.query.pages
+);
+
+status.textContent=
+pages.length+
+" historical results found.";
+
+renderSearchResults(
+pages
+);
+
+}catch(e){
+
+status.textContent=
+"Could not reach the archive.";
+
+}
+
+}
+
+
+/* ==========================================================
+   SEARCH RESULTS
+========================================================== */
+
+function renderSearchResults(pages){
+
+const box=
+document.getElementById("topics");
+
+box.innerHTML="";
+
+pages.forEach(page=>{
+
+const card=
+document.createElement("div");
+
+card.className="topic";
+
+const image=
+page.thumbnail
+?
+page.thumbnail.source
+:
+"https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg";
+
+card.innerHTML=`
+
+<img
+src="${image}"
+alt="${escapeHTML(page.title)}"
+>
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(page.title)}
+</h3>
+
+<p>
+${escapeHTML(
+page.extract ||
+"Click to explore this historical subject."
+)}
+</p>
+
+</div>
+
+`;
+
+card.onclick=
+()=>openTopic(
+page.title
+);
+
+box.appendChild(card);
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+
+/* ==========================================================
+   OPEN TOPIC
+========================================================== */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Opening the historical archive...
+
+<br><br>
+
+<b>
+${escapeHTML(topic)}
+</b>
+
+</div>
+
+`;
+
+try{
+
+const url=
+"https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(
+topic.replace(/ /g,"_")
+);
+
+const response=
+await fetch(url);
+
+if(!response.ok){
+
+throw new Error(
+"Article unavailable"
+);
+
+}
+
+const article=
+await response.json();
+
+let image=
+article.originalimage?.source ||
+article.thumbnail?.source ||
+"";
+
+if(!image){
+
+image=
+await findImage(topic);
+
+}
+
+const related=
+await getRelatedTopics(topic);
+
+renderArticle(
+article,
+topic,
+image,
+related
+);
+
+}catch(e){
+
+try{
+
+const result=
+await fallbackSearch(topic);
+
+if(result){
+
+const related=
+await getRelatedTopics(topic);
+
+renderArticle(
+result,
+topic,
+result.thumbnail?.source ||
+"",
+related
+);
+
+}else{
+
+showError(topic);
+
+}
+
+}catch(err){
+
+showError(topic);
+
+}
+
+}
+
+}
+
+
+/* ==========================================================
+   IMAGE SEARCH
+========================================================== */
+
+async function findImage(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+
+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=original"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const page=
+Object.values(
+json.query.pages
+)[0];
+
+if(page.original){
+
+return page.original.source;
+
+}
+
+}
+
+}catch(e){}
+
+return "";
+
+}
+
+
+/* ==========================================================
+   FALLBACK SEARCH
+========================================================== */
+
+async function fallbackSearch(topic){
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+
+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=extracts|pageimages|info"+
+"&explaintext=1"+
+"&exintro=1"+
+"&exchars=4000"+
+"&piprop=thumbnail|original"+
+"&pithumbsize=1000"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const p=
+Object.values(
+json.query.pages
+)[0];
+
+return{
+
+title:p.title,
+
+extract:p.extract,
+
+thumbnail:p.thumbnail,
+
+originalimage:p.original,
+
+content_urls:{
+desktop:{
+page:
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+p.title.replace(/ /g,"_")
+)
+}
+
+}
+
+};
+
+}
+
+return null;
+
+}
+
+
+/* ==========================================================
+   RELATED TOPICS
+========================================================== */
+
+async function getRelatedTopics(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+
+encodeURIComponent(
+topic+" history"
+)+
+"&gsrlimit=7"+
+"&prop=info"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+return Object.values(
+json.query.pages
+)
+.filter(
+p=>
+p.title.toLowerCase() !==
+topic.toLowerCase()
+)
+.slice(0,6)
+.map(
+p=>p.title
+);
+
+}
+
+}catch(e){}
+
+return [];
+
+}
+
+
+/* ==========================================================
+   ARTICLE RENDER
+========================================================== */
+
+function renderArticle(
+article,
+topic,
+image,
+related
+){
+
+const title=
+article.title ||
+topic;
+
+const description=
+article.description ||
+"Historical subject";
+
+const text=
+article.extract ||
+"No historical summary is currently available.";
+
+const wiki=
+article.content_urls?.desktop?.page ||
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+title.replace(/ /g,"_")
+);
+
+const paragraphs=
+makeParagraphs(text);
+
+
+modalContent.innerHTML=`
+
+<div class="modaltop">
+
+
+<div>
+
+${
+image
+?
+
+`
+<img
+class="modalimg"
+src="${image}"
+alt="${escapeHTML(title)}"
+>
+`
+
+:
+
+`
+<div
+class="modalimg"
+style="
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:85px;
+background:
+linear-gradient(
+145deg,
+#30210d,
+#090704
+)
+"
+>
+📜
+</div>
+`
+
+}
+
+</div>
+
+
+<div class="modalintro">
+
+<div class="tag">
+HISTORICAL ARCHIVE
+</div>
+
+<h2>
+${escapeHTML(title)}
+</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="goldbtn">
+❤️ Save
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open('${wiki}','_blank')"
+>
+📖 Open Wikipedia
+</button>
+
+
+<button
+class="smallbtn"
+onclick="rabbitHole('${escapeJS(title)}')"
+>
+🕳️ Rabbit Hole
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modalbody">
+
+
+<div class="facts">
+
+
+<div class="factsmall">
+
+<strong>
+Subject
+</strong>
+
+<span>
+${escapeHTML(title)}
+</span>
+
+</div>
+
+
+<div class="factsmall">
+
+<strong>
+Archive
+</strong>
+
+<span>
+World History
+</span>
+
+</div>
+
+
+<div class="factsmall">
+
+<strong>
+Source
+</strong>
+
+<span>
+Wikipedia / Wikimedia
+</span>
+
+</div>
+
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+📜 Historical Overview
+</h3>
+
+${paragraphs.map(
+p=>`
+
+<p>
+${escapeHTML(p)}
+</p>
+
+`
+).join("")}
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🧭 How to Understand This Topic
+</h3>
+
+<p>
+
+History rarely happens in isolation.
+
+When studying
+<b>${escapeHTML(title)}</b>,
+look at what happened before it,
+the political structures involved,
+the people and societies affected,
+the geography of the period,
+the economy, technology and beliefs of the time,
+and what changed afterward.
+
+Understanding those connections is often more
+valuable than memorizing dates.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🔎 You Might Also Want to Explore
+</h3>
+
+<div class="related">
+
+${
+related.length
+?
+
+related.map(
+item=>
+`
+<button
+onclick="openTopic('${escapeJS(item)}')"
+>
+${escapeHTML(item)}
+</button>
+`
+).join("")
+
+:
+
+`
+<button
+onclick="rabbitHole('${escapeJS(title)}')"
+>
+Find related history
+</button>
+`
+
+}
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🕳️ Follow the Rabbit Hole
+</h3>
+
+<p>
+
+History becomes much more interesting when you
+follow connections instead of stopping at one article.
+
+From here you can explore people, places,
+dynasties, wars, inventions, religions, trade routes,
+social movements and neighboring civilizations.
+
+</p>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="rabbitHole('${escapeJS(title)}')"
+>
+🕳️ Take Me Somewhere
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open('${wiki}','_blank')"
+>
+🌐 Read Full Wikipedia Article
+</button>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🌐 External Exploration
+</h3>
+
+<p>
+
+Want to go beyond this encyclopedia?
+Open the full Wikipedia article for references,
+citations, maps, historical images and additional
+reading.
+
+</p>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="window.open('${wiki}','_blank')"
+>
+📖 Open Wikipedia
+</button>
+
+
+<button
+class="smallbtn"
+onclick="searchWeb('${escapeJS(title)}')"
+>
+🔎 Search More Sources
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+`;
+
+updateSaveButton(title);
+
+}
+
+
+/* ==========================================================
+   RABBIT HOLES
+========================================================== */
+
+const rabbitMap={
+
+
+"Ashoka":[
+"Maurya Empire",
+"Kalinga War",
+"Buddhism",
+"Sanchi",
+"Chandragupta Maurya",
+"Ancient India"
+],
+
+
+"Maurya Empire":[
+"Ashoka",
+"Chandragupta Maurya",
+"Kalinga War",
+"Magadha",
+"Gupta Empire",
+"Ancient India"
+],
+
+
+"Roman Empire":[
+"Roman Republic",
+"Julius Caesar",
+"Augustus",
+"Roman Britain",
+"Byzantine Empire",
+"Christianity"
+],
+
+
+"Mongol Empire":[
+"Genghis Khan",
+"Kublai Khan",
+"Yuan dynasty",
+"Silk Road",
+"Golden Horde",
+"Central Asia"
+],
+
+
+"Silk Road":[
+"Han dynasty",
+"Central Asia",
+"Mongol Empire",
+"Silk",
+"Indian Ocean trade",
+"Islamic Golden Age"
+],
+
+
+"Mughal Empire":[
+"Akbar",
+"Shah Jahan",
+"Aurangzeb",
+"Delhi Sultanate",
+"Maratha Empire",
+"British Raj"
+],
+
+
+"French Revolution":[
+"Enlightenment",
+"Louis XVI",
+"Reign of Terror",
+"Napoleon",
+"American Revolution",
+"Revolutions of 1848"
+],
+
+
+"World War II":[
+"World War I",
+"Adolf Hitler",
+"Nazi Germany",
+"Holocaust",
+"Battle of Stalingrad",
+"Cold War"
+],
+
+
+"World War I":[
+"Imperialism",
+"Militarism",
+"Triple Entente",
+"Triple Alliance",
+"Treaty of Versailles",
+"World War II"
+],
+
+
+"Indian independence movement":[
+"Mahatma Gandhi",
+"Indian National Congress",
+"Subhas Chandra Bose",
+"Indian Rebellion of 1857",
+"British Raj",
+"Partition of India"
+],
+
+
+"Industrial Revolution":[
+"Steam engine",
+"Factory system",
+"Rail transport",
+"Urbanization",
+"Labor movement",
+"Capitalism"
+]
+
+};
+
+
+async function rabbitHole(topic){
+
+const known=
+rabbitMap[topic];
+
+if(known){
+
+const next=
+known[
+Math.floor(
+Math.random()*known.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+return;
+
+}
+
+
+/* Dynamically find related subjects */
+
+try{
+
+const related=
+await getRelatedTopics(topic);
+
+if(
+related &&
+related.length
+){
+
+const next=
+related[
+Math.floor(
+Math.random()*related.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+}else{
+
+randomTopic();
+
+}
+
+}catch(e){
+
+randomTopic();
+
+}
+
+}
+
+
+/* ==========================================================
+   RANDOM
+========================================================== */
+
+const allTopics=
+Object.values(data).flat();
+
+
+function randomTopic(){
+
+const topic=
+allTopics[
+Math.floor(
+Math.random()*allTopics.length
+)
+];
+
+openTopic(topic);
+
+}
+
+
+/* ==========================================================
+   FAVORITES — SAVE / UNSAVE
+========================================================== */
+
+function getFavorites(){
+try{
+return JSON.parse(localStorage.getItem("chronosFavorites"))||[];
+}catch(e){
+return[];
+}
+}
+
+function isFavorite(topic){
+return getFavorites().includes(topic);
+}
+
+function saveFavorite(topic){
+let favorites=getFavorites();
+if(!favorites.includes(topic)){
+favorites.push(topic);
+localStorage.setItem("chronosFavorites",JSON.stringify(favorites));
+showToast("❤️ Added to your archive.");
+}else{
+showToast("Already saved ❤️");
+}
+renderFavorites();
+updateSaveButton(topic);
+}
+
+function unsaveFavorite(topic){
+let favorites=getFavorites();
+favorites=favorites.filter(item=>item!==topic);
+localStorage.setItem("chronosFavorites",JSON.stringify(favorites));
+showToast("🗑️ Removed from your archive.");
+renderFavorites();
+updateSaveButton(topic);
+}
+
+function updateSaveButton(topic){
+const button=document.getElementById("saveButton");
+if(!button)return;
+if(isFavorite(topic)){
+button.textContent="💔 Unsave";
+button.onclick=function(){unsaveFavorite(topic);};
+button.style.background="linear-gradient(135deg,#6f3434,#c76c6c)";
+button.style.color="#fff";
+}else{
+button.textContent="❤️ Save";
+button.onclick=function(){saveFavorite(topic);};
+button.style.background="linear-gradient(135deg,#987237,#ebca7b)";
+button.style.color="#171108";
+}
+}
+
+function renderFavorites(){
+const box=document.getElementById("favorites");
+const favorites=getFavorites();
+if(!favorites.length){
+box.innerHTML=`
+<p style="color:#777;text-align:center;width:100%;padding:25px">
+Your personal historical archive is empty.<br>
+Open a topic and press ❤️ Save.
+</p>`;
+return;
+}
+box.innerHTML="";
+favorites.forEach(topic=>{
+const wrapper=document.createElement("div");
+wrapper.className="saved-item";
+const openButton=document.createElement("button");
+openButton.className="favorite";
+openButton.innerHTML="📜 "+escapeHTML(topic);
+openButton.onclick=function(){openTopic(topic);};
+const removeButton=document.createElement("button");
+removeButton.className="unsave-btn";
+removeButton.innerHTML="✕ Unsave";
+removeButton.onclick=function(event){
+event.stopPropagation();
+unsaveFavorite(topic);
+};
+wrapper.appendChild(openButton);
+wrapper.appendChild(removeButton);
+box.appendChild(wrapper);
+});
+}
+
+function showFavorites(){
+renderFavorites();
+scrollToID("favorites");
+}
+
+
+/* ==========================================================
+   SEARCH WEB
+========================================================== */
+
+function searchWeb(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" history"
+),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+   QUIZ
+========================================================== */
+
+const questions=[
+
+
+{
+q:"Which civilization built the pyramids at Giza?",
+a:[
+"Roman",
+"Egyptian",
+"Mayan",
+"Persian"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"Who was the first emperor of the Maurya Empire?",
+a:[
+"Ashoka",
+"Chandragupta Maurya",
+"Akbar",
+"Samudragupta"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"Which empire was founded by Genghis Khan?",
+a:[
+"Roman Empire",
+"Mongol Empire",
+"Ottoman Empire",
+"Mughal Empire"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"The Renaissance began primarily in which country?",
+a:[
+"France",
+"Spain",
+"Italy",
+"England"
+],
+correct:2,
+image:
+"https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"Which event began in 1789?",
+a:[
+"Russian Revolution",
+"French Revolution",
+"Industrial Revolution",
+"American Civil War"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"Who is strongly associated with India's nonviolent independence movement?",
+a:[
+"Subhas Chandra Bose",
+"Mahatma Gandhi",
+"Akbar",
+"Raja Raja Chola"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"Which event occurred in 1914?",
+a:[
+"World War I began",
+"World War II ended",
+"French Revolution began",
+"Roman Empire fell"
+],
+correct:0,
+image:
+"https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=1200&q=85"
+},
+
+
+{
+q:"Which ancient civilization developed cuneiform writing?",
+a:[
+"Sumer",
+"Rome",
+"Aztec",
+"Viking"
+],
+correct:0,
+image:
+"https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85"
+}
+
+];
+
+
+let quizIndex=0;
+
+let score=0;
+
+
+function loadQuiz(){
+
+const q=
+questions[
+quizIndex%
+questions.length
+];
+
+document.getElementById(
+"quizQuestion"
+).textContent=q.q;
+
+document.getElementById(
+"quizImage"
+).src=q.image;
+
+const options=
+document.getElementById(
+"quizOptions"
+);
+
+options.innerHTML="";
+
+q.a.forEach(
+(answer,index)=>{
+
+const button=
+document.createElement(
+"button"
+);
+
+button.className=
+"option";
+
+button.textContent=
+answer;
+
+button.onclick=
+()=>answerQuiz(index);
+
+options.appendChild(
+button
+);
+
+}
+);
+
+document.getElementById(
+"quizScore"
+).textContent=
+"Score: "+score;
+
+}
+
+
+function answerQuiz(index){
+
+const q=
+questions[
+quizIndex%
+questions.length
+];
+
+if(
+index===q.correct
+){
+
+score++;
+
+showToast(
+"🎉 Correct!"
+);
+
+}else{
+
+showToast(
+"Not quite! Answer: "+
+q.a[q.correct]
+);
+
+}
+
+quizIndex++;
+
+setTimeout(
+loadQuiz,
+700
+);
+
+}
+
+
+/* ==========================================================
+   MODAL
+========================================================== */
+
+function closeModal(){
+
+modal.classList.remove(
+"show"
+);
+
+}
+
+
+modal.addEventListener(
+"click",
+e=>{
+
+if(
+e.target===modal
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+document.addEventListener(
+"keydown",
+e=>{
+
+if(
+e.key==="Escape"
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+/* ==========================================================
+   TOAST
+========================================================== */
+
+function showToast(message){
+
+const toast=
+document.getElementById(
+"toast"
+);
+
+toast.textContent=
+message;
+
+toast.classList.add(
+"show"
+);
+
+setTimeout(
+()=>{
+toast.classList.remove(
+"show"
+);
+},
+2500
+);
+
+}
+
+
+/* ==========================================================
+   PARTICLES
+========================================================== */
+
+const particles=[
+
+"📜",
+"🍂",
+"🏺",
+"✦",
+"⚔️",
+"❧",
+"·"
+
+];
+
+
+function createParticle(){
+
+const p=
+document.createElement(
+"div"
+);
+
+p.className=
+"particle";
+
+p.textContent=
+particles[
+Math.floor(
+Math.random()*
+particles.length
+)
+];
+
+p.style.left=
+Math.random()*100+
+"%";
+
+p.style.fontSize=
+(8+
+Math.random()*15)+
+"px";
+
+p.style.animationDuration=
+(8+
+Math.random()*12)+
+"s";
+
+document.body.appendChild(
+p
+);
+
+setTimeout(
+()=>{
+p.remove();
+},
+20000
+);
+
+}
+
+
+setInterval(
+createParticle,
+900
+);
+
+
+/* ==========================================================
+   TEXT HELPERS
+========================================================== */
+
+function makeParagraphs(text){
+
+const sentences=
+text.match(
+/[^.!?]+[.!?]+/g
+);
+
+if(!sentences){
+
+return [text];
+
+}
+
+const paragraphs=[];
+
+let current="";
+
+sentences.forEach(
+sentence=>{
+
+current+=sentence;
+
+if(
+current.length>500
+){
+
+paragraphs.push(
+current.trim()
+);
+
+current="";
+
+}
+
+}
+);
+
+if(
+current.trim()
+){
+
+paragraphs.push(
+current.trim()
+);
+
+}
+
+return paragraphs;
+
+}
+
+
+function escapeHTML(value){
+
+return String(value)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+return String(value)
+.replace(/\\/g,"\\\\")
+.replace(/'/g,"\\'")
+.replace(/"/g,'\\"')
+.replace(/\n/g," ");
+
+}
+
+
+/* ==========================================================
+   ERROR
+========================================================== */
+
+function showError(topic){
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div style="font-size:65px">
+📜
+</div>
+
+<h2
+style="
+margin:18px;
+color:#d8b36a
+"
+>
+${escapeHTML(topic)}
+</h2>
+
+<p
+style="
+color:#999;
+line-height:1.8;
+max-width:600px;
+margin:auto
+"
+>
+
+We couldn't retrieve a dedicated article for this
+exact spelling.
+
+Try searching for a broader historical term,
+or use the button below to search the web.
+
+</p>
+
+<br>
+
+<button
+class="goldbtn"
+onclick="searchWeb('${escapeJS(topic)}')"
+>
+🔎 SEARCH THE WEB
+</button>
+
+</div>
+
+`;
+
+}
+
+
+/* ==========================================================
+   INIT
+========================================================== */
+
+renderFeatured();
+
+renderFavorites();
+
+loadQuiz();
+
+setTimeout(
+()=>{
+showToast(
+"📜 Welcome to CHRONOS."
+);
+},
+1200
+);
+
+</script>
+
+</body>
+</html
+
+.saved-item{width:100%;justify-content:center;}
+>

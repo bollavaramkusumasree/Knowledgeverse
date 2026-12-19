@@ -1,0 +1,4592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>QUANTUM — The Physics Encyclopedia</title>
+
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+--green:#72a56f;
+--green2:#a9d49d;
+--deep:#050a07;
+--panel:#0c1710;
+--panel2:#132219;
+--cream:#edf1e8;
+--muted:#aab5aa;
+--gold:#d7c47a;
+--border:rgba(114,165,111,.28);
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Georgia,"Times New Roman",serif;
+background:#040806;
+color:var(--cream);
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-10;
+background:
+linear-gradient(rgba(3,8,5,.76),rgba(2,6,4,.97)),
+url("https://images.unsplash.com/photo-1534791547706-88c8b9c8b7f2?auto=format&fit=crop&w=2200&q=90")
+center/cover fixed;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-9;
+pointer-events:none;
+background:
+radial-gradient(circle at 15% 20%,rgba(90,170,100,.13),transparent 28%),
+radial-gradient(circle at 85% 75%,rgba(180,160,70,.08),transparent 30%);
+}
+
+/* NAV */
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+min-height:70px;
+padding:13px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+background:rgba(4,10,6,.96);
+border-bottom:1px solid var(--border);
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+letter-spacing:5px;
+color:var(--green2);
+white-space:nowrap;
+}
+
+.logo small{
+display:block;
+font-size:8px;
+letter-spacing:4px;
+color:#7f9181;
+margin-top:4px;
+}
+
+.navlinks{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+button{
+font-family:inherit;
+}
+
+.navbtn,
+.smallbtn{
+border:1px solid var(--border);
+background:#122016dd;
+color:#edf1e8;
+padding:9px 14px;
+border-radius:22px;
+cursor:pointer;
+transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+background:rgba(114,165,111,.14);
+border-color:#8dc48799;
+transform:translateY(-2px);
+}
+
+.goldbtn{
+border:0;
+background:linear-gradient(135deg,#567f55,#a7c978);
+color:#081006;
+padding:12px 20px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+}
+
+.goldbtn:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:0 8px 30px #70a86a55;
+}
+
+/* HERO */
+
+.hero{
+min-height:78vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:80px 6%;
+}
+
+.hero-inner{
+max-width:1100px;
+}
+
+.eyebrow{
+color:var(--green2);
+letter-spacing:6px;
+font-size:12px;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+
+.hero-icons{
+font-size:29px;
+letter-spacing:13px;
+margin:25px 0;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-8px)}
+}
+
+.hero h1{
+font-size:clamp(65px,11vw,145px);
+line-height:.82;
+color:#f0f5ec;
+text-shadow:0 12px 60px #000;
+}
+
+.hero h1 span{
+color:var(--green2);
+}
+
+.hero p{
+max-width:850px;
+margin:35px auto;
+font-size:19px;
+line-height:1.8;
+color:#c3cdc3;
+}
+
+/* SEARCH */
+
+.searchwrap{
+width:min(1100px,92%);
+margin:-30px auto 60px;
+position:relative;
+z-index:10;
+}
+
+.searchbox{
+display:flex;
+padding:8px;
+background:rgba(6,14,9,.97);
+border:1px solid var(--border);
+border-radius:16px;
+box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+flex:1;
+min-width:0;
+background:transparent;
+border:0;
+outline:0;
+color:white;
+font-family:inherit;
+font-size:17px;
+padding:15px;
+}
+
+.searchbox button{
+border:0;
+background:var(--green2);
+color:#081006;
+border-radius:10px;
+padding:0 25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.status{
+min-height:22px;
+text-align:center;
+color:#96a696;
+padding:13px;
+}
+
+/* SECTIONS */
+
+.section{
+width:min(1250px,92%);
+margin:95px auto;
+}
+
+.heading{
+text-align:center;
+margin-bottom:38px;
+}
+
+.heading small{
+color:var(--green2);
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:11px;
+}
+
+.heading h2{
+font-size:43px;
+margin-top:8px;
+}
+
+.heading p{
+max-width:750px;
+margin:12px auto;
+color:#949f96;
+line-height:1.7;
+}
+
+/* CATEGORIES */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:18px;
+}
+
+.category{
+min-height:205px;
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+padding:25px;
+cursor:pointer;
+position:relative;
+background:
+linear-gradient(145deg,rgba(5,13,8,.55),rgba(4,9,6,.95)),
+var(--bg) center/cover;
+transition:.3s;
+}
+
+.category:hover{
+transform:translateY(-8px);
+border-color:#a9d49d99;
+box-shadow:0 20px 50px #000a;
+}
+
+.category .emoji{
+font-size:38px;
+margin-bottom:18px;
+}
+
+.category h3{
+font-size:20px;
+color:var(--green2);
+}
+
+.category p{
+font-size:13px;
+line-height:1.55;
+color:#abb6ac;
+margin-top:8px;
+}
+
+/* TOPICS */
+
+.topicgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:20px;
+}
+
+.topic{
+background:rgba(8,18,11,.96);
+border:1px solid rgba(114,165,111,.2);
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.topic:hover{
+transform:translateY(-7px);
+border-color:#91c58b99;
+box-shadow:0 18px 45px #000a;
+}
+
+.topic img{
+width:100%;
+height:175px;
+object-fit:cover;
+display:block;
+background:#142117;
+}
+
+.topicbody{
+padding:18px;
+}
+
+.topicbody h3{
+color:var(--green2);
+margin-bottom:8px;
+font-size:19px;
+}
+
+.topicbody p{
+color:#aeb8ae;
+font-size:13px;
+line-height:1.6;
+}
+
+/* FEATURE */
+
+.explorer{
+background:
+linear-gradient(rgba(7,18,11,.78),rgba(7,15,10,.96)),
+url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=85")
+center/cover;
+border:1px solid var(--border);
+border-radius:20px;
+padding:50px;
+text-align:center;
+}
+
+.explorer h2{
+font-size:42px;
+color:var(--green2);
+margin:12px 0;
+}
+
+.explorer p{
+color:#aeb8ae;
+max-width:750px;
+margin:0 auto 25px;
+line-height:1.8;
+}
+
+/* FACTS */
+
+.factstrip{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+}
+
+.factbox{
+padding:22px;
+border-radius:13px;
+background:
+linear-gradient(rgba(7,18,11,.78),rgba(7,15,10,.96)),
+url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80")
+center/cover;
+border:1px solid var(--border);
+text-align:center;
+}
+
+.factbox b{
+font-size:27px;
+display:block;
+color:var(--green2);
+}
+
+.factbox span{
+font-size:12px;
+color:#a9b3a9;
+line-height:1.5;
+}
+
+/* RABBIT HOLES */
+
+.rabbit{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.rabbit-card{
+min-height:250px;
+padding:30px;
+border-radius:18px;
+border:1px solid var(--border);
+background:
+linear-gradient(145deg,rgba(5,14,8,.55),rgba(4,9,6,.96)),
+var(--bg) center/cover;
+cursor:pointer;
+transition:.3s;
+}
+
+.rabbit-card:hover{
+transform:scale(1.015);
+}
+
+.rabbit-card h3{
+font-size:27px;
+color:var(--green2);
+margin-bottom:12px;
+}
+
+.rabbit-card p{
+color:#b5beb5;
+line-height:1.7;
+}
+
+/* QUIZ */
+
+.quiz{
+max-width:850px;
+margin:auto;
+padding:35px;
+border-radius:18px;
+background:rgba(8,18,11,.95);
+border:1px solid var(--border);
+text-align:center;
+}
+
+.quiz-image{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:25px;
+}
+
+.quiz h3{
+font-size:27px;
+color:var(--green2);
+margin-bottom:22px;
+}
+
+.quiz-options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.quiz-option{
+padding:14px;
+background:#17291b;
+border:1px solid #ffffff12;
+border-radius:10px;
+color:#eee;
+cursor:pointer;
+transition:.2s;
+}
+
+.quiz-option:hover{
+background:#2b4930;
+border-color:var(--green2);
+}
+
+.quiz-score{
+margin-top:20px;
+color:var(--green2);
+}
+
+/* SAVED */
+
+.favorites{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.saved-item{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.favorite{
+padding:10px 16px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#152719;
+color:#ddd;
+cursor:pointer;
+}
+
+.unsave-btn{
+background:rgba(90,30,30,.75);
+border:1px solid rgba(220,100,100,.35);
+color:#ffd4d4;
+padding:9px 13px;
+border-radius:20px;
+cursor:pointer;
+transition:.25s;
+}
+
+.unsave-btn:hover{
+background:rgba(150,45,45,.8);
+transform:translateY(-2px);
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:500;
+background:#000d;
+backdrop-filter:blur(9px);
+padding:20px;
+align-items:center;
+justify-content:center;
+}
+
+.modal.show{
+display:flex;
+}
+
+.modalbox{
+width:min(1100px,97vw);
+max-height:93vh;
+overflow-y:auto;
+background:
+linear-gradient(rgba(7,17,10,.97),rgba(7,15,9,.99)),
+url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80")
+center/cover;
+border:1px solid var(--border);
+border-radius:20px;
+box-shadow:0 30px 100px #000;
+position:relative;
+}
+
+.close{
+position:absolute;
+right:18px;
+top:17px;
+z-index:10;
+width:42px;
+height:42px;
+border-radius:50%;
+background:#081009dd;
+border:1px solid var(--border);
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+.modaltop{
+display:grid;
+grid-template-columns:42% 58%;
+min-height:350px;
+}
+
+.modalimg{
+width:100%;
+height:100%;
+min-height:350px;
+object-fit:cover;
+background:#122018;
+}
+
+.modalintro{
+padding:45px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.tag{
+color:var(--green2);
+letter-spacing:4px;
+font-size:11px;
+text-transform:uppercase;
+}
+
+.modalintro h2{
+font-size:46px;
+color:var(--green2);
+margin:13px 0;
+}
+
+.description{
+color:#aeb8ae;
+font-size:16px;
+line-height:1.6;
+}
+
+.modalbody{
+padding:35px 45px 50px;
+}
+
+.infoblock{
+margin-bottom:35px;
+}
+
+.infoblock h3{
+color:var(--green2);
+font-size:24px;
+padding-bottom:9px;
+border-bottom:1px solid #72a56f22;
+margin-bottom:14px;
+}
+
+.infoblock p{
+font-size:16px;
+line-height:1.9;
+color:#d0d5ce;
+}
+
+.facts{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;
+margin-bottom:35px;
+}
+
+.fact{
+padding:17px;
+background:#ffffff06;
+border:1px solid #72a56f1c;
+border-radius:10px;
+}
+
+.fact strong{
+display:block;
+font-size:11px;
+letter-spacing:1px;
+color:var(--green2);
+text-transform:uppercase;
+margin-bottom:6px;
+}
+
+.fact span{
+color:#ddd;
+}
+
+.related{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+}
+
+.related button{
+padding:9px 13px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#122017;
+color:#dce8da;
+cursor:pointer;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+/* LOADER */
+
+.loader{
+padding:70px;
+text-align:center;
+color:var(--green2);
+}
+
+.spinner{
+width:48px;
+height:48px;
+margin:0 auto 20px;
+border:3px solid #ffffff18;
+border-top-color:var(--green2);
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+left:50%;
+bottom:25px;
+transform:translate(-50%,130px);
+background:#17291b;
+border:1px solid var(--border);
+padding:13px 20px;
+border-radius:30px;
+z-index:1000;
+transition:.3s;
+box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{
+transform:translate(-50%,0);
+}
+
+/* FOOTER */
+
+footer{
+padding:65px 7%;
+margin-top:100px;
+text-align:center;
+background:#030704;
+border-top:1px solid var(--border);
+}
+
+footer h2{
+font-size:32px;
+color:var(--green2);
+letter-spacing:5px;
+}
+
+footer p{
+color:#777f76;
+line-height:1.8;
+margin-top:12px;
+}
+
+footer small{
+display:block;
+color:#555;
+margin-top:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+nav{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.navlinks{
+justify-content:flex-start;
+}
+
+.hero{
+min-height:70vh;
+padding-top:50px;
+}
+
+.hero h1{
+font-size:65px;
+}
+
+.searchbox{
+flex-direction:column;
+}
+
+.searchbox button{
+height:48px;
+}
+
+.rabbit{
+grid-template-columns:1fr;
+}
+
+.quiz-options{
+grid-template-columns:1fr;
+}
+
+.modaltop{
+grid-template-columns:1fr;
+}
+
+.modalimg{
+min-height:250px;
+max-height:350px;
+}
+
+.modalintro,
+.modalbody{
+padding:25px;
+}
+
+.modalintro h2{
+font-size:35px;
+}
+
+.saved-item{
+width:100%;
+justify-content:center;
+}
+
+.explorer{
+padding:30px 20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+QUANTUM
+<small>THE PHYSICS ENCYCLOPEDIA</small>
+</div>
+
+<div class="navlinks">
+
+<button class="navbtn" onclick="go('categories')">
+Explore
+</button>
+
+<button class="navbtn" onclick="go('topicsSection')">
+Topics
+</button>
+
+<button class="navbtn" onclick="go('quiz')">
+Quiz
+</button>
+
+<button class="navbtn" onclick="randomTopic()">
+🎲 Surprise Me
+</button>
+
+<button class="navbtn" onclick="showFavorites()">
+❤️ Saved
+</button>
+
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+Matter • Energy • Space • Time
+</div>
+
+<div class="hero-icons">
+⚛️ 🧲 🌌 ⚡ 🔭 🛰️
+</div>
+
+<h1>
+THE<br>
+<span>SCIENCE OF REALITY.</span>
+</h1>
+
+<p>
+What makes objects move?
+Why does gravity exist?
+How does electricity flow?
+What is light?
+What happens inside an atom?
+Why does time slow down?
+What happens at the edge of a black hole?
+
+Explore physics from motion and energy
+to quantum mechanics, relativity,
+particles, stars and the structure of the universe.
+</p>
+
+<button class="goldbtn" onclick="go('categories')">
+EXPLORE PHYSICS ↓
+</button>
+
+</div>
+</section>
+
+
+<!-- SEARCH -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search anything... gravity, photons, black holes, quantum mechanics..."
+onkeydown="if(event.key==='Enter')search()">
+
+<button onclick="search()">
+SEARCH
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+<div class="heading">
+
+<small>Choose your rabbit hole</small>
+
+<h2>Explore Physics</h2>
+
+<p>
+From falling objects and flowing electricity
+to quantum particles and distant galaxies,
+physics describes the rules behind the universe.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=900&q=80')"
+onclick="category('mechanics')">
+
+<div class="emoji">⚙️</div>
+
+<h3>Classical Mechanics</h3>
+
+<p>
+Motion, forces, momentum, energy, gravity, rotation,
+projectiles and Newton's laws.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=80')"
+onclick="category('waves')">
+
+<div class="emoji">〰️</div>
+
+<h3>Waves & Oscillations</h3>
+
+<p>
+Waves, sound, frequency, resonance, harmonics,
+interference and oscillatory motion.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=900&q=80')"
+onclick="category('thermo')">
+
+<div class="emoji">🔥</div>
+
+<h3>Thermodynamics</h3>
+
+<p>
+Heat, temperature, entropy, gases, engines,
+energy transfer and statistical mechanics.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&w=900&q=80')"
+onclick="category('electromagnetism')">
+
+<div class="emoji">⚡</div>
+
+<h3>Electricity & Magnetism</h3>
+
+<p>
+Charge, current, voltage, circuits, electric fields,
+magnetic fields and electromagnetic induction.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=900&q=80')"
+onclick="category('optics')">
+
+<div class="emoji">🔭</div>
+
+<h3>Optics</h3>
+
+<p>
+Light, reflection, refraction, lenses, mirrors,
+diffraction, polarization and lasers.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1534791547706-88c8b9c8b7f2?auto=format&fit=crop&w=900&q=80')"
+onclick="category('quantum')">
+
+<div class="emoji">⚛️</div>
+
+<h3>Quantum Physics</h3>
+
+<p>
+Wave functions, uncertainty, superposition,
+entanglement, tunneling and quantum fields.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80')"
+onclick="category('relativity')">
+
+<div class="emoji">🌀</div>
+
+<h3>Relativity</h3>
+
+<p>
+Spacetime, time dilation, length contraction,
+mass-energy equivalence and curved spacetime.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80')"
+onclick="category('astrophysics')">
+
+<div class="emoji">🌌</div>
+
+<h3>Astrophysics & Cosmology</h3>
+
+<p>
+Stars, galaxies, black holes, dark matter,
+dark energy and the evolution of the universe.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=900&q=80')"
+onclick="category('nuclear')">
+
+<div class="emoji">☢️</div>
+
+<h3>Nuclear Physics</h3>
+
+<p>
+Atomic nuclei, radioactivity, nuclear reactions,
+fission, fusion and nuclear forces.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80')"
+onclick="category('particles')">
+
+<div class="emoji">🔬</div>
+
+<h3>Particle Physics</h3>
+
+<p>
+Quarks, leptons, bosons, antimatter, the Standard
+Model and fundamental interactions.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80')"
+onclick="category('condensed')">
+
+<div class="emoji">💎</div>
+
+<h3>Condensed Matter</h3>
+
+<p>
+Solids, crystals, semiconductors, superconductors,
+magnetism and electronic materials.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80')"
+onclick="category('applied')">
+
+<div class="emoji">🛰️</div>
+
+<h3>Applied Physics</h3>
+
+<p>
+Nanotechnology, medical physics, materials,
+electronics, instrumentation and technology.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80')"
+onclick="category('mathematical')">
+
+<div class="emoji">∑</div>
+
+<h3>Mathematical Physics</h3>
+
+<p>
+Vectors, calculus, differential equations,
+symmetry, tensors and mathematical methods.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80')"
+onclick="category('geophysics')">
+
+<div class="emoji">🌍</div>
+
+<h3>Geophysics</h3>
+
+<p>
+Earth's interior, earthquakes, gravity, magnetic
+fields, atmosphere and planetary physics.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1517976547714-720226b864c1?auto=format&fit=crop&w=900&q=80')"
+onclick="category('experimental')">
+
+<div class="emoji">🧪</div>
+
+<h3>Experimental Physics</h3>
+
+<p>
+Measurements, detectors, laboratories, uncertainty,
+experiments and scientific instrumentation.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80')"
+onclick="category('computational')">
+
+<div class="emoji">💻</div>
+
+<h3>Computational Physics</h3>
+
+<p>
+Numerical methods, simulations, modelling,
+scientific computing and data-driven physics.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- INDIA -->
+
+<section class="section">
+
+<div class="explorer">
+
+<div style="font-size:50px">
+🇮🇳
+</div>
+
+<h2>
+Physics in India
+</h2>
+
+<p>
+Explore India's contributions to physics,
+Indian physicists, astronomy, nuclear science,
+space research, particle physics, materials science
+and major scientific institutions.
+</p>
+
+<button class="goldbtn" onclick="openTopic('Physics in India')">
+EXPLORE INDIA
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FACTS -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>Reality at a glance</small>
+
+<h2>Did You Know?</h2>
+
+</div>
+
+<div class="factstrip">
+
+<div class="factbox">
+<b>⚡ LIGHT</b>
+<span>
+Light in vacuum travels at approximately
+299,792,458 metres per second.
+</span>
+</div>
+
+<div class="factbox">
+<b>🪐 GRAVITY</b>
+<span>
+Gravity is described by general relativity
+as the curvature of spacetime.
+</span>
+</div>
+
+<div class="factbox">
+<b>⚛️ QUANTUM</b>
+<span>
+Quantum systems can exhibit superposition
+and behave differently from classical objects.
+</span>
+</div>
+
+<div class="factbox">
+<b>🔥 ENERGY</b>
+<span>
+Energy can change form while the total
+energy of an isolated system is conserved.
+</span>
+</div>
+
+<div class="factbox">
+<b>🌌 UNIVERSE</b>
+<span>
+Physics studies nature across enormous
+scales, from elementary particles to galaxies.
+</span>
+</div>
+
+</div>
+</section>
+
+
+<!-- TOPICS -->
+
+<section class="section" id="topicsSection">
+
+<div class="heading">
+
+<small>Begin exploring</small>
+
+<h2>Featured Physics</h2>
+
+<p>
+Click any topic to open its physics profile.
+</p>
+
+</div>
+
+<div class="topicgrid" id="topics"></div>
+
+</section>
+
+
+<!-- RABBIT HOLES -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>Follow the connections</small>
+
+<h2>Physics Rabbit Holes</h2>
+
+<p>
+One physical idea almost always leads to another.
+Start somewhere and keep exploring.
+</p>
+
+</div>
+
+<div class="rabbit">
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1534791547706-88c8b9c8b7f2?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Quantum mechanics')">
+
+<h3>
+⚛️ What happens when matter becomes quantum?
+</h3>
+
+<p>
+Follow atoms → wave functions → probability →
+uncertainty → superposition → entanglement.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Newtonian mechanics')">
+
+<h3>
+⚙️ Why do objects move?
+</h3>
+
+<p>
+Follow position → velocity → acceleration →
+force → momentum → energy → conservation laws.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Light')">
+
+<h3>
+💡 What exactly is light?
+</h3>
+
+<p>
+Follow electromagnetic waves → photons →
+reflection → refraction → interference → quantum optics.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Black hole')">
+
+<h3>
+🌀 What happens near a black hole?
+</h3>
+
+<p>
+Follow gravity → spacetime → relativity →
+event horizons → singularities → Hawking radiation.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<div class="heading">
+
+<small>Test your brain</small>
+
+<h2>⚛️ Physics Challenge</h2>
+
+<p>
+How well do you understand the laws of nature?
+</p>
+
+</div>
+
+<div class="quiz">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1534791547706-88c8b9c8b7f2?auto=format&fit=crop&w=1200&q=80">
+
+<h3 id="quizQuestion">
+Loading question...
+</h3>
+
+<div class="quiz-options" id="quizOptions"></div>
+
+<div class="quiz-score" id="quizScore">
+Score: 0
+</div>
+
+</div>
+</section>
+
+
+<!-- SAVED -->
+
+<section class="section" id="saved">
+
+<div class="heading">
+
+<small>Your personal physics library</small>
+
+<h2>❤️ Saved Topics</h2>
+
+<p>
+Save interesting physics concepts and remove them whenever you want.
+</p>
+
+</div>
+
+<div class="favorites" id="favorites"></div>
+
+</section>
+
+
+<footer>
+
+<h2>QUANTUM</h2>
+
+<p>
+The universe is not obligated to make sense to us.<br>
+Physics is our attempt to understand its rules.
+</p>
+
+<small>
+Topic information and imagery are retrieved dynamically
+from Wikipedia/Wikimedia when available.
+</small>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modalbox">
+
+<button class="close" onclick="closeModal()">
+×
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+
+<div class="spinner"></div>
+Researching the physical archive...
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ==========================================================
+QUANTUM — PHYSICS ENCYCLOPEDIA
+========================================================== */
+
+
+/* ==========================================================
+TOPIC DATABASE
+========================================================== */
+
+const data={
+
+
+mechanics:[
+
+"Physics",
+"Mechanics",
+"Classical mechanics",
+"Newtonian mechanics",
+"Kinematics",
+"Dynamics",
+"Statics",
+"Motion",
+"Position",
+"Displacement",
+"Distance",
+"Speed",
+"Velocity",
+"Acceleration",
+"Mass",
+"Force",
+"Weight",
+"Momentum",
+"Impulse",
+"Energy",
+"Kinetic energy",
+"Potential energy",
+"Mechanical energy",
+"Work",
+"Power",
+"Torque",
+"Angular momentum",
+"Rotational motion",
+"Moment of inertia",
+"Center of mass",
+"Gravity",
+"Gravitational field",
+"Newton's laws of motion",
+"Newton's first law",
+"Newton's second law",
+"Newton's third law",
+"Law of universal gravitation",
+"Projectile motion",
+"Free fall",
+"Friction",
+"Static friction",
+"Kinetic friction",
+"Drag",
+"Terminal velocity",
+"Circular motion",
+"Centripetal force",
+"Centrifugal force",
+"Simple harmonic motion",
+"Oscillation",
+"Conservation of momentum",
+"Conservation of energy",
+"Conservation of angular momentum",
+"Lagrangian mechanics",
+"Hamiltonian mechanics",
+"Rigid body",
+"Elasticity",
+"Stress",
+"Strain",
+"Young's modulus",
+"Fluid mechanics",
+"Hydrostatics",
+"Hydrodynamics",
+"Pressure",
+"Buoyancy",
+"Archimedes' principle",
+"Pascal's law",
+"Bernoulli's principle",
+"Viscosity",
+"Reynolds number"
+
+],
+
+
+waves:[
+
+"Wave",
+"Waves",
+"Wave motion",
+"Mechanical wave",
+"Electromagnetic wave",
+"Transverse wave",
+"Longitudinal wave",
+"Wavelength",
+"Frequency",
+"Amplitude",
+"Period",
+"Wave speed",
+"Phase",
+"Phase velocity",
+"Group velocity",
+"Superposition principle",
+"Interference",
+"Constructive interference",
+"Destructive interference",
+"Standing wave",
+"Resonance",
+"Harmonic",
+"Simple harmonic motion",
+"Oscillator",
+"Pendulum",
+"Spring",
+"Damped oscillation",
+"Driven oscillator",
+"Sound",
+"Acoustics",
+"Sound wave",
+"Ultrasound",
+"Infrasound",
+"Doppler effect",
+"Mach number",
+"Shock wave",
+"Seismic wave",
+"P-wave",
+"S-wave",
+"Surface wave",
+"Diffraction",
+"Wave equation",
+"Fourier analysis",
+"Wave packet",
+"Dispersion",
+"Beats",
+"Harmonic oscillator",
+"Musical acoustics",
+"Noise"
+
+],
+
+
+thermo:[
+
+"Thermodynamics",
+"Thermal physics",
+"Temperature",
+"Heat",
+"Thermal energy",
+"Internal energy",
+"Thermal equilibrium",
+"Zeroth law of thermodynamics",
+"First law of thermodynamics",
+"Second law of thermodynamics",
+"Third law of thermodynamics",
+"Entropy",
+"Enthalpy",
+"Free energy",
+"Helmholtz free energy",
+"Gibbs free energy",
+"Heat transfer",
+"Conduction",
+"Convection",
+"Thermal radiation",
+"Specific heat capacity",
+"Latent heat",
+"Thermal expansion",
+"Thermal conductivity",
+"Equation of state",
+"Ideal gas",
+"Ideal gas law",
+"Boyle's law",
+"Charles's law",
+"Gay-Lussac's law",
+"Avogadro's law",
+"Gas laws",
+"Kinetic theory of gases",
+"Boltzmann constant",
+"Maxwell–Boltzmann distribution",
+"Statistical mechanics",
+"Statistical physics",
+"Microstate",
+"Macrostate",
+"Partition function",
+"Heat engine",
+"Heat pump",
+"Refrigerator",
+"Carnot cycle",
+"Otto cycle",
+"Diesel cycle",
+"Thermodynamic cycle",
+"Reversible process",
+"Irreversible process",
+"Adiabatic process",
+"Isothermal process",
+"Isobaric process",
+"Isochoric process",
+"Phase transition",
+"Melting",
+"Boiling",
+"Condensation",
+"Evaporation",
+"Sublimation",
+"Black-body radiation"
+
+],
+
+
+electromagnetism:[
+
+"Electromagnetism",
+"Electricity",
+"Electric charge",
+"Electron",
+"Proton",
+"Electric field",
+"Electric potential",
+"Voltage",
+"Electric current",
+"Resistance",
+"Electrical resistance",
+"Conductance",
+"Conductivity",
+"Ohm's law",
+"Electric circuit",
+"Series circuit",
+"Parallel circuit",
+"Kirchhoff's laws",
+"Capacitance",
+"Capacitor",
+"Inductor",
+"Inductance",
+"Resistor",
+"Electric power",
+"Electric energy",
+"Electrostatics",
+"Coulomb's law",
+"Gauss's law",
+"Electric flux",
+"Electric dipole",
+"Magnetism",
+"Magnetic field",
+"Magnetic flux",
+"Magnetic force",
+"Magnetic moment",
+"Magnetic dipole",
+"Lorentz force",
+"Biot–Savart law",
+"Ampère's law",
+"Electromagnetic induction",
+"Faraday's law",
+"Lenz's law",
+"Electromagnetic wave",
+"Maxwell's equations",
+"Displacement current",
+"Electromagnetic radiation",
+"Electromagnetic spectrum",
+"Radio wave",
+"Microwave",
+"Infrared",
+"Visible spectrum",
+"Ultraviolet",
+"X-ray",
+"Gamma ray",
+"Electric motor",
+"Electric generator",
+"Transformer",
+"Alternating current",
+"Direct current",
+"AC circuit",
+"Power grid",
+"Electromagnetic field"
+
+],
+
+
+optics:[
+
+"Optics",
+"Geometrical optics",
+"Physical optics",
+"Light",
+"Photon",
+"Visible light",
+"Reflection",
+"Refraction",
+"Snell's law",
+"Refractive index",
+"Total internal reflection",
+"Dispersion",
+"Prism",
+"Mirror",
+"Plane mirror",
+"Concave mirror",
+"Convex mirror",
+"Lens",
+"Convex lens",
+"Concave lens",
+"Focal length",
+"Optical power",
+"Magnification",
+"Image formation",
+"Real image",
+"Virtual image",
+"Interference",
+"Young's double-slit experiment",
+"Diffraction",
+"Polarization",
+"Polarizer",
+"Malus's law",
+"Fresnel equations",
+"Coherence",
+"Laser",
+"Laser physics",
+"Holography",
+"Fiber optics",
+"Optical fiber",
+"Photometry",
+"Radiometry",
+"Spectroscopy",
+"Atomic spectroscopy",
+"Optical microscope",
+"Electron microscope",
+"Telescope",
+"Radio telescope",
+"Interferometer",
+"Michelson interferometer",
+"Photoelectric effect",
+"Compton scattering",
+"Wave-particle duality",
+"Photonics",
+"Quantum optics"
+
+],
+
+
+quantum:[
+
+"Quantum mechanics",
+"Quantum physics",
+"Quantum theory",
+"Quantum state",
+"Quantum system",
+"Wave function",
+"Probability amplitude",
+"Superposition principle",
+"Quantum superposition",
+"Quantum measurement",
+"Quantum entanglement",
+"Quantum tunnelling",
+"Quantum interference",
+"Wave-particle duality",
+"Heisenberg uncertainty principle",
+"Schrödinger equation",
+"Schrödinger's cat",
+"Born rule",
+"Observable",
+"Quantum operator",
+"Eigenstate",
+"Eigenvalue",
+"Hamiltonian",
+"Quantum number",
+"Spin",
+"Spin quantum number",
+"Pauli exclusion principle",
+"Fermion",
+"Boson",
+"Quantum field theory",
+"Quantum electrodynamics",
+"Quantum chromodynamics",
+"Quantum information",
+"Quantum computing",
+"Quantum cryptography",
+"Quantum teleportation",
+"Quantum communication",
+"Quantum optics",
+"Quantum thermodynamics",
+"Quantum statistics",
+"Fermi–Dirac statistics",
+"Bose–Einstein statistics",
+"Fermi gas",
+"Bose–Einstein condensate",
+"Quantum harmonic oscillator",
+"Particle in a box",
+"Quantum well",
+"Quantum dot",
+"Zero-point energy",
+"Planck constant",
+"Planck–Einstein relation",
+"De Broglie hypothesis",
+"Dirac equation",
+"Bell's theorem",
+"Bell test",
+"Quantum decoherence",
+"Quantum field",
+"Vacuum state"
+
+],
+
+
+relativity:[
+
+"Relativity",
+"Theory of relativity",
+"Special relativity",
+"General relativity",
+"Albert Einstein",
+"Spacetime",
+"Space-time",
+"Reference frame",
+"Inertial frame",
+"Principle of relativity",
+"Speed of light",
+"Time dilation",
+"Length contraction",
+"Relativity of simultaneity",
+"Proper time",
+"Proper length",
+"Lorentz transformation",
+"Lorentz factor",
+"Minkowski space",
+"Minkowski diagram",
+"Mass-energy equivalence",
+"E=mc2",
+"Relativistic momentum",
+"Relativistic energy",
+"Four-momentum",
+"Four-vector",
+"Equivalence principle",
+"Curved spacetime",
+"Einstein field equations",
+"Gravitational time dilation",
+"Gravitational lens",
+"Gravitational wave",
+"Gravitational radiation",
+"Black hole",
+"Event horizon",
+"Schwarzschild radius",
+"Singularity",
+"Frame-dragging",
+"Geodesic",
+"Cosmological constant",
+"Dark energy",
+"General covariance",
+"Tests of general relativity",
+"Mercury's perihelion",
+"GPS and relativity",
+"Relativistic mechanics",
+"Relativistic mass",
+"Proper velocity"
+
+],
+
+
+astrophysics:[
+
+"Astrophysics",
+"Astronomy",
+"Cosmology",
+"Universe",
+"Observable universe",
+"Galaxy",
+"Milky Way",
+"Galaxy formation",
+"Star",
+"Stellar evolution",
+"Protostar",
+"Main sequence",
+"Red giant",
+"White dwarf",
+"Neutron star",
+"Supernova",
+"Black hole",
+"Stellar black hole",
+"Supermassive black hole",
+"Event horizon",
+"Accretion disk",
+"Quasar",
+"Pulsar",
+"Magnetar",
+"Binary star",
+"Exoplanet",
+"Planet",
+"Asteroid",
+"Comet",
+"Meteor",
+"Solar system",
+"Sun",
+"Solar wind",
+"Heliophysics",
+"Cosmic microwave background",
+"Big Bang",
+"Inflation",
+"Dark matter",
+"Dark energy",
+"Cosmological constant",
+"Expansion of the universe",
+"Hubble's law",
+"Hubble constant",
+"Redshift",
+"Blueshift",
+"Gravitational lensing",
+"Gravitational wave",
+"Cosmic rays",
+"Neutrino astronomy",
+"Planetary science",
+"Astrobiology",
+"Large-scale structure",
+"Galaxy cluster",
+"Cosmic web",
+"Early universe",
+"Fate of the universe"
+
+],
+
+
+nuclear:[
+
+"Nuclear physics",
+"Atomic nucleus",
+"Nucleon",
+"Proton",
+"Neutron",
+"Atomic number",
+"Mass number",
+"Isotope",
+"Radioactive isotope",
+"Radioactivity",
+"Alpha decay",
+"Beta decay",
+"Gamma decay",
+"Alpha particle",
+"Beta particle",
+"Gamma ray",
+"Half-life",
+"Radioactive decay",
+"Nuclear force",
+"Strong nuclear force",
+"Nuclear binding energy",
+"Mass defect",
+"Nuclear reaction",
+"Nuclear fission",
+"Nuclear fusion",
+"Chain reaction",
+"Nuclear reactor",
+"Nuclear power",
+"Nuclear weapon",
+"Tokamak",
+"Fusion reactor",
+"ITER",
+"Neutron star",
+"Nuclear shell model",
+"Liquid drop model",
+"Magic number",
+"Nuclear stability",
+"Nuclear spectroscopy",
+"Neutron diffraction",
+"Neutron scattering",
+"Radiation",
+"Ionizing radiation",
+"Radiation protection",
+"Radiocarbon dating",
+"Nuclear medicine",
+"Radiotherapy",
+"PET scan",
+"Particle accelerator",
+"Cyclotron",
+"Synchrotron"
+
+],
+
+
+particles:[
+
+"Particle physics",
+"Elementary particle",
+"Standard Model",
+"Fundamental interaction",
+"Electromagnetic interaction",
+"Strong interaction",
+"Weak interaction",
+"Gravity",
+"Quark",
+"Up quark",
+"Down quark",
+"Charm quark",
+"Strange quark",
+"Top quark",
+"Bottom quark",
+"Lepton",
+"Electron",
+"Muon",
+"Tau",
+"Neutrino",
+"Electron neutrino",
+"Muon neutrino",
+"Tau neutrino",
+"Photon",
+"Gluon",
+"W boson",
+"Z boson",
+"Higgs boson",
+"Higgs field",
+"Boson",
+"Fermion",
+"Hadron",
+"Baryon",
+"Meson",
+"Proton",
+"Neutron",
+"Antimatter",
+"Antiparticle",
+"Positron",
+"Antiproton",
+"Particle accelerator",
+"Large Hadron Collider",
+"CERN",
+"Particle detector",
+"Feynman diagram",
+"Quantum field theory",
+"Quantum electrodynamics",
+"Quantum chromodynamics",
+"Muon",
+"Neutrino oscillation",
+"CP violation",
+"Symmetry breaking",
+"Beyond the Standard Model",
+"Supersymmetry",
+"String theory",
+"Magnetic monopole"
+
+],
+
+
+condensed:[
+
+"Condensed matter physics",
+"Solid-state physics",
+"Solid",
+"Crystal",
+"Crystal structure",
+"Unit cell",
+"Lattice",
+"Amorphous solid",
+"Metal",
+"Insulator",
+"Semiconductor",
+"Semiconductor physics",
+"Silicon",
+"Band gap",
+"Energy band",
+"Valence band",
+"Conduction band",
+"Fermi level",
+"Electron mobility",
+"Doping",
+"p-n junction",
+"Diode",
+"Transistor",
+"Integrated circuit",
+"Superconductor",
+"Superconductivity",
+"High-temperature superconductivity",
+"Meissner effect",
+"Critical temperature",
+"Magnetism",
+"Ferromagnetism",
+"Antiferromagnetism",
+"Paramagnetism",
+"Diamagnetism",
+"Magnetic domain",
+"Spintronics",
+"Nanomaterials",
+"Nanotechnology",
+"Graphene",
+"Carbon nanotube",
+"Quantum dot",
+"Thin film",
+"Surface physics",
+"Defect physics",
+"Phonon",
+"Electron gas",
+"Fermi gas",
+"Phase transition",
+"Condensed matter theory",
+"Soft matter",
+"Liquid crystal",
+"Polymer physics"
+
+],
+
+
+applied:[
+
+"Applied physics",
+"Medical physics",
+"Biophysics",
+"Materials science",
+"Nanotechnology",
+"Nanophysics",
+"Photonics",
+"Optoelectronics",
+"Semiconductor",
+"Electronics",
+"Microelectronics",
+"Electrical engineering",
+"Acoustics",
+"Medical imaging",
+"Magnetic resonance imaging",
+"Computed tomography",
+"X-ray imaging",
+"Ultrasound imaging",
+"Radiotherapy",
+"Nuclear medicine",
+"Laser medicine",
+"Radiation therapy",
+"Biomechanics",
+"Bioelectricity",
+"Membrane potential",
+"Neural physics",
+"Environmental physics",
+"Atmospheric physics",
+"Climate physics",
+"Plasma physics",
+"Plasma",
+"Fusion energy",
+"Space physics",
+"Solar physics",
+"Instrumentation",
+"Sensor",
+"Detector",
+"Accelerator physics",
+"Reactor physics",
+"Engineering physics",
+"Quantum technology",
+"Quantum sensor",
+"Quantum computer",
+"Renewable energy",
+"Solar cell",
+"Photovoltaic effect",
+"Thermoelectric effect",
+"Energy storage",
+"Battery physics"
+
+],
+
+
+mathematical:[
+
+"Mathematical physics",
+"Mathematical methods in physics",
+"Vector",
+"Vector calculus",
+"Scalar",
+"Tensor",
+"Matrix",
+"Linear algebra",
+"Calculus",
+"Differential calculus",
+"Integral calculus",
+"Partial differential equation",
+"Ordinary differential equation",
+"Fourier transform",
+"Fourier series",
+"Complex analysis",
+"Probability",
+"Statistics",
+"Numerical analysis",
+"Dimensional analysis",
+"Symmetry",
+"Group theory",
+"Lie group",
+"Lie algebra",
+"Topology",
+"Geometry",
+"Differential geometry",
+"Manifold",
+"Tensor calculus",
+"Variational calculus",
+"Calculus of variations",
+"Lagrangian",
+"Hamiltonian",
+"Hamiltonian mechanics",
+"Phase space",
+"Coordinate system",
+"Cartesian coordinates",
+"Polar coordinates",
+"Spherical coordinates",
+"Cylindrical coordinates",
+"Eigenvalue",
+"Eigenvector",
+"Operator",
+"Hilbert space",
+"Metric tensor",
+"Four-vector",
+"Probability distribution",
+"Chaos theory",
+"Nonlinear dynamics",
+"Complex systems"
+
+],
+
+
+geophysics:[
+
+"Geophysics",
+"Earth physics",
+"Planetary physics",
+"Earth's magnetic field",
+"Geomagnetism",
+"Gravity anomaly",
+"Gravimetry",
+"Seismology",
+"Earthquake",
+"Seismic wave",
+"Earthquake magnitude",
+"Richter magnitude scale",
+"Moment magnitude scale",
+"Earth's interior",
+"Crust",
+"Mantle",
+"Core",
+"Outer core",
+"Inner core",
+"Plate tectonics",
+"Continental drift",
+"Volcano",
+"Volcanology",
+"Geothermal energy",
+"Atmospheric physics",
+"Ionosphere",
+"Magnetosphere",
+"Aurora",
+"Solar wind",
+"Ocean physics",
+"Fluid dynamics",
+"Ocean current",
+"Climate physics",
+"Glaciology",
+"Hydrology",
+"Remote sensing",
+"Satellite imaging",
+"Planetary geology",
+"Moon",
+"Mars",
+"Jupiter",
+"Saturn",
+"Earth–Moon system",
+"Tides",
+"Tidal force",
+"Atmospheric circulation",
+"Weather physics"
+
+],
+
+
+experimental:[
+
+"Experimental physics",
+"Physics experiment",
+"Scientific measurement",
+"Measurement uncertainty",
+"Error analysis",
+"Significant figures",
+"Calibration",
+"Precision",
+"Accuracy",
+"Statistical error",
+"Systematic error",
+"Random error",
+"Experimental design",
+"Control experiment",
+"Scientific instrument",
+"Detector",
+"Particle detector",
+"Geiger counter",
+"Cloud chamber",
+"Bubble chamber",
+"Photomultiplier tube",
+"Oscilloscope",
+"Spectrometer",
+"Interferometer",
+"Telescope",
+"Microscope",
+"Accelerator",
+"Cyclotron",
+"Synchrotron",
+"Particle accelerator",
+"Vacuum chamber",
+"Laser interferometer",
+"LIGO",
+"Gravitational-wave detector",
+"Atomic clock",
+"Quantum sensor",
+"Mass spectrometer",
+"Calorimeter",
+"Thermometer",
+"Barometer",
+"Manometer",
+"Voltmeter",
+"Ammeter",
+"Galvanometer",
+"Scientific imaging",
+"Data acquisition",
+"Signal processing",
+"Laboratory physics"
+
+],
+
+
+computational:[
+
+"Computational physics",
+"Scientific computing",
+"Numerical physics",
+"Computer simulation",
+"Numerical analysis",
+"Monte Carlo method",
+"Molecular dynamics",
+"N-body simulation",
+"Finite element method",
+"Finite difference method",
+"Numerical integration",
+"Numerical differentiation",
+"Ordinary differential equation",
+"Partial differential equation",
+"Computational fluid dynamics",
+"Quantum simulation",
+"Quantum computing",
+"Physics-informed neural network",
+"Machine learning in physics",
+"Data analysis",
+"Big data",
+"Scientific visualization",
+"Computer algebra",
+"Symbolic computation",
+"Mathematica",
+"Python",
+"Numerical methods",
+"Chaos simulation",
+"Climate modelling",
+"Astrophysical simulation",
+"Particle simulation",
+"Plasma simulation",
+"Monte Carlo simulation",
+"Random walk",
+"Cellular automaton",
+"Complex systems",
+"Network science",
+"Optimization",
+"Parameter estimation",
+"Inverse problem",
+"Scientific machine learning"
+
+]
+
+};
+
+
+/* ==========================================================
+FEATURED
+========================================================== */
+
+const featured=[
+
+"Newton's laws of motion",
+"Gravity",
+"Energy",
+"Momentum",
+"Electromagnetism",
+"Light",
+"Thermodynamics",
+"Quantum mechanics",
+"Relativity",
+"Black hole",
+"Photon",
+"Electron",
+"Atom",
+"Wave",
+"Entropy",
+"Time dilation",
+"Quantum entanglement",
+"Superconductivity",
+"Dark matter",
+"Big Bang",
+"Particle physics",
+"Standard Model",
+"DNA",
+"Physics in India"
+
+];
+
+
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modalContent");
+const status=document.getElementById("status");
+
+
+/* ==========================================================
+IMAGE FALLBACKS
+========================================================== */
+
+const fallbackImages={
+
+mechanics:"https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1000&q=85",
+
+waves:"https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1000&q=85",
+
+thermo:"https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1000&q=85",
+
+electromagnetism:"https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&w=1000&q=85",
+
+optics:"https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1000&q=85",
+
+quantum:"https://images.unsplash.com/photo-1534791547706-88c8b9c8b7f2?auto=format&fit=crop&w=1000&q=85",
+
+relativity:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=85",
+
+astrophysics:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85",
+
+nuclear:"https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=85",
+
+particles:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=85",
+
+condensed:"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+
+applied:"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=85",
+
+mathematical:"https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1000&q=85",
+
+geophysics:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85",
+
+experimental:"https://images.unsplash.com/photo-1517976547714-720226b864c1?auto=format&fit=crop&w=1000&q=85",
+
+computational:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+
+};
+
+
+/* ==========================================================
+NAVIGATION
+========================================================== */
+
+function go(id){
+
+const el=document.getElementById(id);
+
+if(el){
+
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+}
+
+
+/* ==========================================================
+CATEGORY DETECTION
+========================================================== */
+
+function getCategoryForTopic(topic){
+
+for(const key in data){
+
+if(
+data[key].some(
+x=>x.toLowerCase()===topic.toLowerCase()
+)
+){
+
+return key;
+
+}
+
+}
+
+return "quantum";
+
+}
+
+
+/* ==========================================================
+FEATURED
+========================================================== */
+
+function renderFeatured(){
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+featured.forEach(topic=>{
+createTopicCard(topic,box);
+});
+
+}
+
+
+function createTopicCard(topic,box){
+
+const card=document.createElement("div");
+
+card.className="topic";
+
+
+const img=document.createElement("img");
+
+img.alt=topic;
+
+img.src=
+fallbackImages[
+getCategoryForTopic(topic)
+];
+
+
+const body=document.createElement("div");
+
+body.className="topicbody";
+
+
+const h3=document.createElement("h3");
+
+h3.textContent=topic;
+
+
+const p=document.createElement("p");
+
+p.textContent=
+"Explore the physics, principles, history, applications and significance of "+topic+".";
+
+
+body.appendChild(h3);
+body.appendChild(p);
+
+card.appendChild(img);
+card.appendChild(body);
+
+
+card.onclick=()=>openTopic(topic);
+
+box.appendChild(card);
+
+loadImage(topic,img);
+
+}
+
+
+/* ==========================================================
+CATEGORY
+========================================================== */
+
+function category(type){
+
+const list=data[type];
+
+if(!list)return;
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+list.forEach(topic=>{
+createTopicCard(topic,box);
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+showToast(
+"⚛️ "+list.length+" physics topics loaded."
+);
+
+}
+
+
+/* ==========================================================
+WIKIPEDIA IMAGE
+========================================================== */
+
+async function loadImage(topic,img){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=thumbnail"+
+"&pithumbsize=800"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+if(!response.ok)
+throw new Error("Image request failed");
+
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const page=
+Object.values(json.query.pages)[0];
+
+if(
+page &&
+page.thumbnail &&
+page.thumbnail.source
+){
+
+img.src=page.thumbnail.source;
+
+}
+
+}
+
+}catch(error){
+
+console.log(
+"Using physics fallback image:",
+topic
+);
+
+}
+
+}
+
+
+/* ==========================================================
+SEARCH
+========================================================== */
+
+async function search(){
+
+const input=document.getElementById("searchInput");
+
+const query=input.value.trim();
+
+if(!query){
+
+showToast(
+"Type a physics topic first ⚛️"
+);
+
+return;
+
+}
+
+status.textContent=
+"🔎 Searching the physics archive...";
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(query)+
+"&gsrlimit=12"+
+"&prop=pageimages|extracts|info"+
+"&exintro=1"+
+"&explaintext=1"+
+"&exchars=350"+
+"&piprop=thumbnail"+
+"&pithumbsize=700"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+if(!response.ok)
+throw new Error("Search failed");
+
+const json=await response.json();
+
+if(
+!json.query ||
+!json.query.pages
+){
+
+status.textContent=
+"Nothing found.";
+
+return;
+
+}
+
+const pages=
+Object.values(json.query.pages);
+
+status.textContent=
+pages.length+" results found.";
+
+renderSearchResults(pages);
+
+}catch(error){
+
+console.error(error);
+
+status.textContent=
+"Could not connect to Wikipedia.";
+
+}
+
+}
+
+
+/* ==========================================================
+SEARCH RESULTS
+========================================================== */
+
+function renderSearchResults(pages){
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+pages.forEach(page=>{
+
+const card=document.createElement("div");
+
+card.className="topic";
+
+
+const img=document.createElement("img");
+
+img.alt=page.title;
+
+img.src=
+page.thumbnail?.source ||
+fallbackImages[
+getCategoryForTopic(page.title)
+];
+
+
+const body=document.createElement("div");
+
+body.className="topicbody";
+
+
+const h3=document.createElement("h3");
+
+h3.textContent=page.title;
+
+
+const p=document.createElement("p");
+
+p.textContent=
+page.extract ||
+"Click to explore this physics topic.";
+
+
+body.appendChild(h3);
+body.appendChild(p);
+
+card.appendChild(img);
+card.appendChild(body);
+
+
+card.onclick=()=>{
+openTopic(page.title);
+};
+
+box.appendChild(card);
+
+
+if(!page.thumbnail){
+
+loadImage(
+page.title,
+img
+);
+
+}
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+
+/* ==========================================================
+OPEN TOPIC
+========================================================== */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching
+<b>${escapeHTML(topic)}</b>...
+
+</div>
+
+`;
+
+try{
+
+const url=
+"https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(
+topic.replace(/ /g,"_")
+);
+
+const response=await fetch(url);
+
+if(!response.ok)
+throw new Error("Article unavailable");
+
+const article=await response.json();
+
+let image=
+article.originalimage?.source ||
+article.thumbnail?.source ||
+"";
+
+
+if(!image){
+
+image=await findImage(topic);
+
+}
+
+
+renderArticle(
+article,
+topic,
+image
+);
+
+
+}catch(error){
+
+console.log(
+"Direct Wikipedia lookup failed:",
+topic
+);
+
+try{
+
+const result=
+await fallbackSearch(topic);
+
+if(result){
+
+renderArticle(
+result,
+topic,
+result.originalimage?.source ||
+result.thumbnail?.source ||
+""
+);
+
+}else{
+
+showError(topic);
+
+}
+
+}catch(err){
+
+showError(topic);
+
+}
+
+}
+
+}
+
+
+/* ==========================================================
+FIND IMAGE
+========================================================== */
+
+async function findImage(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=original"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+const json=await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const page=
+Object.values(json.query.pages)[0];
+
+if(
+page &&
+page.original &&
+page.original.source
+){
+
+return page.original.source;
+
+}
+
+}
+
+}catch(error){
+
+console.log(
+"Image lookup failed:",
+topic
+);
+
+}
+
+return "";
+
+}
+
+
+/* ==========================================================
+FALLBACK WIKIPEDIA SEARCH
+========================================================== */
+
+async function fallbackSearch(topic){
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=extracts|pageimages|info"+
+"&explaintext=1"+
+"&exintro=1"+
+"&exchars=4000"+
+"&piprop=thumbnail|original"+
+"&pithumbsize=1000"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+const json=await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const p=
+Object.values(
+json.query.pages
+)[0];
+
+return{
+
+title:p.title,
+
+extract:p.extract,
+
+description:
+p.description || "",
+
+thumbnail:p.thumbnail,
+
+originalimage:p.original,
+
+content_urls:{
+desktop:{
+page:
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+p.title.replace(/ /g,"_")
+)
+}
+}
+
+};
+
+}
+
+return null;
+
+}
+
+
+/* ==========================================================
+ARTICLE MODAL
+========================================================== */
+
+function renderArticle(
+article,
+topic,
+image
+){
+
+const title=
+article.title ||
+topic;
+
+const description=
+article.description ||
+"Physics topic";
+
+const text=
+article.extract ||
+"No summary is available.";
+
+const wiki=
+article.content_urls?.desktop?.page ||
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+title.replace(/ /g,"_")
+);
+
+const paragraphs=
+makeParagraphs(text);
+
+const fallback=
+fallbackImages[
+getCategoryForTopic(title)
+];
+
+const finalImage=
+image || fallback;
+
+const related=
+getRelatedTopics(title);
+
+
+modalContent.innerHTML=`
+
+<div class="modaltop">
+
+<div>
+
+<img
+class="modalimg"
+src="${escapeHTML(finalImage)}"
+alt="${escapeHTML(title)}"
+onerror="this.src='${escapeJS(fallback)}'">
+
+</div>
+
+
+<div class="modalintro">
+
+<div class="tag">
+PHYSICAL ARCHIVE
+</div>
+
+<h2>
+${escapeHTML(title)}
+</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="goldbtn">
+❤️ Save
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open(
+'${escapeJS(wiki)}',
+'_blank'
+)">
+📖 Full Article
+</button>
+
+
+<button
+class="smallbtn"
+onclick="rabbitHole(
+'${escapeJS(title)}'
+)">
+🕳️ Rabbit Hole
+</button>
+
+</div>
+
+</div>
+</div>
+
+
+<div class="modalbody">
+
+
+<div class="facts">
+
+<div class="fact">
+
+<strong>
+Topic
+</strong>
+
+<span>
+${escapeHTML(title)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Category
+</strong>
+
+<span>
+${escapeHTML(
+getCategoryForTopic(title)
+)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Source
+</strong>
+
+<span>
+Wikipedia / Wikimedia
+</span>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+⚛️ Physical Overview
+</h3>
+
+${paragraphs.map(
+p=>`
+
+<p style="margin-bottom:15px">
+${escapeHTML(p)}
+</p>
+
+`
+).join("")}
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🧠 How to Understand This Topic
+</h3>
+
+<p>
+
+Physics becomes easier when you connect
+<b>${escapeHTML(title)}</b>
+with matter, energy, motion, forces,
+fields, waves, space, time and measurement.
+
+Ask what the physical system is,
+which quantities describe it,
+what laws govern it,
+what can be measured,
+and what happens when its conditions change.
+
+Physics is deeply connected:
+
+motion connects to forces,
+
+forces connect to energy,
+
+energy connects to matter,
+
+fields connect to particles,
+
+quantum mechanics describes the microscopic world,
+
+and relativity describes gravity and spacetime.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🔎 You Might Also Want to Explore
+</h3>
+
+<div class="related">
+
+${
+related.length
+?
+related.map(
+item=>`
+
+<button
+onclick="openTopic('${escapeJS(item)}')">
+
+${escapeHTML(item)}
+
+</button>
+
+`
+).join("")
+:
+
+`
+
+<button
+onclick="rabbitHole('${escapeJS(title)}')">
+
+Find related physics
+
+</button>
+
+`
+
+}
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🕳️ Follow the Physics Rabbit Hole
+</h3>
+
+<p>
+
+Don't stop at one concept.
+
+Follow the connections between
+matter, energy, forces, fields,
+waves, particles, spacetime and the universe.
+
+One equation in physics can open
+an entire new branch of questions.
+
+</p>
+
+<br>
+
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="rabbitHole(
+'${escapeJS(title)}'
+)">
+🕳️ Take Me Somewhere
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open(
+'${escapeJS(wiki)}',
+'_blank'
+)">
+🌐 Read Full Wikipedia Article
+</button>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🌐 External Exploration
+</h3>
+
+<p>
+
+Wikipedia provides references,
+additional images, diagrams,
+citations and links for deeper exploration.
+
+</p>
+
+<br>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="window.open(
+'${escapeJS(wiki)}',
+'_blank'
+)">
+📖 Open Wikipedia
+</button>
+
+
+<button
+class="smallbtn"
+onclick="searchWeb(
+'${escapeJS(title)}'
+)">
+🔎 Search More Sources
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+
+updateSaveButton(title);
+
+}
+
+
+/* ==========================================================
+RELATED TOPICS
+========================================================== */
+
+function getRelatedTopics(topic){
+
+const lower=topic.toLowerCase();
+
+const related=[];
+
+for(const key in data){
+
+const list=data[key];
+
+if(
+list.some(
+x=>x.toLowerCase()===lower
+)
+){
+
+list.forEach(item=>{
+
+if(
+item.toLowerCase()!==lower &&
+related.length<8
+){
+
+related.push(item);
+
+}
+
+});
+
+}
+
+}
+
+return related;
+
+}
+
+
+/* ==========================================================
+RABBIT HOLE MAP
+========================================================== */
+
+const rabbitMap={
+
+"Gravity":[
+"Newton's laws of motion",
+"Mass",
+"Acceleration",
+"General relativity",
+"Spacetime",
+"Black hole"
+],
+
+"Newton's laws of motion":[
+"Force",
+"Mass",
+"Acceleration",
+"Momentum",
+"Energy",
+"Gravity"
+],
+
+"Energy":[
+"Kinetic energy",
+"Potential energy",
+"Work",
+"Power",
+"Conservation of energy",
+"Thermodynamics"
+],
+
+"Momentum":[
+"Force",
+"Impulse",
+"Conservation of momentum",
+"Angular momentum",
+"Collision",
+"Kinematics"
+],
+
+"Light":[
+"Photon",
+"Electromagnetic wave",
+"Reflection",
+"Refraction",
+"Interference",
+"Quantum optics"
+],
+
+"Quantum mechanics":[
+"Wave function",
+"Superposition",
+"Uncertainty principle",
+"Quantum entanglement",
+"Quantum tunnelling",
+"Quantum field theory"
+],
+
+"Black hole":[
+"Gravity",
+"General relativity",
+"Event horizon",
+"Spacetime",
+"Gravitational wave",
+"Hawking radiation"
+],
+
+"Thermodynamics":[
+"Temperature",
+"Heat",
+"Entropy",
+"Internal energy",
+"Statistical mechanics",
+"Heat engine"
+],
+
+"Electromagnetism":[
+"Electric field",
+"Magnetic field",
+"Maxwell's equations",
+"Electromagnetic wave",
+"Electric charge",
+"Photon"
+],
+
+"Electron":[
+"Electric charge",
+"Atom",
+"Quantum mechanics",
+"Photon",
+"Electronvolt",
+"Particle physics"
+],
+
+"Atom":[
+"Electron",
+"Proton",
+"Neutron",
+"Quantum mechanics",
+"Atomic nucleus",
+"Quantum number"
+],
+
+"Relativity":[
+"Special relativity",
+"General relativity",
+"Spacetime",
+"Time dilation",
+"Black hole",
+"Gravitational wave"
+],
+
+"Physics in India":[
+"C. V. Raman",
+"Satyendra Nath Bose",
+"Meghnad Saha",
+"Homi J. Bhabha",
+"Vikram Sarabhai",
+"Indian Space Research Organisation"
+]
+
+};
+
+
+async function rabbitHole(topic){
+
+const known=rabbitMap[topic];
+
+if(known){
+
+const next=
+known[
+Math.floor(
+Math.random()*known.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+return;
+
+}
+
+
+const related=getRelatedTopics(topic);
+
+if(related.length){
+
+const next=
+related[
+Math.floor(
+Math.random()*related.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+return;
+
+}
+
+
+const choices=[
+
+"Gravity",
+"Quantum mechanics",
+"Light",
+"Energy",
+"Electromagnetism",
+"Relativity",
+"Black hole",
+"Thermodynamics"
+
+];
+
+const next=
+choices[
+Math.floor(
+Math.random()*choices.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+}
+
+
+/* ==========================================================
+ERROR
+========================================================== */
+
+function showError(topic){
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div style="font-size:70px">
+⚛️
+</div>
+
+<h2
+style="margin:18px;color:#a9d49d">
+
+${escapeHTML(topic)}
+
+</h2>
+
+<p
+style="color:#999;line-height:1.8">
+
+We couldn't retrieve this physics article.
+
+Try another spelling or search for a broader
+physics concept.
+
+</p>
+
+<br>
+
+<button
+class="goldbtn"
+onclick="searchFor(
+'${escapeJS(topic)}'
+)">
+
+SEARCH THE WEB
+
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function searchFor(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" physics"
+),
+"_blank"
+);
+
+}
+
+
+function searchWeb(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" physics"
+),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+SAVE / UNSAVE
+========================================================== */
+
+function getFavorites(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(
+"quantumFavorites"
+)
+)||[];
+
+}catch(error){
+
+return[];
+
+}
+
+}
+
+
+function isFavorite(topic){
+
+return getFavorites().includes(topic);
+
+}
+
+
+function saveFavorite(topic){
+
+let favorites=getFavorites();
+
+if(
+!favorites.includes(topic)
+){
+
+favorites.push(topic);
+
+localStorage.setItem(
+"quantumFavorites",
+JSON.stringify(favorites)
+);
+
+showToast(
+"❤️ Saved to your physics library."
+);
+
+}else{
+
+showToast(
+"Already saved ❤️"
+);
+
+}
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+function unsaveFavorite(topic){
+
+let favorites=getFavorites();
+
+favorites=
+favorites.filter(
+item=>item!==topic
+);
+
+localStorage.setItem(
+"quantumFavorites",
+JSON.stringify(favorites)
+);
+
+showToast(
+"🗑️ Removed from your physics library."
+);
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+/* ==========================================================
+SAVE BUTTON
+========================================================== */
+
+function updateSaveButton(topic){
+
+const button=
+document.getElementById(
+"saveButton"
+);
+
+if(!button)return;
+
+if(
+isFavorite(topic)
+){
+
+button.textContent=
+"💔 Unsave";
+
+button.onclick=function(){
+unsaveFavorite(topic);
+};
+
+button.style.background=
+"linear-gradient(135deg,#6f3434,#c76c6c)";
+
+button.style.color="#fff";
+
+}else{
+
+button.textContent=
+"❤️ Save";
+
+button.onclick=function(){
+saveFavorite(topic);
+};
+
+button.style.background=
+"linear-gradient(135deg,#567f55,#a7c978)";
+
+button.style.color="#081006";
+
+}
+
+}
+
+
+/* ==========================================================
+DISPLAY SAVED
+========================================================== */
+
+function renderFavorites(){
+
+const box=
+document.getElementById(
+"favorites"
+);
+
+const favorites=getFavorites();
+
+if(!favorites.length){
+
+box.innerHTML=`
+
+<p
+style="
+color:#777;
+text-align:center;
+width:100%;
+padding:25px;
+">
+
+Your physics library is empty.<br>
+
+Open a topic and click
+❤️ Save.
+
+</p>
+
+`;
+
+return;
+
+}
+
+box.innerHTML="";
+
+favorites.forEach(topic=>{
+
+const wrapper=
+document.createElement("div");
+
+wrapper.className="saved-item";
+
+
+const openButton=
+document.createElement("button");
+
+openButton.className="favorite";
+
+openButton.innerHTML=
+"⚛️ "+escapeHTML(topic);
+
+openButton.onclick=function(){
+openTopic(topic);
+};
+
+
+const removeButton=
+document.createElement("button");
+
+removeButton.className="unsave-btn";
+
+removeButton.innerHTML="✕ Unsave";
+
+removeButton.onclick=function(event){
+
+event.stopPropagation();
+
+unsaveFavorite(topic);
+
+};
+
+
+wrapper.appendChild(openButton);
+wrapper.appendChild(removeButton);
+
+box.appendChild(wrapper);
+
+});
+
+}
+
+
+/* ==========================================================
+SHOW FAVORITES
+========================================================== */
+
+function showFavorites(){
+
+renderFavorites();
+
+document
+.getElementById("saved")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ==========================================================
+QUIZ
+========================================================== */
+
+const questions=[
+
+{
+
+q:"What is the SI unit of force?",
+
+a:[
+"Joule",
+"Newton",
+"Watt",
+"Pascal"
+],
+
+correct:1,
+
+image:
+"https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which quantity is conserved in an isolated system?",
+
+a:[
+"Energy",
+"Velocity",
+"Acceleration",
+"Force"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"What is the approximate speed of light in vacuum?",
+
+a:[
+"3 × 10⁸ m/s",
+"3 × 10⁵ m/s",
+"3 × 10³ m/s",
+"3 × 10¹⁰ m/s"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which particle carries a negative electric charge?",
+
+a:[
+"Proton",
+"Neutron",
+"Electron",
+"Photon"
+],
+
+correct:2,
+
+image:
+"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which law explains the relationship between voltage, current and resistance?",
+
+a:[
+"Newton's law",
+"Hooke's law",
+"Ohm's law",
+"Snell's law"
+],
+
+correct:2,
+
+image:
+"https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"What does the second law of thermodynamics introduce as a key concept?",
+
+a:[
+"Charge",
+"Entropy",
+"Momentum",
+"Voltage"
+],
+
+correct:1,
+
+image:
+"https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which theory describes gravity as curved spacetime?",
+
+a:[
+"Quantum mechanics",
+"General relativity",
+"Thermodynamics",
+"Classical optics"
+],
+
+correct:1,
+
+image:
+"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which phenomenon allows a quantum particle to pass through a classically forbidden barrier?",
+
+a:[
+"Refraction",
+"Quantum tunnelling",
+"Diffraction",
+"Convection"
+],
+
+correct:1,
+
+image:
+"https://images.unsplash.com/photo-1534791547706-88c8b9c8b7f2?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which particle is associated with the electromagnetic interaction?",
+
+a:[
+"Photon",
+"Neutron",
+"Proton",
+"Neutrino"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"What is the event horizon of a black hole?",
+
+a:[
+"A solid surface",
+"The boundary beyond which escape to the outside is impossible",
+"The center of a galaxy",
+"A type of star"
+],
+
+correct:1,
+
+image:
+"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which phenomenon describes the bending of light around massive objects?",
+
+a:[
+"Gravitational lensing",
+"Polarization",
+"Diffusion",
+"Conduction"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+
+{
+
+q:"Which force keeps planets in orbit around stars?",
+
+a:[
+"Electromagnetic force",
+"Friction",
+"Gravity",
+"Nuclear force"
+],
+
+correct:2,
+
+image:
+"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80"
+
+}
+
+];
+
+
+let quizIndex=0;
+let score=0;
+
+
+function loadQuiz(){
+
+const q=
+questions[
+quizIndex %
+questions.length
+];
+
+
+document.getElementById(
+"quizQuestion"
+).textContent=q.q;
+
+
+document.getElementById(
+"quizImage"
+).src=q.image;
+
+
+const options=
+document.getElementById(
+"quizOptions"
+);
+
+options.innerHTML="";
+
+
+q.a.forEach(
+(answer,index)=>{
+
+const button=
+document.createElement("button");
+
+button.className=
+"quiz-option";
+
+button.textContent=
+answer;
+
+button.onclick=()=>{
+answerQuiz(index);
+};
+
+options.appendChild(button);
+
+}
+);
+
+
+document.getElementById(
+"quizScore"
+).textContent=
+"Score: "+score;
+
+}
+
+
+function answerQuiz(index){
+
+const q=
+questions[
+quizIndex %
+questions.length
+];
+
+
+if(
+index===q.correct
+){
+
+score++;
+
+showToast(
+"🎉 Correct!"
+);
+
+}else{
+
+showToast(
+"Not quite! Answer: "+
+q.a[q.correct]
+);
+
+}
+
+
+quizIndex++;
+
+setTimeout(
+loadQuiz,
+700
+);
+
+}
+
+
+/* ==========================================================
+RANDOM TOPIC
+========================================================== */
+
+const allTopics=[
+...new Set(
+Object.values(data).flat()
+)
+];
+
+
+function randomTopic(){
+
+const topic=
+allTopics[
+Math.floor(
+Math.random()*
+allTopics.length
+)
+];
+
+openTopic(topic);
+
+}
+
+
+/* ==========================================================
+TEXT HELPERS
+========================================================== */
+
+function makeParagraphs(text){
+
+const sentences=
+text.match(
+/[^.!?]+[.!?]+/g
+);
+
+if(!sentences){
+
+return [text];
+
+}
+
+const paragraphs=[];
+
+let current="";
+
+sentences.forEach(
+sentence=>{
+
+current+=sentence;
+
+if(
+current.length>500
+){
+
+paragraphs.push(
+current.trim()
+);
+
+current="";
+
+}
+
+}
+);
+
+
+if(
+current.trim()
+){
+
+paragraphs.push(
+current.trim()
+);
+
+}
+
+return paragraphs;
+
+}
+
+
+/* ==========================================================
+SECURITY HELPERS
+========================================================== */
+
+function escapeHTML(value){
+
+return String(value)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+return String(value)
+.replace(/\\/g,"\\\\")
+.replace(/'/g,"\\'")
+.replace(/"/g,'\\"')
+.replace(/\n/g," ");
+
+}
+
+
+/* ==========================================================
+MODAL
+========================================================== */
+
+function closeModal(){
+
+modal.classList.remove("show");
+
+}
+
+
+modal.addEventListener(
+"click",
+event=>{
+
+if(
+event.target===modal
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+document.addEventListener(
+"keydown",
+event=>{
+
+if(
+event.key==="Escape"
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+/* ==========================================================
+TOAST
+========================================================== */
+
+function showToast(message){
+
+const toast=
+document.getElementById("toast");
+
+toast.textContent=
+message;
+
+toast.classList.add("show");
+
+setTimeout(
+()=>{
+
+toast.classList.remove("show");
+
+},
+2500
+);
+
+}
+
+
+/* ==========================================================
+INIT
+========================================================== */
+
+renderFeatured();
+
+renderFavorites();
+
+loadQuiz();
+
+
+setTimeout(
+()=>{
+
+showToast(
+"⚛️ Welcome to QUANTUM."
+);
+
+},
+1200
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>BIOSPHERE — The Biology Encyclopedia</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+--green:#72a56f;
+--green2:#a9d49d;
+--deep:#050a07;
+--panel:#0c1710;
+--panel2:#132219;
+--cream:#edf1e8;
+--muted:#aab5aa;
+--gold:#d7c47a;
+--border:rgba(114,165,111,.28);
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Georgia,"Times New Roman",serif;
+background:#040806;
+color:var(--cream);
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-10;
+background:
+linear-gradient(rgba(3,9,5,.72),rgba(2,7,4,.96)),
+url("https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=2200&q=90")
+center/cover fixed;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-9;
+pointer-events:none;
+background:
+radial-gradient(circle at 15% 20%,rgba(90,170,100,.13),transparent 28%),
+radial-gradient(circle at 85% 75%,rgba(180,160,70,.08),transparent 30%);
+}
+
+/* NAV */
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+min-height:70px;
+padding:13px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+background:rgba(4,10,6,.96);
+border-bottom:1px solid var(--border);
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+letter-spacing:5px;
+color:var(--green2);
+white-space:nowrap;
+}
+
+.logo small{
+display:block;
+font-size:8px;
+letter-spacing:4px;
+color:#7f9181;
+margin-top:4px;
+}
+
+.navlinks{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+button{
+font-family:inherit;
+}
+
+.navbtn,
+.smallbtn{
+border:1px solid var(--border);
+background:#122016dd;
+color:#edf1e8;
+padding:9px 14px;
+border-radius:22px;
+cursor:pointer;
+transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+background:rgba(114,165,111,.14);
+border-color:#8dc48799;
+transform:translateY(-2px);
+}
+
+.goldbtn{
+border:0;
+background:linear-gradient(135deg,#567f55,#a7c978);
+color:#081006;
+padding:12px 20px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+}
+
+.goldbtn:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:0 8px 30px #70a86a55;
+}
+
+/* HERO */
+
+.hero{
+min-height:78vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:80px 6%;
+}
+
+.hero-inner{
+max-width:1100px;
+}
+
+.eyebrow{
+color:var(--green2);
+letter-spacing:6px;
+font-size:12px;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+
+.hero-icons{
+font-size:29px;
+letter-spacing:13px;
+margin:25px 0;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-8px)}
+}
+
+.hero h1{
+font-size:clamp(65px,11vw,145px);
+line-height:.82;
+color:#f0f5ec;
+text-shadow:0 12px 60px #000;
+}
+
+.hero h1 span{
+color:var(--green2);
+}
+
+.hero p{
+max-width:850px;
+margin:35px auto;
+font-size:19px;
+line-height:1.8;
+color:#c3cdc3;
+}
+
+/* SEARCH */
+
+.searchwrap{
+width:min(1100px,92%);
+margin:-30px auto 60px;
+position:relative;
+z-index:10;
+}
+
+.searchbox{
+display:flex;
+padding:8px;
+background:rgba(6,14,9,.97);
+border:1px solid var(--border);
+border-radius:16px;
+box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+flex:1;
+min-width:0;
+background:transparent;
+border:0;
+outline:0;
+color:white;
+font-family:inherit;
+font-size:17px;
+padding:15px;
+}
+
+.searchbox button{
+border:0;
+background:var(--green2);
+color:#081006;
+border-radius:10px;
+padding:0 25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.status{
+min-height:22px;
+text-align:center;
+color:#96a696;
+padding:13px;
+}
+
+/* SECTIONS */
+
+.section{
+width:min(1250px,92%);
+margin:95px auto;
+}
+
+.heading{
+text-align:center;
+margin-bottom:38px;
+}
+
+.heading small{
+color:var(--green2);
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:11px;
+}
+
+.heading h2{
+font-size:43px;
+margin-top:8px;
+}
+
+.heading p{
+max-width:750px;
+margin:12px auto;
+color:#949f96;
+line-height:1.7;
+}
+
+/* CATEGORIES */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:18px;
+}
+
+.category{
+min-height:205px;
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+padding:25px;
+cursor:pointer;
+position:relative;
+background:
+linear-gradient(145deg,rgba(5,13,8,.55),rgba(4,9,6,.95)),
+var(--bg) center/cover;
+transition:.3s;
+}
+
+.category:hover{
+transform:translateY(-8px);
+border-color:#a9d49d99;
+box-shadow:0 20px 50px #000a;
+}
+
+.category .emoji{
+font-size:38px;
+margin-bottom:18px;
+}
+
+.category h3{
+font-size:20px;
+color:var(--green2);
+}
+
+.category p{
+font-size:13px;
+line-height:1.55;
+color:#abb6ac;
+margin-top:8px;
+}
+
+/* TOPICS */
+
+.topicgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:20px;
+}
+
+.topic{
+background:rgba(8,18,11,.96);
+border:1px solid rgba(114,165,111,.2);
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.topic:hover{
+transform:translateY(-7px);
+border-color:#91c58b99;
+box-shadow:0 18px 45px #000a;
+}
+
+.topic img{
+width:100%;
+height:175px;
+object-fit:cover;
+display:block;
+background:#142117;
+}
+
+.topicbody{
+padding:18px;
+}
+
+.topicbody h3{
+color:var(--green2);
+margin-bottom:8px;
+font-size:19px;
+}
+
+.topicbody p{
+color:#aeb8ae;
+font-size:13px;
+line-height:1.6;
+}
+
+/* FEATURE */
+
+.explorer{
+background:
+linear-gradient(rgba(7,18,11,.78),rgba(7,15,10,.96)),
+url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1800&q=85")
+center/cover;
+border:1px solid var(--border);
+border-radius:20px;
+padding:50px;
+text-align:center;
+}
+
+.explorer h2{
+font-size:42px;
+color:var(--green2);
+margin:12px 0;
+}
+
+.explorer p{
+color:#aeb8ae;
+max-width:750px;
+margin:0 auto 25px;
+line-height:1.8;
+}
+
+/* FACTS */
+
+.factstrip{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+}
+
+.factbox{
+padding:22px;
+border-radius:13px;
+background:
+linear-gradient(rgba(7,18,11,.78),rgba(7,15,10,.96)),
+url("https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=900&q=80")
+center/cover;
+border:1px solid var(--border);
+text-align:center;
+}
+
+.factbox b{
+font-size:27px;
+display:block;
+color:var(--green2);
+}
+
+.factbox span{
+font-size:12px;
+color:#a9b3a9;
+line-height:1.5;
+}
+
+/* RABBIT HOLES */
+
+.rabbit{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.rabbit-card{
+min-height:250px;
+padding:30px;
+border-radius:18px;
+border:1px solid var(--border);
+background:
+linear-gradient(145deg,rgba(5,14,8,.55),rgba(4,9,6,.96)),
+var(--bg) center/cover;
+cursor:pointer;
+transition:.3s;
+}
+
+.rabbit-card:hover{
+transform:scale(1.015);
+}
+
+.rabbit-card h3{
+font-size:27px;
+color:var(--green2);
+margin-bottom:12px;
+}
+
+.rabbit-card p{
+color:#b5beb5;
+line-height:1.7;
+}
+
+/* QUIZ */
+
+.quiz{
+max-width:850px;
+margin:auto;
+padding:35px;
+border-radius:18px;
+background:rgba(8,18,11,.95);
+border:1px solid var(--border);
+text-align:center;
+}
+
+.quiz-image{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:25px;
+}
+
+.quiz h3{
+font-size:27px;
+color:var(--green2);
+margin-bottom:22px;
+}
+
+.quiz-options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.quiz-option{
+padding:14px;
+background:#17291b;
+border:1px solid #ffffff12;
+border-radius:10px;
+color:#eee;
+cursor:pointer;
+transition:.2s;
+}
+
+.quiz-option:hover{
+background:#2b4930;
+border-color:var(--green2);
+}
+
+.quiz-score{
+margin-top:20px;
+color:var(--green2);
+}
+
+/* SAVED */
+
+.favorites{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.saved-item{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.favorite{
+padding:10px 16px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#152719;
+color:#ddd;
+cursor:pointer;
+}
+
+.unsave-btn{
+background:rgba(90,30,30,.75);
+border:1px solid rgba(220,100,100,.35);
+color:#ffd4d4;
+padding:9px 13px;
+border-radius:20px;
+cursor:pointer;
+transition:.25s;
+}
+
+.unsave-btn:hover{
+background:rgba(150,45,45,.8);
+transform:translateY(-2px);
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:500;
+background:#000d;
+backdrop-filter:blur(9px);
+padding:20px;
+align-items:center;
+justify-content:center;
+}
+
+.modal.show{
+display:flex;
+}
+
+.modalbox{
+width:min(1100px,97vw);
+max-height:93vh;
+overflow-y:auto;
+background:
+linear-gradient(rgba(7,17,10,.97),rgba(7,15,9,.99)),
+url("https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1600&q=80")
+center/cover;
+border:1px solid var(--border);
+border-radius:20px;
+box-shadow:0 30px 100px #000;
+position:relative;
+}
+
+.close{
+position:absolute;
+right:18px;
+top:17px;
+z-index:10;
+width:42px;
+height:42px;
+border-radius:50%;
+background:#081009dd;
+border:1px solid var(--border);
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+.modaltop{
+display:grid;
+grid-template-columns:42% 58%;
+min-height:350px;
+}
+
+.modalimg{
+width:100%;
+height:100%;
+min-height:350px;
+object-fit:cover;
+background:#122018;
+}
+
+.modalintro{
+padding:45px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.tag{
+color:var(--green2);
+letter-spacing:4px;
+font-size:11px;
+text-transform:uppercase;
+}
+
+.modalintro h2{
+font-size:46px;
+color:var(--green2);
+margin:13px 0;
+}
+
+.description{
+color:#aeb8ae;
+font-size:16px;
+line-height:1.6;
+}
+
+.modalbody{
+padding:35px 45px 50px;
+}
+
+.infoblock{
+margin-bottom:35px;
+}
+
+.infoblock h3{
+color:var(--green2);
+font-size:24px;
+padding-bottom:9px;
+border-bottom:1px solid #72a56f22;
+margin-bottom:14px;
+}
+
+.infoblock p{
+font-size:16px;
+line-height:1.9;
+color:#d0d5ce;
+}
+
+.facts{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;
+margin-bottom:35px;
+}
+
+.fact{
+padding:17px;
+background:#ffffff06;
+border:1px solid #72a56f1c;
+border-radius:10px;
+}
+
+.fact strong{
+display:block;
+font-size:11px;
+letter-spacing:1px;
+color:var(--green2);
+text-transform:uppercase;
+margin-bottom:6px;
+}
+
+.fact span{
+color:#ddd;
+}
+
+.related{
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+}
+
+.related button{
+padding:9px 13px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#122017;
+color:#dce8da;
+cursor:pointer;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+/* LOADER */
+
+.loader{
+padding:70px;
+text-align:center;
+color:var(--green2);
+}
+
+.spinner{
+width:48px;
+height:48px;
+margin:0 auto 20px;
+border:3px solid #ffffff18;
+border-top-color:var(--green2);
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+left:50%;
+bottom:25px;
+transform:translate(-50%,130px);
+background:#17291b;
+border:1px solid var(--border);
+padding:13px 20px;
+border-radius:30px;
+z-index:1000;
+transition:.3s;
+box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{
+transform:translate(-50%,0);
+}
+
+/* FOOTER */
+
+footer{
+padding:65px 7%;
+margin-top:100px;
+text-align:center;
+background:#030704;
+border-top:1px solid var(--border);
+}
+
+footer h2{
+font-size:32px;
+color:var(--green2);
+letter-spacing:5px;
+}
+
+footer p{
+color:#777f76;
+line-height:1.8;
+margin-top:12px;
+}
+
+footer small{
+display:block;
+color:#555;
+margin-top:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+nav{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.navlinks{
+justify-content:flex-start;
+}
+
+.hero{
+min-height:70vh;
+padding-top:50px;
+}
+
+.hero h1{
+font-size:65px;
+}
+
+.searchbox{
+flex-direction:column;
+}
+
+.searchbox button{
+height:48px;
+}
+
+.rabbit{
+grid-template-columns:1fr;
+}
+
+.quiz-options{
+grid-template-columns:1fr;
+}
+
+.modaltop{
+grid-template-columns:1fr;
+}
+
+.modalimg{
+min-height:250px;
+max-height:350px;
+}
+
+.modalintro,
+.modalbody{
+padding:25px;
+}
+
+.modalintro h2{
+font-size:35px;
+}
+
+.saved-item{
+width:100%;
+justify-content:center;
+}
+
+.explorer{
+padding:30px 20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+BIOSPHERE
+<small>THE BIOLOGY ENCYCLOPEDIA</small>
+</div>
+
+<div class="navlinks">
+
+<button class="navbtn" onclick="go('categories')">
+Explore
+</button>
+
+<button class="navbtn" onclick="go('topicsSection')">
+Topics
+</button>
+
+<button class="navbtn" onclick="go('quiz')">
+Quiz
+</button>
+
+<button class="navbtn" onclick="randomTopic()">
+🎲 Surprise Me
+</button>
+
+<button class="navbtn" onclick="showFavorites()">
+❤️ Saved
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+Life • Cells • Evolution • Nature
+</div>
+
+<div class="hero-icons">
+🧬 🧫 🧠 🌱 🦠 🫀
+</div>
+
+<h1>
+THE<br>
+<span>SCIENCE OF LIFE.</span>
+</h1>
+
+<p>
+How does a cell work?
+How does DNA store information?
+Why do organisms evolve?
+How does the human body function?
+Explore life from molecules and cells
+to ecosystems, evolution and the diversity of Earth.
+</p>
+
+<button class="goldbtn" onclick="go('categories')">
+EXPLORE BIOLOGY ↓
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search anything... DNA, neurons, photosynthesis, evolution..."
+onkeydown="if(event.key==='Enter')search()">
+
+<button onclick="search()">
+SEARCH
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+<div class="heading">
+
+<small>Choose your rabbit hole</small>
+
+<h2>Explore Biology</h2>
+
+<p>
+From microscopic molecules to entire ecosystems,
+biology connects every form of life.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=80')"
+onclick="category('cell')">
+
+<div class="emoji">🧫</div>
+<h3>Cell Biology</h3>
+<p>
+Cells, organelles, membranes, transport, cell division and cellular communication.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=900&q=80')"
+onclick="category('genetics')">
+
+<div class="emoji">🧬</div>
+<h3>Genetics & DNA</h3>
+<p>
+Genes, chromosomes, DNA, RNA, mutations, inheritance and genetic engineering.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=80')"
+onclick="category('human')">
+
+<div class="emoji">🫀</div>
+<h3>Human Biology</h3>
+<p>
+Organs, body systems, hormones, immunity, nervous system and homeostasis.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80')"
+onclick="category('plants')">
+
+<div class="emoji">🌱</div>
+<h3>Plant Biology</h3>
+<p>
+Photosynthesis, plant cells, transport, reproduction, hormones and growth.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80')"
+onclick="category('ecology')">
+
+<div class="emoji">🌎</div>
+<h3>Ecology</h3>
+<p>
+Ecosystems, food webs, populations, biodiversity, cycles and conservation.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=900&q=80')"
+onclick="category('evolution')">
+
+<div class="emoji">🦴</div>
+<h3>Evolution</h3>
+<p>
+Natural selection, adaptation, speciation, fossils and evolutionary history.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1583912086096-8c60b3f2e7f0?auto=format&fit=crop&w=900&q=80')"
+onclick="category('microbiology')">
+
+<div class="emoji">🦠</div>
+<h3>Microbiology</h3>
+<p>
+Bacteria, viruses, fungi, parasites, pathogens, microbiomes and vaccines.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=80')"
+onclick="category('biochemistry')">
+
+<div class="emoji">⚗️</div>
+<h3>Biochemistry</h3>
+<p>
+Proteins, enzymes, carbohydrates, lipids, ATP, metabolism and cellular energy.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80')"
+onclick="category('reproduction')">
+
+<div class="emoji">👶</div>
+<h3>Reproduction & Development</h3>
+<p>
+Meiosis, fertilization, embryos, development, puberty and reproductive biology.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=900&q=80')"
+onclick="category('classification')">
+
+<div class="emoji">🦋</div>
+<h3>Classification & Biodiversity</h3>
+<p>
+Taxonomy, species, kingdoms, domains and the diversity of living organisms.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=900&q=80')"
+onclick="category('molecular')">
+
+<div class="emoji">🔬</div>
+<h3>Molecular Biology</h3>
+<p>
+Replication, transcription, translation, gene expression and molecular techniques.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80')"
+onclick="category('environment')">
+
+<div class="emoji">🌿</div>
+<h3>Environment & Conservation</h3>
+<p>
+Climate, pollution, conservation biology, habitats and human impacts on life.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INDIA -->
+
+<section class="section">
+
+<div class="explorer">
+
+<div style="font-size:50px">
+🇮🇳
+</div>
+
+<h2>
+Biology of India
+</h2>
+
+<p>
+Explore India's biodiversity, ecosystems, wildlife,
+plants, conservation, agriculture, human biology,
+traditional biological knowledge and major scientific institutions.
+</p>
+
+<button class="goldbtn" onclick="openTopic('Biodiversity of India')">
+EXPLORE INDIA
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FACTS -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>Life at a glance</small>
+
+<h2>Did You Know?</h2>
+
+</div>
+
+<div class="factstrip">
+
+<div class="factbox">
+<b>🧬 DNA</b>
+<span>DNA stores hereditary information used in the development and functioning of organisms.</span>
+</div>
+
+<div class="factbox">
+<b>🔬 CELL</b>
+<span>The cell is the basic structural and functional unit of life.</span>
+</div>
+
+<div class="factbox">
+<b>🌱 PLANTS</b>
+<span>Photosynthesis converts light energy into chemical energy stored in organic molecules.</span>
+</div>
+
+<div class="factbox">
+<b>🧠 NEURONS</b>
+<span>Neurons communicate information through electrical and chemical signals.</span>
+</div>
+
+<div class="factbox">
+<b>🌎 BIODIVERSITY</b>
+<span>Life exists across enormously diverse organisms, habitats and ecosystems.</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TOPICS -->
+
+<section class="section" id="topicsSection">
+
+<div class="heading">
+
+<small>Begin exploring</small>
+
+<h2>Featured Biology</h2>
+
+<p>
+Click any topic to open its biological profile.
+</p>
+
+</div>
+
+<div class="topicgrid" id="topics"></div>
+
+</section>
+
+
+<!-- RABBIT HOLES -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>Follow the connections</small>
+
+<h2>Biological Rabbit Holes</h2>
+
+<p>
+One biological idea almost always leads to another.
+Start somewhere and keep exploring.
+</p>
+
+</div>
+
+<div class="rabbit">
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('DNA')">
+
+<h3>
+🧬 How does DNA become a living trait?
+</h3>
+
+<p>
+Follow DNA → genes → transcription → RNA → proteins →
+cells → traits → inheritance → evolution.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Cell')">
+
+<h3>
+🧫 What makes a cell alive?
+</h3>
+
+<p>
+Explore membranes, organelles, metabolism, energy,
+communication, division and cellular organization.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Photosynthesis")">
+
+<h3>
+🌱 How does sunlight become food?
+</h3>
+
+<p>
+Follow sunlight → chloroplasts → photosynthesis →
+glucose → food webs → ecosystems.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Natural selection')">
+
+<h3>
+🦴 Why do organisms evolve?
+</h3>
+
+<p>
+Explore variation, inheritance, natural selection,
+adaptation, speciation and common ancestry.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<div class="heading">
+
+<small>Test your brain</small>
+
+<h2>🧬 Biology Challenge</h2>
+
+<p>
+How well do you understand the science of life?
+</p>
+
+</div>
+
+<div class="quiz">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&q=80">
+
+<h3 id="quizQuestion">
+Loading question...
+</h3>
+
+<div class="quiz-options" id="quizOptions"></div>
+
+<div class="quiz-score" id="quizScore">
+Score: 0
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SAVED -->
+
+<section class="section" id="saved">
+
+<div class="heading">
+
+<small>Your personal biology library</small>
+
+<h2>❤️ Saved Topics</h2>
+
+<p>
+Save interesting biological concepts and remove them whenever you want.
+</p>
+
+</div>
+
+<div class="favorites" id="favorites"></div>
+
+</section>
+
+
+<footer>
+
+<h2>BIOSPHERE</h2>
+
+<p>
+Life is everywhere.<br>
+Understand how it works, and the living world becomes extraordinary.
+</p>
+
+<small>
+Topic information and imagery are retrieved dynamically
+from Wikipedia/Wikimedia when available.
+</small>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modalbox">
+
+<button class="close" onclick="closeModal()">
+×
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+<div class="spinner"></div>
+Loading biological archive...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ==========================================================
+   BIOSPHERE — BIOLOGY ENCYCLOPEDIA
+   ========================================================== */
+
+
+/* ==========================================================
+   TOPIC DATABASE
+   ========================================================== */
+
+const data={
+
+cell:[
+"Cell",
+"Cell biology",
+"Cell membrane",
+"Cytoplasm",
+"Nucleus",
+"Nucleolus",
+"Mitochondrion",
+"Ribosome",
+"Endoplasmic reticulum",
+"Rough endoplasmic reticulum",
+"Smooth endoplasmic reticulum",
+"Golgi apparatus",
+"Lysosome",
+"Peroxisome",
+"Vacuole",
+"Cytoskeleton",
+"Centrosome",
+"Centriole",
+"Chloroplast",
+"Cell wall",
+"Plasma membrane",
+"Prokaryote",
+"Eukaryote",
+"Animal cell",
+"Plant cell",
+"Fungal cell",
+"Cell signaling",
+"Cell communication",
+"Cell adhesion",
+"Cell cycle",
+"Interphase",
+"Mitosis",
+"Cytokinesis",
+"Apoptosis",
+"Necrosis",
+"Stem cell",
+"Cell differentiation",
+"Cellular respiration",
+"Osmosis",
+"Diffusion",
+"Facilitated diffusion",
+"Active transport",
+"Endocytosis",
+"Exocytosis"
+],
+
+genetics:[
+"Genetics",
+"DNA",
+"RNA",
+"Gene",
+"Genome",
+"Chromosome",
+"Chromatin",
+"Allele",
+"Genotype",
+"Phenotype",
+"Mutation",
+"Genetic variation",
+"Genetic inheritance",
+"Mendelian inheritance",
+"Gregor Mendel",
+"Dominant allele",
+"Recessive allele",
+"Punnett square",
+"Genetic linkage",
+"Genetic recombination",
+"Crossing over",
+"Meiosis",
+"Heredity",
+"Genetic drift",
+"Population genetics",
+"Genetic disorder",
+"Genetic disease",
+"Gene therapy",
+"Genetic engineering",
+"Genetically modified organism",
+"CRISPR",
+"CRISPR gene editing",
+"Epigenetics",
+"Epigenome",
+"Telomere",
+"Human genome",
+"Human Genome Project",
+"Genomics",
+"Proteomics",
+"Bioinformatics",
+"DNA sequencing",
+"Whole genome sequencing",
+"Polymerase chain reaction",
+"PCR",
+"Gel electrophoresis"
+],
+
+molecular:[
+"Molecular biology",
+"DNA replication",
+"Transcription",
+"Translation",
+"Gene expression",
+"Genetic code",
+"Codon",
+"Anticodon",
+"Messenger RNA",
+"Transfer RNA",
+"Ribosomal RNA",
+"Promoter",
+"Enhancer",
+"Operon",
+"Protein",
+"Peptide",
+"Polypeptide",
+"Amino acid",
+"Protein folding",
+"Enzyme",
+"Ribosome",
+"RNA polymerase",
+"DNA polymerase",
+"Restriction enzyme",
+"Plasmid",
+"Vector",
+"Recombinant DNA",
+"Molecular cloning",
+"Blotting",
+"Western blot",
+"Southern blot",
+"Northern blot",
+"Fluorescence microscopy",
+"Electron microscope",
+"Polymerase chain reaction",
+"DNA sequencing",
+"Single-cell sequencing",
+"Transcriptomics",
+"Epigenetics"
+],
+
+biochemistry:[
+"Biochemistry",
+"Carbohydrate",
+"Glucose",
+"Fructose",
+"Sucrose",
+"Starch",
+"Glycogen",
+"Cellulose",
+"Lipid",
+"Fatty acid",
+"Phospholipid",
+"Cholesterol",
+"Protein",
+"Amino acid",
+"Enzyme",
+"Coenzyme",
+"Vitamin",
+"Mineral",
+"ATP",
+"ADP",
+"Metabolism",
+"Anabolism",
+"Catabolism",
+"Glycolysis",
+"Krebs cycle",
+"Citric acid cycle",
+"Oxidative phosphorylation",
+"Electron transport chain",
+"Fermentation",
+"Cellular respiration",
+"Photosynthesis",
+"Calvin cycle",
+"Redox",
+"Homeostasis",
+"pH",
+"Buffer solution",
+"Denaturation",
+"Protein folding"
+],
+
+human:[
+"Human biology",
+"Human body",
+"Anatomy",
+"Physiology",
+"Homeostasis",
+"Nervous system",
+"Brain",
+"Spinal cord",
+"Neuron",
+"Neurotransmitter",
+"Synapse",
+"Central nervous system",
+"Peripheral nervous system",
+"Autonomic nervous system",
+"Endocrine system",
+"Hormone",
+"Pituitary gland",
+"Thyroid",
+"Pancreas",
+"Adrenal gland",
+"Insulin",
+"Immune system",
+"Antibody",
+"Antigen",
+"White blood cell",
+"Red blood cell",
+"Blood",
+"Heart",
+"Cardiovascular system",
+"Blood vessel",
+"Artery",
+"Vein",
+"Respiratory system",
+"Lung",
+"Alveolus",
+"Digestive system",
+"Stomach",
+"Small intestine",
+"Large intestine",
+"Liver",
+"Gallbladder",
+"Pancreas",
+"Kidney",
+"Nephron",
+"Urinary system",
+"Skeletal system",
+"Bone",
+"Joint",
+"Muscle",
+"Muscular system",
+"Skin",
+"Integumentary system",
+"Reproductive system",
+"Human eye",
+"Human ear",
+"Vision",
+"Hearing",
+"Touch",
+"Smell",
+"Taste",
+"Human microbiome"
+],
+
+plants:[
+"Botany",
+"Plant",
+"Plant cell",
+"Plant tissue",
+"Meristem",
+"Xylem",
+"Phloem",
+"Vascular plant",
+"Root",
+"Stem",
+"Leaf",
+"Flower",
+"Fruit",
+"Seed",
+"Photosynthesis",
+"Chlorophyll",
+"Chloroplast",
+"Light-dependent reactions",
+"Calvin cycle",
+"Photorespiration",
+"Cellular respiration",
+"Transpiration",
+"Stomata",
+"Plant hormone",
+"Auxin",
+"Gibberellin",
+"Cytokinin",
+"Abscisic acid",
+"Ethylene",
+"Phototropism",
+"Geotropism",
+"Plant reproduction",
+"Pollination",
+"Fertilization in plants",
+"Seed dispersal",
+"Seed germination",
+"Plant growth",
+"Plant defense",
+"Plant immunity",
+"Legume",
+"Algae",
+"Moss",
+"Fern",
+"Gymnosperm",
+"Angiosperm",
+"Monocot",
+"Dicot",
+"Plant ecology",
+"Crop",
+"Agriculture"
+],
+
+ecology:[
+"Ecology",
+"Ecosystem",
+"Biome",
+"Biosphere",
+"Population",
+"Community",
+"Habitat",
+"Niche",
+"Food chain",
+"Food web",
+"Trophic level",
+"Producer",
+"Consumer",
+"Decomposer",
+"Predation",
+"Competition",
+"Mutualism",
+"Commensalism",
+"Parasitism",
+"Symbiosis",
+"Ecological succession",
+"Primary succession",
+"Secondary succession",
+"Population ecology",
+"Carrying capacity",
+"Population growth",
+"Ecological pyramid",
+"Energy flow",
+"Carbon cycle",
+"Nitrogen cycle",
+"Phosphorus cycle",
+"Water cycle",
+"Oxygen cycle",
+"Biogeochemical cycle",
+"Biodiversity",
+"Species diversity",
+"Genetic diversity",
+"Ecosystem diversity",
+"Keystone species",
+"Invasive species",
+"Indicator species",
+"Ecological footprint",
+"Conservation biology",
+"Restoration ecology",
+"Marine ecosystem",
+"Freshwater ecosystem",
+"Forest ecosystem",
+"Grassland",
+"Desert ecosystem",
+"Wetland",
+"Coral reef",
+"Rainforest",
+"Mangrove"
+],
+
+evolution:[
+"Evolution",
+"Natural selection",
+"Charles Darwin",
+"Alfred Russel Wallace",
+"Adaptation",
+"Evolutionary biology",
+"Common descent",
+"Common ancestor",
+"Speciation",
+"Allopatric speciation",
+"Sympatric speciation",
+"Genetic drift",
+"Gene flow",
+"Mutation",
+"Natural selection",
+"Sexual selection",
+"Artificial selection",
+"Fitness",
+"Variation",
+"Heritability",
+"Evolutionary pressure",
+"Fossil",
+"Fossil record",
+"Transitional fossil",
+"Comparative anatomy",
+"Homology",
+"Analogous structures",
+"Vestigial structure",
+"Embryology",
+"Molecular evolution",
+"Phylogenetics",
+"Cladistics",
+"Phylogenetic tree",
+"Taxonomic rank",
+"Mass extinction",
+"Extinction",
+"Adaptive radiation",
+"Convergent evolution",
+"Divergent evolution",
+"Coevolution",
+"Camouflage",
+"Mimicry",
+"Human evolution",
+"Hominin",
+"Australopithecus",
+"Homo habilis",
+"Homo erectus",
+"Homo neanderthalensis",
+"Homo sapiens"
+],
+
+microbiology:[
+"Microbiology",
+"Microorganism",
+"Bacteria",
+"Archaea",
+"Virus",
+"Virology",
+"Fungus",
+"Fungi",
+"Protozoa",
+"Protist",
+"Algae",
+"Parasite",
+"Pathogen",
+"Bacterial cell",
+"Gram-positive bacteria",
+"Gram-negative bacteria",
+"Bacterial growth",
+"Binary fission",
+"Bacterial conjugation",
+"Plasmid",
+"Antibiotic",
+"Antimicrobial resistance",
+"Antibiotic resistance",
+"Vaccine",
+"Vaccination",
+"Immune response",
+"Viral replication",
+"Viral evolution",
+"Coronavirus",
+"Influenza",
+"Bacteriophage",
+"Prion",
+"Mycology",
+"Yeast",
+"Mold",
+"Microbiome",
+"Human microbiome",
+"Gut microbiota",
+"Fermentation",
+"Probiotic",
+"Biotechnology",
+"Industrial microbiology",
+"Medical microbiology"
+],
+
+reproduction:[
+"Reproduction",
+"Sexual reproduction",
+"Asexual reproduction",
+"Binary fission",
+"Budding",
+"Vegetative reproduction",
+"Meiosis",
+"Gamete",
+"Sperm",
+"Ovum",
+"Egg cell",
+"Fertilization",
+"Zygote",
+"Embryo",
+"Embryonic development",
+"Fetus",
+"Pregnancy",
+"Placenta",
+"Puberty",
+"Menstrual cycle",
+"Ovulation",
+"Menstruation",
+"Human reproductive system",
+"Male reproductive system",
+"Female reproductive system",
+"Testis",
+"Ovary",
+"Uterus",
+"Fallopian tube",
+"Sperm cell",
+"Egg cell",
+"Sexual selection",
+"Developmental biology",
+"Stem cell",
+"Embryonic stem cell",
+"Organogenesis",
+"Metamorphosis",
+"Amniotic egg",
+"Parthenogenesis",
+"Cloning"
+],
+
+classification:[
+"Biological classification",
+"Taxonomy",
+"Systematics",
+"Species",
+"Genus",
+"Family",
+"Order",
+"Class",
+"Phylum",
+"Kingdom",
+"Domain",
+"Three-domain system",
+"Bacteria",
+"Archaea",
+"Eukaryota",
+"Animal",
+"Plant",
+"Fungus",
+"Protist",
+"Vertebrate",
+"Invertebrate",
+"Mammal",
+"Bird",
+"Reptile",
+"Amphibian",
+"Fish",
+"Insect",
+"Arachnid",
+"Mollusc",
+"Annelid",
+"Cnidarian",
+"Echinoderm",
+"Arthropod",
+"Chordate",
+"Primate",
+"Great ape",
+"Human",
+"Animal diversity",
+"Plant diversity",
+"Fungal diversity",
+"Microbial diversity",
+"Biodiversity",
+"Endemic species",
+"Endangered species",
+"Extinct species",
+"Conservation status"
+],
+
+environment:[
+"Environmental biology",
+"Environmental science",
+"Conservation biology",
+"Climate change",
+"Global warming",
+"Greenhouse effect",
+"Carbon cycle",
+"Carbon dioxide",
+"Pollution",
+"Air pollution",
+"Water pollution",
+"Soil pollution",
+"Plastic pollution",
+"Marine pollution",
+"Noise pollution",
+"Light pollution",
+"Deforestation",
+"Desertification",
+"Habitat destruction",
+"Habitat fragmentation",
+"Overpopulation",
+"Overfishing",
+"Poaching",
+"Wildlife conservation",
+"Protected area",
+"National park",
+"Wildlife sanctuary",
+"Biosphere reserve",
+"Reforestation",
+"Afforestation",
+"Sustainable development",
+"Renewable resource",
+"Endangered species",
+"Extinction",
+"Climate adaptation",
+"Climate mitigation",
+"Ecological restoration",
+"Wildlife corridor",
+"Conservation genetics",
+"Human impact on the environment",
+"Biodiversity loss"
+]
+
+};
+
+
+/* FEATURED */
+
+const featured=[
+"DNA",
+"Cell",
+"Evolution",
+"Photosynthesis",
+"Human brain",
+"Genetics",
+"Natural selection",
+"Human microbiome",
+"Immune system",
+"Climate change",
+"Ecology",
+"Virus",
+"Protein",
+"Stem cell",
+"Human evolution",
+"Biodiversity",
+"Enzyme",
+"Neural network",
+"Plant cell",
+"Blood"
+];
+
+
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modalContent");
+const status=document.getElementById("status");
+
+
+/* ==========================================================
+   IMAGE FALLBACKS
+   ========================================================== */
+
+const fallbackImages={
+
+cell:"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1000&q=85",
+
+genetics:"https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1000&q=85",
+
+human:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=85",
+
+plants:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85",
+
+ecology:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85",
+
+evolution:"https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=1000&q=85",
+
+microbiology:"https://images.unsplash.com/photo-1583912086096-8c60b3f2e7f0?auto=format&fit=crop&w=1000&q=85",
+
+biochemistry:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=85",
+
+reproduction:"https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=85",
+
+classification:"https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=1000&q=85",
+
+molecular:"https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=1000&q=85",
+
+environment:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+
+};
+
+
+/* ==========================================================
+   NAVIGATION
+   ========================================================== */
+
+function go(id){
+
+const el=document.getElementById(id);
+
+if(el){
+
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+}
+
+
+/* ==========================================================
+   CATEGORY DETECTION
+   ========================================================== */
+
+function getCategoryForTopic(topic){
+
+for(const key in data){
+
+if(
+data[key].some(
+x=>x.toLowerCase()===topic.toLowerCase()
+)
+){
+
+return key;
+
+}
+
+}
+
+return "cell";
+
+}
+
+
+/* ==========================================================
+   FEATURED
+   ========================================================== */
+
+function renderFeatured(){
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+featured.forEach(topic=>{
+
+createTopicCard(topic,box);
+
+});
+
+}
+
+
+function createTopicCard(topic,box){
+
+const card=document.createElement("div");
+
+card.className="topic";
+
+const img=document.createElement("img");
+
+img.alt=topic;
+
+img.src=
+fallbackImages[
+getCategoryForTopic(topic)
+];
+
+const body=document.createElement("div");
+
+body.className="topicbody";
+
+const h3=document.createElement("h3");
+
+h3.textContent=topic;
+
+const p=document.createElement("p");
+
+p.textContent=
+"Explore the biology, structure, function, history and significance of "+topic+".";
+
+body.appendChild(h3);
+body.appendChild(p);
+
+card.appendChild(img);
+card.appendChild(body);
+
+card.onclick=()=>openTopic(topic);
+
+box.appendChild(card);
+
+loadImage(topic,img);
+
+}
+
+
+/* ==========================================================
+   CATEGORY
+   ========================================================== */
+
+function category(type){
+
+const list=data[type];
+
+if(!list)return;
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+list.forEach(topic=>{
+
+createTopicCard(topic,box);
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+showToast(
+"🧬 "+list.length+" biology topics loaded."
+);
+
+}
+
+
+/* ==========================================================
+   WIKIPEDIA IMAGE
+   ========================================================== */
+
+async function loadImage(topic,img){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=thumbnail"+
+"&pithumbsize=800"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+if(!response.ok)throw new Error("Image request failed");
+
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const page=
+Object.values(json.query.pages)[0];
+
+if(
+page &&
+page.thumbnail &&
+page.thumbnail.source
+){
+
+img.src=page.thumbnail.source;
+
+}
+
+}
+
+}catch(error){
+
+console.log(
+"Using biology fallback image:",
+topic
+);
+
+}
+
+}
+
+
+/* ==========================================================
+   SEARCH
+   ========================================================== */
+
+async function search(){
+
+const input=
+document.getElementById("searchInput");
+
+const query=
+input.value.trim();
+
+if(!query){
+
+showToast(
+"Type a biology topic first 🧬"
+);
+
+return;
+
+}
+
+status.textContent=
+"🔎 Searching the biological archive...";
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(query)+
+"&gsrlimit=12"+
+"&prop=pageimages|extracts|info"+
+"&exintro=1"+
+"&explaintext=1"+
+"&exchars=350"+
+"&piprop=thumbnail"+
+"&pithumbsize=700"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+if(!response.ok)
+throw new Error("Search failed");
+
+const json=
+await response.json();
+
+if(
+!json.query ||
+!json.query.pages
+){
+
+status.textContent=
+"Nothing found.";
+
+return;
+
+}
+
+const pages=
+Object.values(json.query.pages);
+
+status.textContent=
+pages.length+" results found.";
+
+renderSearchResults(pages);
+
+}catch(error){
+
+console.error(error);
+
+status.textContent=
+"Could not connect to Wikipedia.";
+
+}
+
+}
+
+
+/* ==========================================================
+   SEARCH RESULTS
+   ========================================================== */
+
+function renderSearchResults(pages){
+
+const box=
+document.getElementById("topics");
+
+box.innerHTML="";
+
+pages.forEach(page=>{
+
+const card=
+document.createElement("div");
+
+card.className="topic";
+
+const img=
+document.createElement("img");
+
+img.alt=page.title;
+
+img.src=
+page.thumbnail?.source ||
+fallbackImages[
+getCategoryForTopic(page.title)
+];
+
+const body=
+document.createElement("div");
+
+body.className="topicbody";
+
+const h3=
+document.createElement("h3");
+
+h3.textContent=page.title;
+
+const p=
+document.createElement("p");
+
+p.textContent=
+page.extract ||
+"Click to explore this biological topic.";
+
+body.appendChild(h3);
+body.appendChild(p);
+
+card.appendChild(img);
+card.appendChild(body);
+
+card.onclick=()=>{
+openTopic(page.title);
+};
+
+box.appendChild(card);
+
+if(!page.thumbnail){
+
+loadImage(
+page.title,
+img
+);
+
+}
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+
+/* ==========================================================
+   OPEN TOPIC
+   ========================================================== */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching
+<b>${escapeHTML(topic)}</b>...
+
+</div>
+
+`;
+
+try{
+
+const url=
+"https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(
+topic.replace(/ /g,"_")
+);
+
+const response=
+await fetch(url);
+
+if(!response.ok)
+throw new Error("Article unavailable");
+
+const article=
+await response.json();
+
+let image=
+article.originalimage?.source ||
+article.thumbnail?.source ||
+"";
+
+if(!image){
+
+image=
+await findImage(topic);
+
+}
+
+renderArticle(
+article,
+topic,
+image
+);
+
+}catch(error){
+
+console.log(
+"Direct Wikipedia lookup failed:",
+topic
+);
+
+try{
+
+const result=
+await fallbackSearch(topic);
+
+if(result){
+
+renderArticle(
+result,
+topic,
+result.originalimage?.source ||
+result.thumbnail?.source ||
+""
+);
+
+}else{
+
+showError(topic);
+
+}
+
+}catch(err){
+
+showError(topic);
+
+}
+
+}
+
+}
+
+
+/* ==========================================================
+   FIND IMAGE
+   ========================================================== */
+
+async function findImage(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=original"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const page=
+Object.values(json.query.pages)[0];
+
+if(
+page &&
+page.original &&
+page.original.source
+){
+
+return page.original.source;
+
+}
+
+}
+
+}catch(error){
+
+console.log(
+"Image lookup failed:",
+topic
+);
+
+}
+
+return "";
+
+}
+
+
+/* ==========================================================
+   FALLBACK WIKIPEDIA SEARCH
+   ========================================================== */
+
+async function fallbackSearch(topic){
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=extracts|pageimages|info"+
+"&explaintext=1"+
+"&exintro=1"+
+"&exchars=4000"+
+"&piprop=thumbnail|original"+
+"&pithumbsize=1000"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=
+await fetch(url);
+
+const json=
+await response.json();
+
+if(
+json.query &&
+json.query.pages
+){
+
+const p=
+Object.values(
+json.query.pages
+)[0];
+
+return{
+
+title:p.title,
+
+extract:p.extract,
+
+description:
+p.description || "",
+
+thumbnail:p.thumbnail,
+
+originalimage:p.original,
+
+content_urls:{
+desktop:{
+page:
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+p.title.replace(/ /g,"_")
+)
+}
+}
+
+};
+
+}
+
+return null;
+
+}
+
+
+/* ==========================================================
+   ARTICLE MODAL
+   ========================================================== */
+
+function renderArticle(
+article,
+topic,
+image
+){
+
+const title=
+article.title ||
+topic;
+
+const description=
+article.description ||
+"Biological topic";
+
+const text=
+article.extract ||
+"No summary is available.";
+
+const wiki=
+article.content_urls?.desktop?.page ||
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+title.replace(/ /g,"_")
+);
+
+const paragraphs=
+makeParagraphs(text);
+
+const fallback=
+fallbackImages[
+getCategoryForTopic(title)
+];
+
+const finalImage=
+image || fallback;
+
+const related=
+getRelatedTopics(title);
+
+modalContent.innerHTML=`
+
+<div class="modaltop">
+
+<div>
+
+<img
+class="modalimg"
+src="${finalImage}"
+alt="${escapeHTML(title)}"
+onerror="this.src='${fallback}'">
+
+</div>
+
+
+<div class="modalintro">
+
+<div class="tag">
+BIOLOGICAL ARCHIVE
+</div>
+
+<h2>
+${escapeHTML(title)}
+</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="goldbtn">
+❤️ Save
+</button>
+
+<button
+class="smallbtn"
+onclick="window.open(
+'${escapeJS(wiki)}',
+'_blank'
+)">
+📖 Full Article
+</button>
+
+<button
+class="smallbtn"
+onclick="rabbitHole(
+'${escapeJS(title)}'
+)">
+🕳️ Rabbit Hole
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modalbody">
+
+
+<div class="facts">
+
+<div class="fact">
+
+<strong>
+Topic
+</strong>
+
+<span>
+${escapeHTML(title)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Category
+</strong>
+
+<span>
+${escapeHTML(
+getCategoryForTopic(title)
+)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Source
+</strong>
+
+<span>
+Wikipedia / Wikimedia
+</span>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🧬 Biological Overview
+</h3>
+
+${paragraphs.map(
+p=>`
+
+<p style="margin-bottom:15px">
+${escapeHTML(p)}
+</p>
+
+`
+).join("")}
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🧠 How to Understand This Topic
+</h3>
+
+<p>
+
+Biology becomes easier when you connect
+<b>${escapeHTML(title)}</b>
+with structure, function, cells, genes,
+organisms, evolution and the environment.
+
+Look at what the topic is,
+how it works,
+where it occurs,
+what interacts with it,
+and what happens when it changes.
+
+Life operates as a connected system:
+molecules affect cells,
+cells form tissues,
+tissues form organs,
+organisms interact with ecosystems,
+and evolution connects generations.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🔎 You Might Also Want to Explore
+</h3>
+
+<div class="related">
+
+${
+related.length
+?
+related.map(
+item=>`
+
+<button
+onclick="openTopic('${escapeJS(item)}')">
+${escapeHTML(item)}
+</button>
+
+`
+).join("")
+:
+`
+
+<button
+onclick="rabbitHole('${escapeJS(title)}')">
+Find related biology
+</button>
+
+`
+}
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🕳️ Follow the Biological Rabbit Hole
+</h3>
+
+<p>
+
+Don't stop at one concept.
+
+Follow the connections between
+molecules, cells, organisms,
+genetics, evolution and ecosystems.
+
+One answer in biology often creates
+five new questions.
+
+</p>
+
+<br>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="rabbitHole(
+'${escapeJS(title)}'
+)">
+🕳️ Take Me Somewhere
+</button>
+
+<button
+class="smallbtn"
+onclick="window.open(
+'${escapeJS(wiki)}',
+'_blank'
+)">
+🌐 Read Full Wikipedia Article
+</button>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🌐 External Exploration
+</h3>
+
+<p>
+
+Wikipedia provides references,
+additional images, diagrams,
+citations and links for deeper exploration.
+
+</p>
+
+<br>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="window.open(
+'${escapeJS(wiki)}',
+'_blank'
+)">
+📖 Open Wikipedia
+</button>
+
+<button
+class="smallbtn"
+onclick="searchWeb(
+'${escapeJS(title)}'
+)">
+🔎 Search More Sources
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+`;
+
+updateSaveButton(title);
+
+}
+
+
+/* ==========================================================
+   RELATED TOPICS
+   ========================================================== */
+
+function getRelatedTopics(topic){
+
+const lower=topic.toLowerCase();
+
+const related=[];
+
+for(const key in data){
+
+const list=data[key];
+
+if(
+list.some(
+x=>x.toLowerCase()===lower
+)
+){
+
+list.forEach(item=>{
+
+if(
+item.toLowerCase()!==lower &&
+related.length<8
+){
+
+related.push(item);
+
+}
+
+});
+
+}
+
+}
+
+return related;
+
+}
+
+
+/* ==========================================================
+   RABBIT HOLE MAP
+   ========================================================== */
+
+const rabbitMap={
+
+"DNA":[
+"Gene",
+"Chromosome",
+"RNA",
+"DNA replication",
+"Mutation",
+"Genetic inheritance"
+],
+
+"Gene":[
+"DNA",
+"Genome",
+"Chromosome",
+"Gene expression",
+"Mutation",
+"Genetics"
+],
+
+"Cell":[
+"Cell membrane",
+"Nucleus",
+"Mitochondrion",
+"Ribosome",
+"Cell division",
+"Cell signaling"
+],
+
+"Photosynthesis":[
+"Chloroplast",
+"Chlorophyll",
+"Light-dependent reactions",
+"Calvin cycle",
+"Carbon cycle",
+"Plant biology"
+],
+
+"Natural selection":[
+"Evolution",
+"Adaptation",
+"Genetic variation",
+"Mutation",
+"Fitness",
+"Speciation"
+],
+
+"Evolution":[
+"Natural selection",
+"Charles Darwin",
+"Mutation",
+"Genetic drift",
+"Speciation",
+"Common ancestor"
+],
+
+"Human brain":[
+"Neuron",
+"Synapse",
+"Neurotransmitter",
+"Nervous system",
+"Spinal cord",
+"Human biology"
+],
+
+"Genetics":[
+"DNA",
+"Gene",
+"Chromosome",
+"Mutation",
+"Mendelian inheritance",
+"Genetic engineering"
+],
+
+"Immune system":[
+"Antibody",
+"Antigen",
+"White blood cell",
+"Vaccine",
+"Pathogen",
+"Immune response"
+],
+
+"Ecology":[
+"Ecosystem",
+"Food chain",
+"Biodiversity",
+"Population",
+"Habitat",
+"Conservation biology"
+],
+
+"Biodiversity of India":[
+"Indian biodiversity",
+"Western Ghats",
+"Indian wildlife",
+"Endemic species",
+"National parks of India",
+"Conservation in India"
+]
+
+};
+
+
+async function rabbitHole(topic){
+
+const known=
+rabbitMap[topic];
+
+if(known){
+
+const next=
+known[
+Math.floor(
+Math.random()*known.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+return;
+
+}
+
+
+/* Dynamic fallback */
+
+const related=
+getRelatedTopics(topic);
+
+if(related.length){
+
+const next=
+related[
+Math.floor(
+Math.random()*related.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+return;
+
+}
+
+
+/* Last resort */
+
+const choices=[
+"Cell",
+"DNA",
+"Evolution",
+"Photosynthesis",
+"Ecology",
+"Genetics",
+"Microbiology"
+];
+
+const next=
+choices[
+Math.floor(
+Math.random()*choices.length
+)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+}
+
+
+/* ==========================================================
+   ERROR
+   ========================================================== */
+
+function showError(topic){
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div style="font-size:70px">
+🧬
+</div>
+
+<h2
+style="margin:18px;color:#a9d49d">
+${escapeHTML(topic)}
+</h2>
+
+<p
+style="color:#999;line-height:1.8">
+
+We couldn't retrieve this biological article.
+
+Try another spelling or search for a broader
+biology concept.
+
+</p>
+
+<br>
+
+<button
+class="goldbtn"
+onclick="searchFor(
+'${escapeJS(topic)}'
+)">
+SEARCH THE WEB
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function searchFor(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" biology"
+),
+"_blank"
+);
+
+}
+
+
+function searchWeb(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(
+topic+" biology"
+),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+   SAVE / UNSAVE
+   ========================================================== */
+
+function getFavorites(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(
+"biosphereFavorites"
+)
+)||[];
+
+}catch(error){
+
+return[];
+
+}
+
+}
+
+
+function isFavorite(topic){
+
+return getFavorites().includes(topic);
+
+}
+
+
+function saveFavorite(topic){
+
+let favorites=
+getFavorites();
+
+if(
+!favorites.includes(topic)
+){
+
+favorites.push(topic);
+
+localStorage.setItem(
+"biosphereFavorites",
+JSON.stringify(favorites)
+);
+
+showToast(
+"❤️ Saved to your biology library."
+);
+
+}else{
+
+showToast(
+"Already saved ❤️"
+);
+
+}
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+function unsaveFavorite(topic){
+
+let favorites=
+getFavorites();
+
+favorites=
+favorites.filter(
+item=>item!==topic
+);
+
+localStorage.setItem(
+"biosphereFavorites",
+JSON.stringify(favorites)
+);
+
+showToast(
+"🗑️ Removed from your biology library."
+);
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+/* ==========================================================
+   SAVE BUTTON
+   ========================================================== */
+
+function updateSaveButton(topic){
+
+const button=
+document.getElementById(
+"saveButton"
+);
+
+if(!button)return;
+
+if(
+isFavorite(topic)
+){
+
+button.textContent=
+"💔 Unsave";
+
+button.onclick=function(){
+
+unsaveFavorite(topic);
+
+};
+
+button.style.background=
+"linear-gradient(135deg,#6f3434,#c76c6c)";
+
+button.style.color="#fff";
+
+}else{
+
+button.textContent=
+"❤️ Save";
+
+button.onclick=function(){
+
+saveFavorite(topic);
+
+};
+
+button.style.background=
+"linear-gradient(135deg,#567f55,#a7c978)";
+
+button.style.color="#081006";
+
+}
+
+}
+
+
+/* ==========================================================
+   DISPLAY SAVED
+   ========================================================== */
+
+function renderFavorites(){
+
+const box=
+document.getElementById(
+"favorites"
+);
+
+const favorites=
+getFavorites();
+
+if(!favorites.length){
+
+box.innerHTML=`
+
+<p
+style="
+color:#777;
+text-align:center;
+width:100%;
+padding:25px;
+">
+
+Your biology library is empty.<br>
+
+Open a topic and click
+❤️ Save.
+
+</p>
+
+`;
+
+return;
+
+}
+
+box.innerHTML="";
+
+favorites.forEach(topic=>{
+
+const wrapper=
+document.createElement("div");
+
+wrapper.className=
+"saved-item";
+
+
+const openButton=
+document.createElement("button");
+
+openButton.className=
+"favorite";
+
+openButton.innerHTML=
+"🧬 "+
+escapeHTML(topic);
+
+openButton.onclick=
+function(){
+
+openTopic(topic);
+
+};
+
+
+const removeButton=
+document.createElement("button");
+
+removeButton.className=
+"unsave-btn";
+
+removeButton.innerHTML=
+"✕ Unsave";
+
+removeButton.onclick=
+function(event){
+
+event.stopPropagation();
+
+unsaveFavorite(topic);
+
+};
+
+
+wrapper.appendChild(
+openButton
+);
+
+wrapper.appendChild(
+removeButton
+);
+
+box.appendChild(
+wrapper
+);
+
+});
+
+}
+
+
+/* ==========================================================
+   SHOW FAVORITES
+   ========================================================== */
+
+function showFavorites(){
+
+renderFavorites();
+
+document
+.getElementById("saved")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ==========================================================
+   QUIZ
+   ========================================================== */
+
+const questions=[
+
+{
+q:"What is the basic structural and functional unit of life?",
+a:[
+"Organ",
+"Cell",
+"Gene",
+"Protein"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What molecule stores hereditary genetic information in most organisms?",
+a:[
+"ATP",
+"Glucose",
+"DNA",
+"Cholesterol"
+],
+correct:2,
+image:"https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which organelle is primarily responsible for photosynthesis?",
+a:[
+"Mitochondrion",
+"Chloroplast",
+"Ribosome",
+"Lysosome"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What process produces genetically varied gametes?",
+a:[
+"Mitosis",
+"Meiosis",
+"Binary fission",
+"Budding"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What is natural selection?",
+a:[
+"Random movement of organisms",
+"Differential survival and reproduction associated with heritable variation",
+"Cell division",
+"Formation of proteins"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which molecule is the main immediate energy currency of cells?",
+a:[
+"DNA",
+"ATP",
+"RNA",
+"Cellulose"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which system coordinates rapid electrical communication throughout the human body?",
+a:[
+"Digestive system",
+"Nervous system",
+"Endocrine system",
+"Skeletal system"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What is an ecosystem?",
+a:[
+"Only the animals in an area",
+"Only plants in an area",
+"Organisms interacting with one another and with their physical environment",
+"A single species"
+],
+correct:2,
+image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which process converts glucose into usable cellular energy through a series of reactions?",
+a:[
+"Cellular respiration",
+"Transpiration",
+"Pollination",
+"Diffusion"
+],
+correct:0,
+image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which blood cells are primarily involved in immune defense?",
+a:[
+"Red blood cells",
+"White blood cells",
+"Platelets",
+"Plasma"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What is biodiversity?",
+a:[
+"Only the number of animals",
+"The variety of life at different biological levels",
+"Only genetic mutations",
+"Only plant species"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which process allows plants to use light energy to synthesize organic compounds?",
+a:[
+"Respiration",
+"Photosynthesis",
+"Fermentation",
+"Digestion"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1200&q=80"
+}
+
+];
+
+
+let quizIndex=0;
+let score=0;
+
+
+function loadQuiz(){
+
+const q=
+questions[
+quizIndex %
+questions.length
+];
+
+document.getElementById(
+"quizQuestion"
+).textContent=q.q;
+
+document.getElementById(
+"quizImage"
+).src=q.image;
+
+const options=
+document.getElementById(
+"quizOptions"
+);
+
+options.innerHTML="";
+
+q.a.forEach(
+(answer,index)=>{
+
+const button=
+document.createElement(
+"button"
+);
+
+button.className=
+"quiz-option";
+
+button.textContent=
+answer;
+
+button.onclick=()=>{
+answerQuiz(index);
+};
+
+options.appendChild(
+button
+);
+
+}
+);
+
+document.getElementById(
+"quizScore"
+).textContent=
+"Score: "+score;
+
+}
+
+
+function answerQuiz(index){
+
+const q=
+questions[
+quizIndex %
+questions.length
+];
+
+if(
+index===q.correct
+){
+
+score++;
+
+showToast(
+"🎉 Correct!"
+);
+
+}else{
+
+showToast(
+"Not quite! Answer: "+
+q.a[q.correct]
+);
+
+}
+
+quizIndex++;
+
+setTimeout(
+loadQuiz,
+700
+);
+
+}
+
+
+/* ==========================================================
+   RANDOM TOPIC
+   ========================================================== */
+
+const allTopics=
+[
+...new Set(
+Object.values(data).flat()
+)
+];
+
+function randomTopic(){
+
+const topic=
+allTopics[
+Math.floor(
+Math.random()*
+allTopics.length
+)
+];
+
+openTopic(topic);
+
+}
+
+
+/* ==========================================================
+   TEXT HELPERS
+   ========================================================== */
+
+function makeParagraphs(text){
+
+const sentences=
+text.match(
+/[^.!?]+[.!?]+/g
+);
+
+if(!sentences){
+
+return [text];
+
+}
+
+const paragraphs=[];
+
+let current="";
+
+sentences.forEach(
+sentence=>{
+
+current+=sentence;
+
+if(
+current.length>500
+){
+
+paragraphs.push(
+current.trim()
+);
+
+current="";
+
+}
+
+}
+);
+
+if(
+current.trim()
+){
+
+paragraphs.push(
+current.trim()
+);
+
+}
+
+return paragraphs;
+
+}
+
+
+/* ==========================================================
+   SECURITY
+   ========================================================== */
+
+function escapeHTML(value){
+
+return String(value)
+
+.replace(/&/g,"&amp;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+return String(value)
+
+.replace(/\\/g,"\\\\")
+.replace(/'/g,"\\'")
+.replace(/"/g,'\\"')
+.replace(/\n/g," ");
+
+}
+
+
+/* ==========================================================
+   MODAL
+   ========================================================== */
+
+function closeModal(){
+
+modal.classList.remove(
+"show"
+);
+
+}
+
+
+modal.addEventListener(
+"click",
+event=>{
+
+if(
+event.target===modal
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+document.addEventListener(
+"keydown",
+event=>{
+
+if(
+event.key==="Escape"
+){
+
+closeModal();
+
+}
+
+}
+);
+
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+
+function showToast(message){
+
+const toast=
+document.getElementById(
+"toast"
+);
+
+toast.textContent=
+message;
+
+toast.classList.add(
+"show"
+);
+
+setTimeout(
+()=>{
+toast.classList.remove(
+"show"
+);
+},
+2500
+);
+
+}
+
+
+/* ==========================================================
+   INIT
+   ========================================================== */
+
+renderFeatured();
+
+renderFavorites();
+
+loadQuiz();
+
+setTimeout(
+()=>{
+showToast(
+"🧬 Welcome to BIOSPHERE."
+);
+},
+1200
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ATLAS — The Geography Encyclopedia</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--gold:#e5c477;
+--gold2:#f5dc9c;
+--green:#668c67;
+--deep:#07100b;
+--text:#eee9dc;
+--muted:#aeb5a7;
+--border:rgba(229,196,119,.25);
+}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:Georgia,"Times New Roman",serif;
+background:#050b07;
+color:var(--text);
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-10;
+background:
+linear-gradient(rgba(2,7,4,.65),rgba(2,7,4,.92)),
+url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=90")
+center/cover fixed;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-9;
+pointer-events:none;
+background:
+radial-gradient(circle at 15% 20%,rgba(72,126,82,.15),transparent 28%),
+radial-gradient(circle at 85% 70%,rgba(45,111,137,.12),transparent 30%);
+}
+
+.particle{
+position:fixed;
+z-index:20;
+pointer-events:none;
+animation:fall linear forwards;
+opacity:.75;
+}
+
+@keyframes fall{
+0%{transform:translateY(-30px) rotate(0deg);opacity:0}
+15%{opacity:.8}
+100%{transform:translateY(105vh) rotate(360deg);opacity:0}
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+padding:12px 5%;
+min-height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+background:rgba(4,9,6,.94);
+border-bottom:1px solid var(--border);
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-size:26px;
+letter-spacing:5px;
+font-weight:bold;
+color:var(--gold2);
+white-space:nowrap;
+}
+
+.logo small{
+display:block;
+font-size:9px;
+letter-spacing:4px;
+color:#8f988c;
+margin-top:3px;
+}
+
+.navlinks{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:flex-end;
+}
+
+button{font-family:inherit}
+
+.navbtn,.smallbtn{
+background:rgba(25,42,27,.8);
+border:1px solid var(--border);
+color:#eee;
+padding:9px 14px;
+border-radius:20px;
+cursor:pointer;
+transition:.25s;
+}
+
+.navbtn:hover,.smallbtn:hover{
+transform:translateY(-2px);
+background:rgba(229,196,119,.13);
+}
+
+.goldbtn{
+border:0;
+background:linear-gradient(135deg,#987237,#ebca7b);
+color:#171108;
+padding:12px 20px;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+transition:.25s;
+}
+
+.goldbtn:hover{
+transform:translateY(-3px) scale(1.02);
+box-shadow:0 8px 30px #c89c4355;
+}
+
+.hero{
+min-height:78vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:80px 6%;
+}
+
+.hero-inner{max-width:1050px}
+
+.eyebrow{
+color:var(--gold);
+letter-spacing:6px;
+font-size:12px;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-size:clamp(65px,11vw,145px);
+line-height:.82;
+color:#f4ecdc;
+text-shadow:0 12px 60px #000;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+max-width:800px;
+margin:35px auto;
+font-size:19px;
+line-height:1.8;
+color:#c5c8bd;
+}
+
+.hero-icons{
+font-size:25px;
+letter-spacing:18px;
+margin:30px 0;
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.searchwrap{
+width:min(1100px,92%);
+margin:-30px auto 60px;
+position:relative;
+z-index:10;
+}
+
+.searchbox{
+display:flex;
+padding:8px;
+background:rgba(7,15,10,.97);
+border:1px solid var(--border);
+border-radius:16px;
+box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+flex:1;
+min-width:0;
+background:transparent;
+border:0;
+outline:0;
+color:white;
+font-family:inherit;
+font-size:17px;
+padding:15px;
+}
+
+.searchbox button{
+border:0;
+background:var(--gold);
+border-radius:10px;
+padding:0 25px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.status{
+min-height:22px;
+text-align:center;
+color:#9da99b;
+padding:13px;
+}
+
+.section{
+width:min(1250px,92%);
+margin:95px auto;
+}
+
+.heading{
+text-align:center;
+margin-bottom:38px;
+}
+
+.heading small{
+color:var(--gold);
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:11px;
+}
+
+.heading h2{
+font-size:43px;
+margin-top:8px;
+}
+
+.heading p{
+max-width:700px;
+margin:12px auto;
+color:#999f94;
+line-height:1.7;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.category{
+height:190px;
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+padding:24px;
+cursor:pointer;
+position:relative;
+background:
+linear-gradient(145deg,rgba(5,11,7,.58),rgba(4,8,6,.94)),
+var(--bg) center/cover;
+transition:.3s;
+}
+
+.category:hover{
+transform:translateY(-8px);
+border-color:#e5c47799;
+box-shadow:0 20px 50px #000a;
+}
+
+.category .emoji{
+font-size:38px;
+margin-bottom:20px;
+}
+
+.category h3{
+font-size:21px;
+color:var(--gold2);
+}
+
+.category p{
+font-size:13px;
+line-height:1.5;
+color:#afb5a9;
+margin-top:7px;
+}
+
+.topicgrid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:20px;
+}
+
+.topic{
+background:rgba(9,18,12,.94);
+border:1px solid rgba(229,196,119,.18);
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+
+.topic:hover{
+transform:translateY(-7px);
+border-color:#e5c47788;
+box-shadow:0 18px 45px #000a;
+}
+
+.topic img{
+width:100%;
+height:175px;
+object-fit:cover;
+display:block;
+background:#162018;
+}
+
+.topicbody{padding:18px}
+
+.topicbody h3{
+color:var(--gold2);
+margin-bottom:8px;
+font-size:19px;
+}
+
+.topicbody p{
+color:#aeb3a9;
+font-size:13px;
+line-height:1.6;
+}
+
+.factstrip{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:12px;
+}
+
+.factbox{
+padding:22px;
+border-radius:13px;
+background:
+linear-gradient(rgba(8,17,11,.8),rgba(8,17,11,.95)),
+url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80")
+center/cover;
+border:1px solid var(--border);
+text-align:center;
+}
+
+.factbox b{
+font-size:27px;
+display:block;
+color:var(--gold2);
+}
+
+.factbox span{
+font-size:12px;
+color:#a9b0a4;
+}
+
+.explorer{
+background:
+linear-gradient(rgba(7,16,10,.8),rgba(7,16,10,.96)),
+url("https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1800&q=85")
+center/cover;
+border:1px solid var(--border);
+border-radius:20px;
+padding:45px;
+text-align:center;
+}
+
+.explorer h2{
+font-size:42px;
+color:var(--gold2);
+margin-bottom:12px;
+}
+
+.explorer p{
+color:#aeb5a9;
+max-width:700px;
+margin:0 auto 25px;
+line-height:1.8;
+}
+
+.rabbit{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.rabbit-card{
+min-height:250px;
+padding:30px;
+border-radius:18px;
+border:1px solid var(--border);
+background:
+linear-gradient(145deg,rgba(5,12,7,.58),rgba(5,9,7,.95)),
+var(--bg) center/cover;
+cursor:pointer;
+transition:.3s;
+}
+
+.rabbit-card:hover{transform:scale(1.015)}
+
+.rabbit-card h3{
+font-size:28px;
+color:var(--gold2);
+margin-bottom:12px;
+}
+
+.rabbit-card p{
+color:#b5bbaf;
+line-height:1.7;
+}
+
+.quicksearch{
+display:flex;
+max-width:650px;
+margin:auto;
+background:#071008e8;
+padding:7px;
+border-radius:30px;
+border:1px solid var(--border);
+}
+
+.quiz{
+max-width:850px;
+margin:auto;
+padding:35px;
+border-radius:18px;
+background:rgba(9,18,12,.94);
+border:1px solid var(--border);
+text-align:center;
+}
+
+.quiz-image{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:25px;
+}
+
+.quiz h3{
+font-size:27px;
+color:var(--gold2);
+margin-bottom:22px;
+}
+
+.quiz-options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.quiz-option{
+padding:14px;
+background:#17251a;
+border:1px solid #ffffff12;
+border-radius:10px;
+color:#eee;
+cursor:pointer;
+transition:.2s;
+}
+
+.quiz-option:hover{
+background:#304a34;
+border-color:var(--gold);
+}
+
+.quiz-score{
+margin-top:20px;
+color:var(--gold);
+}
+
+.favorites{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.favorite{
+padding:10px 16px;
+border-radius:20px;
+border:1px solid var(--border);
+background:#152318;
+color:#ddd;
+cursor:pointer;
+}
+
+.saved-item{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.saved-item .favorite{
+max-width:300px;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.unsave-btn{
+background:rgba(90,30,30,.75);
+border:1px solid rgba(220,100,100,.35);
+color:#ffd4d4;
+padding:9px 13px;
+border-radius:20px;
+cursor:pointer;
+transition:.25s;
+}
+
+.unsave-btn:hover{
+background:rgba(150,45,45,.8);
+transform:translateY(-2px);
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:500;
+background:#000d;
+backdrop-filter:blur(9px);
+padding:20px;
+align-items:center;
+justify-content:center;
+}
+
+.modal.show{display:flex}
+
+.modalbox{
+width:min(1100px,97vw);
+max-height:93vh;
+overflow-y:auto;
+background:
+linear-gradient(rgba(7,16,10,.97),rgba(7,16,10,.98)),
+url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80")
+center/cover;
+border:1px solid var(--border);
+border-radius:20px;
+box-shadow:0 30px 100px #000;
+position:relative;
+}
+
+.close{
+position:absolute;
+right:18px;
+top:17px;
+z-index:10;
+width:42px;
+height:42px;
+border-radius:50%;
+background:#081009dd;
+border:1px solid var(--border);
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+.modaltop{
+display:grid;
+grid-template-columns:42% 58%;
+min-height:350px;
+}
+
+.modalimg{
+width:100%;
+height:100%;
+min-height:350px;
+object-fit:cover;
+background:#121b15;
+}
+
+.modalintro{
+padding:45px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.tag{
+color:var(--gold);
+letter-spacing:4px;
+font-size:11px;
+text-transform:uppercase;
+}
+
+.modalintro h2{
+font-size:46px;
+color:var(--gold2);
+margin:13px 0;
+}
+
+.description{
+color:#aeb6aa;
+font-size:16px;
+line-height:1.6;
+}
+
+.modalbody{padding:35px 45px 50px}
+
+.infoblock{margin-bottom:35px}
+
+.infoblock h3{
+color:var(--gold2);
+font-size:24px;
+padding-bottom:9px;
+border-bottom:1px solid #e5c47722;
+margin-bottom:14px;
+}
+
+.infoblock p{
+font-size:16px;
+line-height:1.9;
+color:#d0d3c9;
+}
+
+.facts{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;
+margin-bottom:35px;
+}
+
+.fact{
+padding:17px;
+background:#ffffff06;
+border:1px solid #e5c4771c;
+border-radius:10px;
+}
+
+.fact strong{
+display:block;
+font-size:11px;
+letter-spacing:1px;
+color:var(--gold);
+text-transform:uppercase;
+margin-bottom:6px;
+}
+
+.fact span{color:#ddd}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.loader{
+padding:70px;
+text-align:center;
+color:var(--gold);
+}
+
+.spinner{
+width:48px;
+height:48px;
+margin:0 auto 20px;
+border:3px solid #ffffff18;
+border-top-color:var(--gold);
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast{
+position:fixed;
+left:50%;
+bottom:25px;
+transform:translate(-50%,130px);
+background:#17251a;
+border:1px solid var(--border);
+padding:13px 20px;
+border-radius:30px;
+z-index:1000;
+transition:.3s;
+box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{transform:translate(-50%,0)}
+
+footer{
+padding:65px 7%;
+margin-top:100px;
+text-align:center;
+background:#030704;
+border-top:1px solid var(--border);
+}
+
+footer h2{
+font-size:32px;
+color:var(--gold);
+letter-spacing:5px;
+}
+
+footer p{
+color:#777f76;
+line-height:1.8;
+margin-top:12px;
+}
+
+footer small{
+display:block;
+color:#555;
+margin-top:20px;
+}
+
+@media(max-width:760px){
+nav{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.navlinks{justify-content:flex-start}
+
+.hero{
+min-height:70vh;
+padding-top:50px;
+}
+
+.hero h1{font-size:65px}
+
+.searchbox{flex-direction:column}
+
+.searchbox button{height:48px}
+
+.rabbit{grid-template-columns:1fr}
+
+.quiz-options{grid-template-columns:1fr}
+
+.modaltop{grid-template-columns:1fr}
+
+.modalimg{
+min-height:250px;
+max-height:350px;
+}
+
+.modalintro,.modalbody{padding:25px}
+
+.modalintro h2{font-size:35px}
+
+.saved-item{
+width:100%;
+justify-content:center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">
+ATLAS
+<small>THE GEOGRAPHY ENCYCLOPEDIA</small>
+</div>
+
+<div class="navlinks">
+<button class="navbtn" onclick="go('categories')">Explore</button>
+<button class="navbtn" onclick="go('countries')">Countries</button>
+<button class="navbtn" onclick="go('quiz')">Quiz</button>
+<button class="navbtn" onclick="randomPlace()">🎲 Surprise Me</button>
+<button class="navbtn" onclick="showFavorites()">❤️ Saved</button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-inner">
+
+<div class="eyebrow">Earth • People • Places • Nature</div>
+
+<div class="hero-icons">🌊 🏔️ 🌳 🏜️ 🗺️ 🌋</div>
+
+<h1>OUR<br><span>EARTH.</span></h1>
+
+<p>
+Mountains rise. Rivers carve continents.
+Cities grow. Forests breathe. Deserts move.
+Storms cross oceans. Plates reshape the planet.
+Explore the extraordinary geography of the world —
+from the deepest ocean trenches to the highest peaks.
+</p>
+
+<button class="goldbtn" onclick="go('categories')">
+EXPLORE EARTH ↓
+</button>
+
+</div>
+</section>
+
+<section class="searchwrap">
+
+<div class="searchbox">
+<input
+id="searchInput"
+placeholder="Search anything... India, Himalayas, Amazon, Japan, Nile, volcanoes..."
+onkeydown="if(event.key==='Enter')search()">
+<button onclick="search()">SEARCH</button>
+</div>
+
+<div class="status" id="status"></div>
+
+</section>
+
+<section class="section" id="categories">
+
+<div class="heading">
+<small>Choose your rabbit hole</small>
+<h2>Explore Geography</h2>
+<p>
+From physical landscapes to human civilizations,
+there is almost no part of Earth that geography doesn't touch.
+</p>
+</div>
+
+<div class="grid">
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=900&q=80')" onclick="category('countries')">
+<div class="emoji">🌍</div>
+<h3>Countries</h3>
+<p>Explore nations, capitals, borders, flags, cities and cultures.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80')" onclick="category('mountains')">
+<div class="emoji">🏔️</div>
+<h3>Mountains</h3>
+<p>Himalayas, Alps, Andes, Rockies and Earth's highest peaks.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=900&q=80')" onclick="category('rivers')">
+<div class="emoji">🌊</div>
+<h3>Rivers</h3>
+<p>Nile, Amazon, Ganges, Yangtze and waterways that shaped civilizations.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80')" onclick="category('deserts')">
+<div class="emoji">🏜️</div>
+<h3>Deserts</h3>
+<p>Sahara, Gobi, Thar, Atacama and Earth's surprising drylands.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80')" onclick="category('forests')">
+<div class="emoji">🌳</div>
+<h3>Forests & Biomes</h3>
+<p>Rainforests, taiga, tundra, grasslands and mangroves.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80')" onclick="category('oceans')">
+<div class="emoji">🌊</div>
+<h3>Oceans & Seas</h3>
+<p>Pacific, Atlantic, Indian Ocean, trenches, currents and reefs.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80')" onclick="category('volcanoes')">
+<div class="emoji">🌋</div>
+<h3>Volcanoes</h3>
+<p>Volcanic islands, eruptions, magma and the Ring of Fire.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80')" onclick="category('landforms')">
+<div class="emoji">🪨</div>
+<h3>Landforms</h3>
+<p>Plateaus, valleys, canyons, deltas, fjords, caves and cliffs.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80')" onclick="category('climate')">
+<div class="emoji">🌦️</div>
+<h3>Climate</h3>
+<p>Monsoons, climate zones, El Niño, jet streams and climate change.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=900&q=80')" onclick="category('weather')">
+<div class="emoji">🌪️</div>
+<h3>Weather</h3>
+<p>Cyclones, tornadoes, storms, clouds, lightning and rainfall.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=900&q=80')" onclick="category('human')">
+<div class="emoji">🏙️</div>
+<h3>Human Geography</h3>
+<p>Population, migration, cities, languages and urbanization.</p>
+</div>
+
+<div class="category" style="--bg:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80')" onclick="category('space')">
+<div class="emoji">🪐</div>
+<h3>Planetary Geography</h3>
+<p>Maps and landscapes beyond Earth — Mars, Moon, Titan and more.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="countries">
+
+<div class="explorer">
+
+<div style="font-size:45px">🇮🇳</div>
+
+<h2>India: A World in One Country</h2>
+
+<p>
+From the Himalayas to tropical forests, from the Thar Desert
+to the Indian Ocean, India contains an extraordinary range
+of physical and human geography.
+</p>
+
+<button class="goldbtn" onclick="openTopic('India')">
+EXPLORE INDIA
+</button>
+
+</div>
+</section>
+
+<section class="section">
+
+<div class="heading">
+<small>Earth at a glance</small>
+<h2>Did You Know?</h2>
+</div>
+
+<div class="factstrip">
+
+<div class="factbox">
+<b>7</b>
+<span>Continents</span>
+</div>
+
+<div class="factbox">
+<b>5</b>
+<span>Named Oceans</span>
+</div>
+
+<div class="factbox">
+<b>8,849 m</b>
+<span>Mount Everest's approximate elevation</span>
+</div>
+
+<div class="factbox">
+<b>11,000+ m</b>
+<span>Approximate depth of Challenger Deep</span>
+</div>
+
+<div class="factbox">
+<b>🌋</b>
+<span>Earth is geologically active</span>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+
+<div class="heading">
+<small>Begin exploring</small>
+<h2>Famous Places</h2>
+<p>Click any place to open its geographical profile.</p>
+</div>
+
+<div class="topicgrid" id="topics"></div>
+
+</section>
+
+<section class="section">
+
+<div class="heading">
+<small>Go deeper</small>
+<h2>Geographical Rabbit Holes</h2>
+<p>
+Start with one question. Follow the links.
+You may end up somewhere completely unexpected.
+</p>
+</div>
+
+<div class="rabbit">
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Himalayas')">
+
+<h3>🏔️ Why are the Himalayas so high?</h3>
+
+<p>
+The Himalayas are still rising because the Indian
+and Eurasian tectonic plates continue to interact.
+Explore mountains, plate tectonics, earthquakes,
+climate and glaciers.
+</p>
+
+</div>
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Amazon rainforest')">
+
+<h3>🌳 Why is the Amazon so important?</h3>
+
+<p>
+Explore rainforest ecology, rivers, biodiversity,
+climate and the enormous Amazon basin.
+</p>
+
+</div>
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Sahara')">
+
+<h3>🏜️ How did the Sahara form?</h3>
+
+<p>
+Discover deserts, atmospheric circulation,
+monsoon shifts, ancient climates and the surprising
+history of North Africa.
+</p>
+
+</div>
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Tropical cyclone')">
+
+<h3>🌀 How are cyclones born?</h3>
+
+<p>
+Follow warm oceans, evaporation, pressure systems,
+rotation and atmospheric circulation to understand
+tropical cyclones.
+</p>
+
+</div>
+
+</div>
+</section>
+
+<section class="section" id="quiz">
+
+<div class="heading">
+<small>Test your brain</small>
+<h2>🌍 Geography Challenge</h2>
+<p>How well do you know our planet?</p>
+</div>
+
+<div class="quiz" id="quizBox">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80">
+
+<h3 id="quizQuestion">Loading question...</h3>
+
+<div class="quiz-options" id="quizOptions"></div>
+
+<div class="quiz-score" id="quizScore">Score: 0</div>
+
+</div>
+</section>
+
+<section class="section" id="saved">
+
+<div class="heading">
+
+<small>Your personal atlas</small>
+
+<h2>❤️ Saved Places</h2>
+
+<p>
+Save interesting places and remove them whenever you want.
+</p>
+
+</div>
+
+<div class="favorites" id="favorites"></div>
+
+</section>
+
+<footer>
+
+<h2>ATLAS</h2>
+
+<p>
+The world is enormous.<br>
+There is always another place to discover.
+</p>
+
+<small>
+Information and topic imagery are retrieved dynamically
+from Wikimedia/Wikipedia when available.
+</small>
+
+</footer>
+
+<div class="modal" id="modal">
+
+<div class="modalbox">
+
+<button class="close" onclick="closeModal()">×</button>
+
+<div id="modalContent">
+
+<div class="loader">
+<div class="spinner"></div>
+Loading geographical archive...
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ==========================================================
+   ATLAS — GEOGRAPHY ENCYCLOPEDIA
+   ========================================================== */
+
+const data={
+
+countries:[
+"India","Japan","China","Australia","Brazil","Egypt","Canada",
+"United States","South Africa","Iceland","New Zealand","Nepal",
+"Bhutan","Norway","Italy","France","Mexico","Indonesia"
+],
+
+mountains:[
+"Himalayas","Mount Everest","K2","Kangchenjunga","Alps","Andes",
+"Rocky Mountains","Mount Kilimanjaro","Mount Fuji","Denali",
+"Mount Elbrus","Western Ghats"
+],
+
+rivers:[
+"Ganges","Amazon River","Nile","Yangtze","Mississippi River",
+"Congo River","Danube","Indus River","Godavari River",
+"Krishna River","Mekong","Volga River"
+],
+
+deserts:[
+"Sahara","Gobi Desert","Thar Desert","Atacama Desert",
+"Arabian Desert","Kalahari Desert","Namib Desert",
+"Mojave Desert","Sonoran Desert","Antarctic desert"
+],
+
+forests:[
+"Amazon rainforest","Congo rainforest","Sundarbans","Taiga",
+"Daintree Rainforest","Temperate rainforest","Tropical rainforest",
+"Mangrove forest","Grassland","Tundra"
+],
+
+oceans:[
+"Pacific Ocean","Atlantic Ocean","Indian Ocean","Southern Ocean",
+"Arctic Ocean","Arabian Sea","Bay of Bengal","Mediterranean Sea",
+"Red Sea","Caribbean Sea","South China Sea","Caspian Sea"
+],
+
+volcanoes:[
+"Mount Vesuvius","Mount Etna","Krakatoa","Mount Fuji","Mauna Loa",
+"Kīlauea","Mount St. Helens","Mount Tambora","Mount Pinatubo",
+"Yellowstone Caldera"
+],
+
+landforms:[
+"Grand Canyon","Tibetan Plateau","Deccan Plateau","Great Rift Valley",
+"Sundarbans","Okavango Delta","Norwegian fjords","Death Valley",
+"Mariana Trench","Great Barrier Reef"
+],
+
+climate:[
+"Climate","Monsoon","El Niño","La Niña","Jet stream",
+"Tropical climate","Desert climate","Mediterranean climate",
+"Polar climate","Climate change"
+],
+
+weather:[
+"Hurricane","Tropical cyclone","Tornado","Thunderstorm","Lightning",
+"Monsoon","Blizzard","Drought","Flood","Heat wave"
+],
+
+human:[
+"Population","Urbanization","Migration","Megacity","Population density",
+"Human geography","World population","Languages of the world",
+"Globalization","Geography of cities"
+],
+
+space:[
+"Mars","Moon","Venus","Mercury","Jupiter","Saturn","Titan",
+"Europa","Olympus Mons","Valles Marineris"
+]
+
+};
+
+const featured=[
+"Himalayas","Amazon rainforest","Mount Everest","Grand Canyon",
+"Sahara","Great Barrier Reef","Ganges","Antarctica",
+"Mount Fuji","Madagascar","Indian Ocean","Yellowstone"
+];
+
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modalContent");
+const status=document.getElementById("status");
+
+
+/* ================= NAVIGATION ================= */
+
+function go(id){
+const el=document.getElementById(id);
+if(el){
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+}
+}
+
+
+/* ================= FEATURED ================= */
+
+function renderFeatured(){
+
+const box=document.getElementById("topics");
+box.innerHTML="";
+
+featured.forEach(place=>{
+
+const card=document.createElement("div");
+card.className="topic";
+
+card.innerHTML=`
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg"
+alt="${escapeHTML(place)}">
+
+<div class="topicbody">
+<h3>${escapeHTML(place)}</h3>
+<p>Explore location, physical geography, climate, environment and related places.</p>
+</div>
+`;
+
+card.onclick=()=>openTopic(place);
+
+box.appendChild(card);
+
+loadImage(place,card.querySelector("img"));
+
+});
+
+}
+
+
+/* ================= CATEGORY ================= */
+
+function category(type){
+
+const list=data[type];
+
+if(!list)return;
+
+const box=document.getElementById("topics");
+box.innerHTML="";
+
+list.forEach(place=>{
+
+const card=document.createElement("div");
+card.className="topic";
+
+card.innerHTML=`
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg"
+alt="${escapeHTML(place)}">
+
+<div class="topicbody">
+<h3>${escapeHTML(place)}</h3>
+<p>Click to explore ${escapeHTML(place)}.</p>
+</div>
+`;
+
+card.onclick=()=>openTopic(place);
+
+box.appendChild(card);
+
+loadImage(place,card.querySelector("img"));
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+showToast("🌍 Geography topics loaded.");
+
+}
+
+
+/* ================= WIKIMEDIA IMAGE ================= */
+
+async function loadImage(topic,img){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=thumbnail"+
+"&pithumbsize=700"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const page=Object.values(json.query.pages)[0];
+
+if(page.thumbnail&&page.thumbnail.source){
+img.src=page.thumbnail.source;
+}
+
+}
+
+}catch(e){
+console.log("Image unavailable:",topic);
+}
+
+}
+
+
+/* ================= SEARCH ================= */
+
+async function search(){
+
+const input=document.getElementById("searchInput");
+const query=input.value.trim();
+
+if(!query){
+showToast("Type a place or geographical topic first 🌍");
+return;
+}
+
+status.textContent="🔎 Searching the atlas...";
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(query)+
+"&gsrlimit=10"+
+"&prop=pageimages|extracts|info"+
+"&exintro=1"+
+"&explaintext=1"+
+"&exchars=300"+
+"&piprop=thumbnail"+
+"&pithumbsize=600"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+const json=await response.json();
+
+if(!json.query||!json.query.pages){
+
+status.textContent="Nothing found.";
+return;
+
+}
+
+const pages=Object.values(json.query.pages);
+
+status.textContent=pages.length+" results found.";
+
+renderSearchResults(pages);
+
+}catch(e){
+
+status.textContent="Could not connect to the geographical archive.";
+
+}
+
+}
+
+
+/* ================= SEARCH RESULTS ================= */
+
+function renderSearchResults(pages){
+
+const box=document.getElementById("topics");
+box.innerHTML="";
+
+pages.forEach(page=>{
+
+const card=document.createElement("div");
+card.className="topic";
+
+const image=page.thumbnail
+?page.thumbnail.source
+:"https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg";
+
+card.innerHTML=`
+<img src="${image}" alt="${escapeHTML(page.title)}">
+
+<div class="topicbody">
+<h3>${escapeHTML(page.title)}</h3>
+<p>${escapeHTML(page.extract||"Click to explore this topic.")}</p>
+</div>
+`;
+
+card.onclick=()=>openTopic(page.title);
+
+box.appendChild(card);
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+
+/* ================= OPEN TOPIC ================= */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+modalContent.innerHTML=`
+<div class="loader">
+<div class="spinner"></div>
+Researching <b>${escapeHTML(topic)}</b>...
+</div>
+`;
+
+try{
+
+const url=
+"https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(topic.replace(/ /g,"_"));
+
+const response=await fetch(url);
+
+if(!response.ok)throw new Error("Article not found");
+
+const article=await response.json();
+
+let image=
+article.originalimage?.source||
+article.thumbnail?.source||
+"";
+
+if(!image)image=await findImage(topic);
+
+renderArticle(article,topic,image);
+
+}catch(e){
+
+try{
+
+const result=await fallbackSearch(topic);
+
+if(result){
+
+renderArticle(
+result,
+topic,
+result.thumbnail?.source||""
+);
+
+}else{
+showError(topic);
+}
+
+}catch(err){
+showError(topic);
+}
+
+}
+
+}
+
+
+/* ================= FIND IMAGE ================= */
+
+async function findImage(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=original"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const page=Object.values(json.query.pages)[0];
+
+if(page.original)return page.original.source;
+
+}
+
+}catch(e){}
+
+return "";
+
+}
+
+
+/* ================= FALLBACK ================= */
+
+async function fallbackSearch(topic){
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=extracts|pageimages|info"+
+"&explaintext=1"+
+"&exintro=1"+
+"&exchars=3500"+
+"&piprop=thumbnail|original"+
+"&pithumbsize=1000"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const p=Object.values(json.query.pages)[0];
+
+return{
+title:p.title,
+extract:p.extract,
+thumbnail:p.thumbnail,
+originalimage:p.original,
+content_urls:{
+desktop:{
+page:
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(p.title.replace(/ /g,"_"))
+}
+}
+};
+
+}
+
+return null;
+
+}
+
+
+/* ================= ARTICLE ================= */
+
+function renderArticle(article,topic,image){
+
+const title=article.title||topic;
+
+const description=
+article.description||
+"Geographical topic";
+
+const text=
+article.extract||
+"No summary is available.";
+
+const wiki=
+article.content_urls?.desktop?.page||
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(title.replace(/ /g,"_"));
+
+const paragraphs=makeParagraphs(text);
+
+modalContent.innerHTML=`
+
+<div class="modaltop">
+
+<div>
+
+${
+image
+?
+`<img
+class="modalimg"
+src="${image}"
+alt="${escapeHTML(title)}">`
+:
+`
+<div
+class="modalimg"
+style="
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:80px;
+background:linear-gradient(145deg,#173b29,#08100a)">
+🌍
+</div>
+`
+}
+
+</div>
+
+<div class="modalintro">
+
+<div class="tag">GEOGRAPHICAL ARCHIVE</div>
+
+<h2>${escapeHTML(title)}</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="goldbtn">
+❤️ Save
+</button>
+
+<button
+class="smallbtn"
+onclick="window.open('${escapeJS(wiki)}','_blank')">
+📖 Full Article
+</button>
+
+</div>
+
+</div>
+</div>
+
+<div class="modalbody">
+
+<div class="facts">
+
+<div class="fact">
+<strong>Topic</strong>
+<span>${escapeHTML(title)}</span>
+</div>
+
+<div class="fact">
+<strong>Category</strong>
+<span>Geography</span>
+</div>
+
+<div class="fact">
+<strong>Archive</strong>
+<span>Earth & geographical knowledge</span>
+</div>
+
+</div>
+
+<div class="infoblock">
+
+<h3>🌍 Geographical Overview</h3>
+
+${paragraphs.map(p=>`
+<p style="margin-bottom:15px">
+${escapeHTML(p)}
+</p>
+`).join("")}
+
+</div>
+
+<div class="infoblock">
+
+<h3>🧭 Understand Its Geography</h3>
+
+<p>
+To understand ${escapeHTML(title)}, consider its
+location, physical landscape, climate, relationship
+with surrounding regions, natural resources,
+ecosystems and the people who live there.
+Geography is interconnected: a mountain can affect
+rainfall, rainfall can shape rivers, rivers can shape
+settlement, and settlement can transform landscapes.
+</p>
+
+</div>
+
+<div class="infoblock">
+
+<h3>🔎 Keep Exploring</h3>
+
+<p>
+The most interesting part is following connections.
+From this topic, search for nearby countries,
+mountain ranges, rivers, ecosystems, cities,
+climate zones and geological features. Build your
+own geographical chain of discovery.
+</p>
+
+</div>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="rabbitHole('${escapeJS(title)}')">
+🕳️ Go Down the Rabbit Hole
+</button>
+
+<button
+class="smallbtn"
+onclick="window.open('${escapeJS(wiki)}','_blank')">
+🌐 Open Wikipedia
+</button>
+
+</div>
+
+</div>
+`;
+
+/* IMPORTANT:
+   This changes the button automatically depending
+   on whether the topic is already saved.
+*/
+updateSaveButton(title);
+
+}
+
+
+/* ================= RABBIT HOLE ================= */
+
+function rabbitHole(topic){
+
+const connections={
+
+"Himalayas":[
+"Everest","Indian Plate","Nepal","Indus River","Monsoon","Tibetan Plateau"
+],
+
+"Amazon rainforest":[
+"Amazon River","Brazil","Amazon basin",
+"Tropical rainforest","Deforestation","Atlantic Ocean"
+],
+
+"Sahara":[
+"North Africa","Sahel","Desert climate",
+"Nile","Arabian Desert","Ancient Egypt"
+],
+
+"India":[
+"Himalayas","Indian Ocean","Thar Desert",
+"Western Ghats","Ganges","Monsoon"
+]
+
+};
+
+const choices=
+connections[topic]||
+[
+"Earth","Climate","Mountains",
+"Rivers","Oceans","Countries"
+];
+
+const next=
+choices[Math.floor(Math.random()*choices.length)];
+
+closeModal();
+
+setTimeout(()=>openTopic(next),250);
+
+}
+
+
+/* ================= ERROR ================= */
+
+function showError(topic){
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div style="font-size:60px">🧭</div>
+
+<h2 style="margin:18px;color:#e5c477">
+${escapeHTML(topic)}
+</h2>
+
+<p style="color:#999;line-height:1.8">
+We couldn't retrieve this geographical article.
+Try another spelling or search for a nearby
+place or broader geographical term.
+</p>
+
+<br>
+
+<button
+class="goldbtn"
+onclick="searchFor('${escapeJS(topic)}')">
+SEARCH THE WEB
+</button>
+
+</div>
+`;
+
+}
+
+
+function searchFor(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(topic+" geography"),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+   SAVE / UNSAVE SYSTEM
+   ========================================================== */
+
+/* Get saved topics from the browser */
+
+function getFavorites(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("atlasFavorites")
+)||[];
+
+}catch(e){
+
+return[];
+
+}
+
+}
+
+
+/* Check whether a topic is saved */
+
+function isFavorite(topic){
+
+return getFavorites().includes(topic);
+
+}
+
+
+/* Save a topic */
+
+function saveFavorite(topic){
+
+let favorites=getFavorites();
+
+if(!favorites.includes(topic)){
+
+favorites.push(topic);
+
+localStorage.setItem(
+"atlasFavorites",
+JSON.stringify(favorites)
+);
+
+showToast("❤️ Saved to your atlas.");
+
+}else{
+
+showToast("Already saved ❤️");
+
+}
+
+renderFavorites();
+updateSaveButton(topic);
+
+}
+
+
+/* Unsave a topic */
+
+function unsaveFavorite(topic){
+
+let favorites=getFavorites();
+
+favorites=favorites.filter(
+item=>item!==topic
+);
+
+localStorage.setItem(
+"atlasFavorites",
+JSON.stringify(favorites)
+);
+
+showToast("🗑️ Removed from your atlas.");
+
+renderFavorites();
+updateSaveButton(topic);
+
+}
+
+
+/* Change Save button to Save / Unsave */
+
+function updateSaveButton(topic){
+
+const button=document.getElementById("saveButton");
+
+if(!button)return;
+
+if(isFavorite(topic)){
+
+button.textContent="💔 Unsave";
+
+button.onclick=function(){
+unsaveFavorite(topic);
+};
+
+button.style.background=
+"linear-gradient(135deg,#6f3434,#c76c6c)";
+
+button.style.color="#fff";
+
+}else{
+
+button.textContent="❤️ Save";
+
+button.onclick=function(){
+saveFavorite(topic);
+};
+
+button.style.background=
+"linear-gradient(135deg,#987237,#ebca7b)";
+
+button.style.color="#171108";
+
+}
+
+}
+
+
+/* Display saved topics */
+
+function renderFavorites(){
+
+const box=document.getElementById("favorites");
+
+const favorites=getFavorites();
+
+if(!favorites.length){
+
+box.innerHTML=`
+
+<p style="
+color:#777;
+text-align:center;
+width:100%;
+padding:25px;
+">
+
+Your personal atlas is empty.<br>
+Open a place and click ❤️ Save.
+
+</p>
+
+`;
+
+return;
+
+}
+
+box.innerHTML="";
+
+favorites.forEach(place=>{
+
+const wrapper=document.createElement("div");
+
+wrapper.className="saved-item";
+
+const openButton=document.createElement("button");
+
+openButton.className="favorite";
+
+openButton.innerHTML=
+"🌍 "+escapeHTML(place);
+
+openButton.onclick=function(){
+openTopic(place);
+};
+
+const removeButton=document.createElement("button");
+
+removeButton.className="unsave-btn";
+
+removeButton.innerHTML="✕ Unsave";
+
+removeButton.title=
+"Remove "+place+" from your saved places";
+
+removeButton.onclick=function(event){
+
+event.stopPropagation();
+
+unsaveFavorite(place);
+
+};
+
+wrapper.appendChild(openButton);
+wrapper.appendChild(removeButton);
+
+box.appendChild(wrapper);
+
+});
+
+}
+
+
+/* Open Saved section */
+
+function showFavorites(){
+
+renderFavorites();
+
+document
+.getElementById("saved")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ================= QUIZ ================= */
+
+const questions=[
+
+{
+q:"Which is the highest mountain above sea level?",
+a:["K2","Mount Everest","Kangchenjunga","Denali"],
+correct:1,
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which is the largest ocean?",
+a:["Atlantic","Indian","Pacific","Arctic"],
+correct:2,
+image:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"The Sahara is located primarily on which continent?",
+a:["Asia","Africa","Australia","South America"],
+correct:1,
+image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which river flows through Egypt?",
+a:["Amazon","Nile","Ganges","Yangtze"],
+correct:1,
+image:"https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which country is home to most of the Amazon rainforest?",
+a:["Brazil","Peru","Colombia","Bolivia"],
+correct:0,
+image:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which continent contains the greatest number of countries?",
+a:["Europe","Asia","Africa","South America"],
+correct:2,
+image:"https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which is the largest hot desert?",
+a:["Gobi","Sahara","Arabian","Kalahari"],
+correct:1,
+image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Mount Fuji is located in which country?",
+a:["China","South Korea","Japan","Indonesia"],
+correct:2,
+image:"https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1200&q=80"
+}
+
+];
+
+let quizIndex=0;
+let score=0;
+
+function loadQuiz(){
+
+const q=questions[quizIndex%questions.length];
+
+document.getElementById("quizQuestion").textContent=q.q;
+
+document.getElementById("quizImage").src=q.image;
+
+const options=document.getElementById("quizOptions");
+
+options.innerHTML="";
+
+q.a.forEach((answer,index)=>{
+
+const button=document.createElement("button");
+
+button.className="quiz-option";
+button.textContent=answer;
+
+button.onclick=()=>answerQuiz(index);
+
+options.appendChild(button);
+
+});
+
+document.getElementById("quizScore").textContent=
+"Score: "+score;
+
+}
+
+
+function answerQuiz(index){
+
+const q=questions[quizIndex%questions.length];
+
+if(index===q.correct){
+
+score++;
+
+showToast("🎉 Correct!");
+
+}else{
+
+showToast(
+"Not quite! The answer was "+q.a[q.correct]
+);
+
+}
+
+quizIndex++;
+
+setTimeout(loadQuiz,700);
+
+}
+
+
+/* ================= RANDOM ================= */
+
+const allPlaces=Object.values(data).flat();
+
+function randomPlace(){
+
+const place=
+allPlaces[
+Math.floor(Math.random()*allPlaces.length)
+];
+
+openTopic(place);
+
+}
+
+
+/* ================= TEXT ================= */
+
+function makeParagraphs(text){
+
+const sentences=text.match(/[^.!?]+[.!?]+/g);
+
+if(!sentences)return[text];
+
+const paragraphs=[];
+let current="";
+
+sentences.forEach(sentence=>{
+
+current+=sentence;
+
+if(current.length>500){
+
+paragraphs.push(current.trim());
+current="";
+
+}
+
+});
+
+if(current.trim())paragraphs.push(current.trim());
+
+return paragraphs;
+
+}
+
+
+/* ================= SECURITY ================= */
+
+function escapeHTML(value){
+
+return String(value)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+return String(value)
+.replace(/\\/g,"\\\\")
+.replace(/'/g,"\\'")
+.replace(/"/g,'\\"')
+.replace(/\n/g," ");
+
+}
+
+
+/* ================= MODAL ================= */
+
+function closeModal(){
+
+modal.classList.remove("show");
+
+}
+
+modal.addEventListener("click",e=>{
+
+if(e.target===modal){
+closeModal();
+}
+
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+closeModal();
+}
+
+});
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+const toast=document.getElementById("toast");
+
+toast.textContent=message;
+
+toast.classList.add("show");
+
+setTimeout(
+()=>toast.classList.remove("show"),
+2500
+);
+
+}
+
+
+/* ================= PARTICLES ================= */
+
+const particles=[
+"🍃","🌿","🍂","🌱","✦","❧","·"
+];
+
+function particle(){
+
+const p=document.createElement("div");
+
+p.className="particle";
+
+p.textContent=
+particles[
+Math.floor(Math.random()*particles.length)
+];
+
+p.style.left=Math.random()*100+"%";
+
+p.style.fontSize=
+(8+Math.random()*16)+"px";
+
+p.style.animationDuration=
+(8+Math.random()*12)+"s";
+
+document.body.appendChild(p);
+
+setTimeout(
+()=>p.remove(),
+20000
+);
+
+}
+
+setInterval(particle,850);
+
+
+/* ================= INIT ================= */
+
+renderFeatured();
+
+renderFavorites();
+
+loadQuiz();
+
+setTimeout(
+()=>{
+showToast("🌍 Welcome to ATLAS.");
+},
+1200
+);
+
+</script>
+
+</body>
+</html>

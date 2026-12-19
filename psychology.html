@@ -1,0 +1,4651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PSYCHE — The Psychology Encyclopedia</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --purple:#9b82c9;
+    --purple2:#c9b7ed;
+    --deep:#07050b;
+    --panel:#110d18;
+    --panel2:#191225;
+    --cream:#f1edf5;
+    --muted:#aaa2b3;
+    --gold:#d8c487;
+    --border:rgba(155,130,201,.28);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#06040a;
+    color:var(--cream);
+    overflow-x:hidden;
+}
+
+
+/* ==========================================================
+BACKGROUND
+========================================================== */
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-10;
+
+    background:
+        linear-gradient(
+            rgba(6,4,10,.78),
+            rgba(4,3,8,.97)
+        ),
+        url("https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=2200&q=90")
+        center/cover fixed;
+}
+
+body:after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-9;
+    pointer-events:none;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(155,130,201,.15),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(216,196,135,.08),
+            transparent 30%
+        );
+}
+
+
+/* ==========================================================
+NAVIGATION
+========================================================== */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    min-height:70px;
+    padding:13px 5%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+
+    background:rgba(7,4,11,.96);
+    border-bottom:1px solid var(--border);
+
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    letter-spacing:5px;
+    color:var(--purple2);
+    white-space:nowrap;
+}
+
+.logo small{
+    display:block;
+    font-size:8px;
+    letter-spacing:4px;
+    color:#91879c;
+    margin-top:4px;
+}
+
+.navlinks{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+button{
+    font-family:inherit;
+}
+
+.navbtn,
+.smallbtn{
+
+    border:1px solid var(--border);
+    background:#171021dd;
+    color:#f1edf5;
+
+    padding:9px 14px;
+    border-radius:22px;
+
+    cursor:pointer;
+    transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+
+    background:rgba(155,130,201,.14);
+    border-color:#c9b7ed99;
+
+    transform:translateY(-2px);
+}
+
+.goldbtn{
+
+    border:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #725d99,
+            #bca4df
+        );
+
+    color:#0b0710;
+
+    padding:12px 20px;
+    border-radius:25px;
+
+    font-weight:bold;
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.goldbtn:hover{
+
+    transform:translateY(-3px) scale(1.02);
+
+    box-shadow:
+        0 8px 30px
+        rgba(155,130,201,.35);
+}
+
+
+/* ==========================================================
+HERO
+========================================================== */
+
+.hero{
+
+    min-height:78vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:80px 6%;
+}
+
+.hero-inner{
+    max-width:1100px;
+}
+
+.eyebrow{
+
+    color:var(--purple2);
+
+    letter-spacing:6px;
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+}
+
+.hero-icons{
+
+    font-size:29px;
+    letter-spacing:13px;
+
+    margin:25px 0;
+
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+}
+
+.hero h1{
+
+    font-size:clamp(
+        65px,
+        11vw,
+        145px
+    );
+
+    line-height:.82;
+
+    color:#f5f0f8;
+
+    text-shadow:
+        0 12px 60px #000;
+}
+
+.hero h1 span{
+    color:var(--purple2);
+}
+
+.hero p{
+
+    max-width:850px;
+
+    margin:35px auto;
+
+    font-size:19px;
+
+    line-height:1.8;
+
+    color:#c8c0ce;
+}
+
+
+/* ==========================================================
+SEARCH
+========================================================== */
+
+.searchwrap{
+
+    width:min(1100px,92%);
+
+    margin:-30px auto 60px;
+
+    position:relative;
+
+    z-index:10;
+}
+
+.searchbox{
+
+    display:flex;
+
+    padding:8px;
+
+    background:rgba(10,6,15,.97);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+
+    flex:1;
+    min-width:0;
+
+    background:transparent;
+
+    border:0;
+    outline:0;
+
+    color:white;
+
+    font-family:inherit;
+
+    font-size:17px;
+
+    padding:15px;
+}
+
+.searchbox button{
+
+    border:0;
+
+    background:var(--purple2);
+
+    color:#0b0710;
+
+    border-radius:10px;
+
+    padding:0 25px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.status{
+
+    min-height:22px;
+
+    text-align:center;
+
+    color:#a49aa9;
+
+    padding:13px;
+}
+
+
+/* ==========================================================
+SECTIONS
+========================================================== */
+
+.section{
+
+    width:min(1250px,92%);
+
+    margin:95px auto;
+}
+
+.heading{
+
+    text-align:center;
+
+    margin-bottom:38px;
+}
+
+.heading small{
+
+    color:var(--purple2);
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:11px;
+}
+
+.heading h2{
+
+    font-size:43px;
+
+    margin-top:8px;
+}
+
+.heading p{
+
+    max-width:750px;
+
+    margin:12px auto;
+
+    color:#98909e;
+
+    line-height:1.7;
+}
+
+
+/* ==========================================================
+CATEGORIES
+========================================================== */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(230px,1fr)
+        );
+
+    gap:18px;
+}
+
+.category{
+
+    min-height:205px;
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    overflow:hidden;
+
+    padding:25px;
+
+    cursor:pointer;
+
+    position:relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8,5,12,.58),
+            rgba(5,3,9,.96)
+        ),
+        var(--bg)
+        center/cover;
+
+    transition:.3s;
+}
+
+.category:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#c9b7ed99;
+
+    box-shadow:
+        0 20px 50px #000a;
+}
+
+.category .emoji{
+
+    font-size:38px;
+
+    margin-bottom:18px;
+}
+
+.category h3{
+
+    font-size:20px;
+
+    color:var(--purple2);
+}
+
+.category p{
+
+    font-size:13px;
+
+    line-height:1.55;
+
+    color:#b2a9b8;
+
+    margin-top:8px;
+}
+
+
+/* ==========================================================
+FEATURED TOPICS
+========================================================== */
+
+#featuredSection{
+    scroll-margin-top:90px;
+}
+
+.topicgrid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(245px,1fr)
+        );
+
+    gap:20px;
+}
+
+.topic{
+
+    background:rgba(12,7,18,.96);
+
+    border:1px solid
+        rgba(155,130,201,.2);
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.topic:hover{
+
+    transform:translateY(-7px);
+
+    border-color:#c9b7ed99;
+
+    box-shadow:
+        0 18px 45px #000a;
+}
+
+.topic img{
+
+    width:100%;
+
+    height:175px;
+
+    object-fit:cover;
+
+    display:block;
+
+    background:#171021;
+}
+
+.topicbody{
+
+    padding:18px;
+}
+
+.topicbody h3{
+
+    color:var(--purple2);
+
+    margin-bottom:8px;
+
+    font-size:19px;
+}
+
+.topicbody p{
+
+    color:#afa6b4;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+
+/* ==========================================================
+FEATURED EMPTY / CATEGORY MESSAGE
+========================================================== */
+
+.featured-message{
+
+    text-align:center;
+
+    color:#9d95a3;
+
+    padding:30px;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    background:#0d0913;
+}
+
+
+/* ==========================================================
+INDIA
+========================================================== */
+
+.explorer{
+
+    background:
+
+        linear-gradient(
+            rgba(13,8,18,.78),
+            rgba(8,5,13,.96)
+        ),
+
+        url("https://images.unsplash.com/photo-1532968961962-8a0cb3a2d8f2?auto=format&fit=crop&w=1800&q=85")
+
+        center/cover;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:50px;
+
+    text-align:center;
+}
+
+.explorer h2{
+
+    font-size:42px;
+
+    color:var(--purple2);
+
+    margin:12px 0;
+}
+
+.explorer p{
+
+    color:#afa6b4;
+
+    max-width:750px;
+
+    margin:0 auto 25px;
+
+    line-height:1.8;
+}
+
+
+/* ==========================================================
+FACTS
+========================================================== */
+
+.factstrip{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(180px,1fr)
+        );
+
+    gap:12px;
+}
+
+.factbox{
+
+    padding:22px;
+
+    border-radius:13px;
+
+    background:
+
+        linear-gradient(
+            rgba(12,7,17,.78),
+            rgba(7,4,11,.96)
+        ),
+
+        url("https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=80")
+
+        center/cover;
+
+    border:1px solid var(--border);
+
+    text-align:center;
+}
+
+.factbox b{
+
+    font-size:27px;
+
+    display:block;
+
+    color:var(--purple2);
+}
+
+.factbox span{
+
+    font-size:12px;
+
+    color:#aaa2ad;
+
+    line-height:1.5;
+}
+
+
+/* ==========================================================
+RABBIT HOLES
+========================================================== */
+
+.rabbit{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:20px;
+}
+
+.rabbit-card{
+
+    min-height:250px;
+
+    padding:30px;
+
+    border-radius:18px;
+
+    border:1px solid var(--border);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(8,4,12,.58),
+            rgba(5,3,9,.96)
+        ),
+
+        var(--bg)
+
+        center/cover;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.rabbit-card:hover{
+
+    transform:scale(1.015);
+}
+
+.rabbit-card h3{
+
+    font-size:27px;
+
+    color:var(--purple2);
+
+    margin-bottom:12px;
+}
+
+.rabbit-card p{
+
+    color:#b5adb9;
+
+    line-height:1.7;
+}
+
+
+/* ==========================================================
+QUIZ
+========================================================== */
+
+.quiz{
+
+    max-width:850px;
+
+    margin:auto;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    background:rgba(12,7,18,.95);
+
+    border:1px solid var(--border);
+
+    text-align:center;
+}
+
+.quiz-image{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+}
+
+.quiz h3{
+
+    font-size:27px;
+
+    color:var(--purple2);
+
+    margin-bottom:22px;
+}
+
+.quiz-options{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:12px;
+}
+
+.quiz-option{
+
+    padding:14px;
+
+    background:#1b1225;
+
+    border:1px solid #ffffff12;
+
+    border-radius:10px;
+
+    color:#eee;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.quiz-option:hover{
+
+    background:#352447;
+
+    border-color:var(--purple2);
+}
+
+.quiz-score{
+
+    margin-top:20px;
+
+    color:var(--purple2);
+}
+
+
+/* ==========================================================
+SAVED
+========================================================== */
+
+.favorites{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.saved-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+}
+
+.favorite{
+
+    padding:10px 16px;
+
+    border-radius:20px;
+
+    border:1px solid var(--border);
+
+    background:#1a1223;
+
+    color:#ddd;
+
+    cursor:pointer;
+}
+
+.unsave-btn{
+
+    background:rgba(90,30,30,.75);
+
+    border:1px solid
+        rgba(220,100,100,.35);
+
+    color:#ffd4d4;
+
+    padding:9px 13px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.unsave-btn:hover{
+
+    background:rgba(150,45,45,.8);
+
+    transform:translateY(-2px);
+}
+
+
+/* ==========================================================
+MODAL
+========================================================== */
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:500;
+
+    background:#000d;
+
+    backdrop-filter:blur(9px);
+
+    padding:20px;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.modal.show{
+
+    display:flex;
+}
+
+.modalbox{
+
+    width:min(1100px,97vw);
+
+    max-height:93vh;
+
+    overflow-y:auto;
+
+    background:
+
+        linear-gradient(
+            rgba(12,7,18,.97),
+            rgba(7,4,11,.99)
+        ),
+
+        url("https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1600&q=80")
+
+        center/cover;
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    box-shadow:0 30px 100px #000;
+
+    position:relative;
+}
+
+.close{
+
+    position:absolute;
+
+    right:18px;
+    top:17px;
+
+    z-index:10;
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:#0c0710dd;
+
+    border:1px solid var(--border);
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+}
+
+.modaltop{
+
+    display:grid;
+
+    grid-template-columns:
+        42% 58%;
+
+    min-height:350px;
+}
+
+.modalimg{
+
+    width:100%;
+
+    height:100%;
+
+    min-height:350px;
+
+    object-fit:cover;
+
+    background:#171021;
+}
+
+.modalintro{
+
+    padding:45px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+.tag{
+
+    color:var(--purple2);
+
+    letter-spacing:4px;
+
+    font-size:11px;
+
+    text-transform:uppercase;
+}
+
+.modalintro h2{
+
+    font-size:46px;
+
+    color:var(--purple2);
+
+    margin:13px 0;
+}
+
+.description{
+
+    color:#afa6b4;
+
+    font-size:16px;
+
+    line-height:1.6;
+}
+
+.modalbody{
+
+    padding:35px 45px 50px;
+}
+
+.infoblock{
+
+    margin-bottom:35px;
+}
+
+.infoblock h3{
+
+    color:var(--purple2);
+
+    font-size:24px;
+
+    padding-bottom:9px;
+
+    border-bottom:
+        1px solid
+        rgba(155,130,201,.15);
+
+    margin-bottom:14px;
+}
+
+.infoblock p{
+
+    font-size:16px;
+
+    line-height:1.9;
+
+    color:#d0cbd2;
+}
+
+.facts{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(170px,1fr)
+        );
+
+    gap:12px;
+
+    margin-bottom:35px;
+}
+
+.fact{
+
+    padding:17px;
+
+    background:#ffffff06;
+
+    border:1px solid
+        rgba(155,130,201,.12);
+
+    border-radius:10px;
+}
+
+.fact strong{
+
+    display:block;
+
+    font-size:11px;
+
+    letter-spacing:1px;
+
+    color:var(--purple2);
+
+    text-transform:uppercase;
+
+    margin-bottom:6px;
+}
+
+.fact span{
+
+    color:#ddd;
+}
+
+.related{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:9px;
+}
+
+.related button{
+
+    padding:9px 13px;
+
+    border-radius:20px;
+
+    border:1px solid var(--border);
+
+    background:#171021;
+
+    color:#e5dced;
+
+    cursor:pointer;
+}
+
+.actions{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+}
+
+
+/* ==========================================================
+LOADER
+========================================================== */
+
+.loader{
+
+    padding:70px;
+
+    text-align:center;
+
+    color:var(--purple2);
+}
+
+.spinner{
+
+    width:48px;
+    height:48px;
+
+    margin:0 auto 20px;
+
+    border:3px solid #ffffff18;
+
+    border-top-color:var(--purple2);
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+
+/* ==========================================================
+TOAST
+========================================================== */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:
+        translate(-50%,130px);
+
+    background:#1b1225;
+
+    border:1px solid var(--border);
+
+    padding:13px 20px;
+
+    border-radius:30px;
+
+    z-index:1000;
+
+    transition:.3s;
+
+    box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{
+
+    transform:
+        translate(-50%,0);
+}
+
+
+/* ==========================================================
+FOOTER
+========================================================== */
+
+footer{
+
+    padding:65px 7%;
+
+    margin-top:100px;
+
+    text-align:center;
+
+    background:#030207;
+
+    border-top:1px solid var(--border);
+}
+
+footer h2{
+
+    font-size:32px;
+
+    color:var(--purple2);
+
+    letter-spacing:5px;
+}
+
+footer p{
+
+    color:#77727d;
+
+    line-height:1.8;
+
+    margin-top:12px;
+}
+
+footer small{
+
+    display:block;
+
+    color:#555;
+
+    margin-top:20px;
+}
+
+
+/* ==========================================================
+MOBILE
+========================================================== */
+
+@media(max-width:760px){
+
+    nav{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .navlinks{
+
+        justify-content:flex-start;
+    }
+
+    .hero{
+
+        min-height:70vh;
+
+        padding-top:50px;
+    }
+
+    .hero h1{
+
+        font-size:65px;
+    }
+
+    .searchbox{
+
+        flex-direction:column;
+    }
+
+    .searchbox button{
+
+        height:48px;
+    }
+
+    .rabbit{
+
+        grid-template-columns:1fr;
+    }
+
+    .quiz-options{
+
+        grid-template-columns:1fr;
+    }
+
+    .modaltop{
+
+        grid-template-columns:1fr;
+    }
+
+    .modalimg{
+
+        min-height:250px;
+
+        max-height:350px;
+    }
+
+    .modalintro,
+    .modalbody{
+
+        padding:25px;
+    }
+
+    .modalintro h2{
+
+        font-size:35px;
+    }
+
+    .saved-item{
+
+        width:100%;
+
+        justify-content:center;
+    }
+
+    .explorer{
+
+        padding:30px 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- ==========================================================
+NAV
+========================================================== -->
+
+<nav>
+
+<div class="logo">
+
+PSYCHE
+
+<small>
+THE PSYCHOLOGY ENCYCLOPEDIA
+</small>
+
+</div>
+
+<div class="navlinks">
+
+<button
+class="navbtn"
+onclick="go('categories')">
+Explore
+</button>
+
+<button
+class="navbtn"
+onclick="go('featuredSection')">
+Topics
+</button>
+
+<button
+class="navbtn"
+onclick="go('quiz')">
+Quiz
+</button>
+
+<button
+class="navbtn"
+onclick="randomTopic()">
+🎲 Surprise Me
+</button>
+
+<button
+class="navbtn"
+onclick="showFavorites()">
+❤️ Saved
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- ==========================================================
+HERO
+========================================================== -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+
+Mind • Brain • Behaviour • Society
+
+</div>
+
+<div class="hero-icons">
+
+🧠 🧩 💭 👁️ ❤️ 🧬
+
+</div>
+
+<h1>
+
+THE<br>
+
+<span>SCIENCE OF THE MIND.</span>
+
+</h1>
+
+<p>
+
+Why do we think the way we do?
+Why do emotions influence our decisions?
+How does memory work?
+What shapes personality?
+Why do people behave differently?
+How does the brain create consciousness?
+
+Explore psychology from cognition and
+emotion to personality, development,
+social behaviour and mental processes.
+
+</p>
+
+<button
+class="goldbtn"
+onclick="go('categories')">
+
+EXPLORE PSYCHOLOGY ↓
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+SEARCH
+========================================================== -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search anything... memory, personality, emotions, cognition..."
+onkeydown="if(event.key==='Enter')search()">
+
+<button onclick="search()">
+SEARCH
+</button>
+
+</div>
+
+<div
+class="status"
+id="status">
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+CATEGORIES
+========================================================== -->
+
+<section
+class="section"
+id="categories">
+
+<div class="heading">
+
+<small>
+Choose your rabbit hole
+</small>
+
+<h2>
+Explore Psychology
+</h2>
+
+<p>
+
+From perception and memory to personality,
+relationships and social behaviour,
+psychology explores how minds and behaviour work.
+
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('cognitive')">
+
+<div class="emoji">
+🧠
+</div>
+
+<h3>
+Cognitive Psychology
+</h3>
+
+<p>
+Memory, attention, perception, thinking,
+problem solving, language and decision making.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('emotion')">
+
+<div class="emoji">
+❤️
+</div>
+
+<h3>
+Emotion
+</h3>
+
+<p>
+Feelings, emotional regulation, motivation,
+stress, mood and emotional responses.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('social')">
+
+<div class="emoji">
+👥
+</div>
+
+<h3>
+Social Psychology
+</h3>
+
+<p>
+Groups, conformity, persuasion, relationships,
+prejudice, identity and social influence.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('developmental')">
+
+<div class="emoji">
+🌱
+</div>
+
+<h3>
+Developmental Psychology
+</h3>
+
+<p>
+How thinking, emotions and behaviour change
+from childhood through adulthood.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1541199249251-f713e6145474?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('personality')">
+
+<div class="emoji">
+🎭
+</div>
+
+<h3>
+Personality
+</h3>
+
+<p>
+Traits, individual differences, personality
+theories and human behaviour.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1493836512294-502baa1986e2?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('biological')">
+
+<div class="emoji">
+🧬
+</div>
+
+<h3>
+Biological Psychology
+</h3>
+
+<p>
+Brain, nervous system, hormones, neurons,
+genes and biological influences on behaviour.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('clinical')">
+
+<div class="emoji">
+🔎
+</div>
+
+<h3>
+Clinical Psychology
+</h3>
+
+<p>
+Assessment, psychological disorders,
+therapy approaches and mental wellbeing.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('health')">
+
+<div class="emoji">
+🌿
+</div>
+
+<h3>
+Health Psychology
+</h3>
+
+<p>
+Health behaviour, stress, lifestyle,
+wellbeing and the mind-body connection.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('educational')">
+
+<div class="emoji">
+📚
+</div>
+
+<h3>
+Educational Psychology
+</h3>
+
+<p>
+Learning, intelligence, motivation, teaching,
+memory and educational development.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('organizational')">
+
+<div class="emoji">
+💼
+</div>
+
+<h3>
+Organizational Psychology
+</h3>
+
+<p>
+Workplace behaviour, leadership, teamwork,
+motivation and organizational culture.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('research')">
+
+<div class="emoji">
+🔬
+</div>
+
+<h3>
+Research Methods
+</h3>
+
+<p>
+Experiments, observation, variables,
+correlation, statistics and scientific reasoning.
+</p>
+
+</div>
+
+
+<div
+class="category"
+style="--bg:url('https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80')"
+onclick="showCategory('culture')">
+
+<div class="emoji">
+🌍
+</div>
+
+<h3>
+Culture & Psychology
+</h3>
+
+<p>
+How culture, society, environment and
+social norms influence human behaviour.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+INDIA
+========================================================== -->
+
+<section class="section">
+
+<div class="explorer">
+
+<div style="font-size:50px">
+🇮🇳
+</div>
+
+<h2>
+Psychology in India
+</h2>
+
+<p>
+
+Explore Indian contributions to psychology,
+Indian psychologists, traditional ideas about
+the mind, consciousness, education, society
+and modern psychological research.
+
+</p>
+
+<button
+class="goldbtn"
+onclick="showCategory('india')">
+
+EXPLORE INDIA
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+FEATURED TOPICS
+========================================================== -->
+
+<section
+class="section"
+id="featuredSection">
+
+<div class="heading">
+
+<small id="featuredEyebrow">
+Begin exploring
+</small>
+
+<h2 id="featuredTitle">
+Featured Psychology
+</h2>
+
+<p id="featuredDescription">
+
+Choose a category above to discover
+related psychology topics.
+
+</p>
+
+</div>
+
+<div
+class="topicgrid"
+id="topics">
+
+<div class="featured-message">
+
+🧠 Click any psychology category above
+to load its featured topics.
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+FACTS
+========================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+The mind at a glance
+</small>
+
+<h2>
+Did You Know?
+</h2>
+
+</div>
+
+<div class="factstrip">
+
+
+<div class="factbox">
+
+<b>
+🧠 MEMORY
+</b>
+
+<span>
+Memory involves processes such as encoding,
+storage and retrieval.
+</span>
+
+</div>
+
+
+<div class="factbox">
+
+<b>
+👁️ PERCEPTION
+</b>
+
+<span>
+The brain actively interprets sensory
+information to construct our experience.
+</span>
+
+</div>
+
+
+<div class="factbox">
+
+<b>
+❤️ EMOTION
+</b>
+
+<span>
+Emotions influence attention, memory,
+decision making and behaviour.
+</span>
+
+</div>
+
+
+<div class="factbox">
+
+<b>
+👥 SOCIAL
+</b>
+
+<span>
+Other people and social environments
+can strongly influence our behaviour.
+</span>
+
+</div>
+
+
+<div class="factbox">
+
+<b>
+🧩 LEARNING
+</b>
+
+<span>
+Learning changes what we know and can
+also change behaviour and neural connections.
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+RABBIT HOLES
+========================================================== -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Follow the connections
+</small>
+
+<h2>
+Psychology Rabbit Holes
+</h2>
+
+<p>
+One psychological idea almost always
+leads to another.
+</p>
+
+</div>
+
+<div class="rabbit">
+
+
+<div
+class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Memory')">
+
+<h3>
+🧠 How does memory work?
+</h3>
+
+<p>
+Follow memory → attention → encoding →
+storage → retrieval → forgetting.
+</p>
+
+</div>
+
+
+<div
+class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Emotion')">
+
+<h3>
+❤️ Why do we experience emotions?
+</h3>
+
+<p>
+Follow emotion → brain → hormones →
+motivation → behaviour → decision making.
+</p>
+
+</div>
+
+
+<div
+class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Social psychology')">
+
+<h3>
+👥 Why do people behave differently in groups?
+</h3>
+
+<p>
+Follow social influence → conformity →
+identity → persuasion → group behaviour.
+</p>
+
+</div>
+
+
+<div
+class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1541199249251-f713e6145474?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Personality')">
+
+<h3>
+🎭 What makes us who we are?
+</h3>
+
+<p>
+Follow personality → traits → development →
+environment → behaviour → individual differences.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+QUIZ
+========================================================== -->
+
+<section
+class="section"
+id="quiz">
+
+<div class="heading">
+
+<small>
+Test your brain
+</small>
+
+<h2>
+🧠 Psychology Challenge
+</h2>
+
+<p>
+How well do you understand the human mind?
+</p>
+
+</div>
+
+<div class="quiz">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=80">
+
+<h3 id="quizQuestion">
+Loading question...
+</h3>
+
+<div
+class="quiz-options"
+id="quizOptions">
+</div>
+
+<div
+class="quiz-score"
+id="quizScore">
+
+Score: 0
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+SAVED
+========================================================== -->
+
+<section
+class="section"
+id="saved">
+
+<div class="heading">
+
+<small>
+Your personal psychology library
+</small>
+
+<h2>
+❤️ Saved Topics
+</h2>
+
+<p>
+Save interesting psychology concepts and
+remove them whenever you want.
+</p>
+
+</div>
+
+<div
+class="favorites"
+id="favorites">
+</div>
+
+</section>
+
+
+<!-- ==========================================================
+FOOTER
+========================================================== -->
+
+<footer>
+
+<h2>
+PSYCHE
+</h2>
+
+<p>
+
+The mind is one of the most fascinating
+things humans have ever tried to understand.
+
+</p>
+
+<small>
+
+Topic information and imagery are retrieved
+dynamically from Wikipedia/Wikimedia when available.
+
+</small>
+
+</footer>
+
+
+<!-- ==========================================================
+MODAL
+========================================================== -->
+
+<div
+class="modal"
+id="modal">
+
+<div class="modalbox">
+
+<button
+class="close"
+onclick="closeModal()">
+
+×
+
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching the psychological archive...
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================================
+TOAST
+========================================================== -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+<script>
+
+
+/* ==========================================================
+ELEMENTS
+========================================================== */
+
+const modal =
+document.getElementById("modal");
+
+const modalContent =
+document.getElementById("modalContent");
+
+
+/* ==========================================================
+TOPIC DATA
+========================================================== */
+
+const data = {
+
+cognitive:[
+"Memory",
+"Attention",
+"Perception",
+"Thinking",
+"Problem solving",
+"Decision making",
+"Language",
+"Learning"
+],
+
+emotion:[
+"Emotion",
+"Motivation",
+"Stress",
+"Fear",
+"Happiness",
+"Anger",
+"Emotional regulation",
+"Emotional intelligence"
+],
+
+social:[
+"Social psychology",
+"Conformity",
+"Obedience",
+"Persuasion",
+"Social influence",
+"Group behaviour",
+"Prejudice",
+"Social identity"
+],
+
+developmental:[
+"Developmental psychology",
+"Child development",
+"Adolescence",
+"Attachment theory",
+"Cognitive development",
+"Moral development",
+"Adult development",
+"Developmental stages"
+],
+
+personality:[
+"Personality",
+"Personality psychology",
+"Big Five personality traits",
+"Introversion",
+"Extraversion",
+"Self concept",
+"Individual differences",
+"Personality theory"
+],
+
+biological:[
+"Biological psychology",
+"Neuroscience",
+"Brain",
+"Neuron",
+"Neurotransmitter",
+"Endocrine system",
+"Brain chemistry",
+"Behavioural genetics"
+],
+
+clinical:[
+"Clinical psychology",
+"Psychological disorder",
+"Psychotherapy",
+"Cognitive behavioral therapy",
+"Anxiety disorder",
+"Depression",
+"Phobia",
+"Psychological assessment"
+],
+
+health:[
+"Health psychology",
+"Stress management",
+"Placebo",
+"Pain",
+"Sleep",
+"Health behavior",
+"Well-being",
+"Mind–body problem"
+],
+
+educational:[
+"Educational psychology",
+"Learning",
+"Intelligence",
+"Motivation",
+"Memory",
+"Study skills",
+"Learning theory",
+"Educational assessment"
+],
+
+organizational:[
+"Organizational psychology",
+"Workplace psychology",
+"Leadership",
+"Teamwork",
+"Job satisfaction",
+"Employee motivation",
+"Organizational behavior",
+"Workplace stress"
+],
+
+research:[
+"Psychological research",
+"Psychological experiment",
+"Correlation",
+"Observation",
+"Survey methodology",
+"Sampling",
+"Statistical hypothesis testing",
+"Scientific method"
+],
+
+culture:[
+"Cross-cultural psychology",
+"Cultural psychology",
+"Culture",
+"Social norms",
+"Collectivism",
+"Individualism",
+"Human behaviour",
+"Culture and cognition"
+],
+
+india:[
+"Psychology in India",
+"Indian psychology",
+"Girindrasekhar Bose",
+"Narendra Nath Sen Gupta",
+"Ramakrishna Mission",
+"Yoga psychology",
+"Indian philosophy",
+"Consciousness in Indian philosophy"
+]
+
+};
+
+
+/* ==========================================================
+TOPIC IMAGES
+Different image for every featured topic.
+These are also used as fallback images in article modal.
+========================================================== */
+
+const topicImages = {
+
+"Memory":
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80",
+
+"Attention":
+"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+
+"Perception":
+"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=80",
+
+"Thinking":
+"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=80",
+
+"Problem solving":
+"https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1000&q=80",
+
+"Decision making":
+"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80",
+
+"Language":
+"https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1000&q=80",
+
+"Learning":
+"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80",
+
+"Emotion":
+"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=80",
+
+"Motivation":
+"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1000&q=80",
+
+"Stress":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Fear":
+"https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1000&q=80",
+
+"Happiness":
+"https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1000&q=80",
+
+"Anger":
+"https://images.unsplash.com/photo-1493836512294-502baa1986e2?auto=format&fit=crop&w=1000&q=80",
+
+"Emotional regulation":
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+
+"Emotional intelligence":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Social psychology":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Conformity":
+"https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=80",
+
+"Obedience":
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80",
+
+"Persuasion":
+"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80",
+
+"Social influence":
+"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80",
+
+"Group behaviour":
+"https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=80",
+
+"Prejudice":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Social identity":
+"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80",
+
+"Developmental psychology":
+"https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=crop&w=1000&q=80",
+
+"Child development":
+"https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=80",
+
+"Adolescence":
+"https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1000&q=80",
+
+"Attachment theory":
+"https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80",
+
+"Cognitive development":
+"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80",
+
+"Moral development":
+"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1000&q=80",
+
+"Adult development":
+"https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=1000&q=80",
+
+"Developmental stages":
+"https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=crop&w=1000&q=80",
+
+"Personality":
+"https://images.unsplash.com/photo-1541199249251-f713e6145474?auto=format&fit=crop&w=1000&q=80",
+
+"Personality psychology":
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+
+"Big Five personality traits":
+"https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1000&q=80",
+
+"Introversion":
+"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=80",
+
+"Extraversion":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Self concept":
+"https://images.unsplash.com/photo-1493836512294-502baa1986e2?auto=format&fit=crop&w=1000&q=80",
+
+"Individual differences":
+"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1000&q=80",
+
+"Personality theory":
+"https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1000&q=80",
+
+"Biological psychology":
+"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=80",
+
+"Neuroscience":
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80",
+
+"Brain":
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80",
+
+"Neuron":
+"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1000&q=80",
+
+"Neurotransmitter":
+"https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=1000&q=80",
+
+"Endocrine system":
+"https://images.unsplash.com/photo-1514415679929-1fd0193f14b6?auto=format&fit=crop&w=1000&q=80",
+
+"Brain chemistry":
+"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80",
+
+"Behavioural genetics":
+"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1000&q=80",
+
+"Clinical psychology":
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80",
+
+"Psychological disorder":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Psychotherapy":
+"https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1000&q=80",
+
+"Cognitive behavioral therapy":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Anxiety disorder":
+"https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1000&q=80",
+
+"Depression":
+"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1000&q=80",
+
+"Phobia":
+"https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1000&q=80",
+
+"Psychological assessment":
+"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1000&q=80",
+
+"Health psychology":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Stress management":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Placebo":
+"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=80",
+
+"Pain":
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80",
+
+"Sleep":
+"https://images.unsplash.com/photo-1455642305367-68834a0f6e9b?auto=format&fit=crop&w=1000&q=80",
+
+"Health behavior":
+"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=80",
+
+"Well-being":
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+
+"Mind–body problem":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Educational psychology":
+"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80",
+
+"Intelligence":
+"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+
+"Study skills":
+"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80",
+
+"Learning theory":
+"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=80",
+
+"Educational assessment":
+"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80",
+
+"Organizational psychology":
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80",
+
+"Workplace psychology":
+"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80",
+
+"Leadership":
+"https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80",
+
+"Teamwork":
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80",
+
+"Job satisfaction":
+"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80",
+
+"Employee motivation":
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80",
+
+"Organizational behavior":
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80",
+
+"Workplace stress":
+"https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=80",
+
+"Psychological research":
+"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80",
+
+"Psychological experiment":
+"https://images.unsplash.com/photo-1517976547714-720226b864c1?auto=format&fit=crop&w=1000&q=80",
+
+"Correlation":
+"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+
+"Observation":
+"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+
+"Survey methodology":
+"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80",
+
+"Sampling":
+"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+
+"Statistical hypothesis testing":
+"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+
+"Scientific method":
+"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80",
+
+"Cross-cultural psychology":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Cultural psychology":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Culture":
+"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80",
+
+"Social norms":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Collectivism":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Individualism":
+"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80",
+
+"Human behaviour":
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+
+"Culture and cognition":
+"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=80",
+
+"Psychology in India":
+"https://images.unsplash.com/photo-1532664189809-02133fee698d?auto=format&fit=crop&w=1000&q=80",
+
+"Indian psychology":
+"https://images.unsplash.com/photo-1532664189809-02133fee698d?auto=format&fit=crop&w=1000&q=80",
+
+"Girindrasekhar Bose":
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1000&q=80",
+
+"Narendra Nath Sen Gupta":
+"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1000&q=80",
+
+"Ramakrishna Mission":
+"https://images.unsplash.com/photo-1532664189809-02133fee698d?auto=format&fit=crop&w=1000&q=80",
+
+"Yoga psychology":
+"https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80",
+
+"Indian philosophy":
+"https://images.unsplash.com/photo-1532664189809-02133fee698d?auto=format&fit=crop&w=1000&q=80",
+
+"Consciousness in Indian philosophy":
+"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=80"
+
+};
+
+
+/* ==========================================================
+CATEGORY NAMES
+========================================================== */
+
+const categoryNames = {
+
+cognitive:"Cognitive Psychology",
+
+emotion:"Emotion",
+
+social:"Social Psychology",
+
+developmental:"Developmental Psychology",
+
+personality:"Personality",
+
+biological:"Biological Psychology",
+
+clinical:"Clinical Psychology",
+
+health:"Health Psychology",
+
+educational:"Educational Psychology",
+
+organizational:"Organizational Psychology",
+
+research:"Psychological Research",
+
+culture:"Culture & Psychology",
+
+india:"Psychology in India"
+
+};
+
+
+/* ==========================================================
+CATEGORY DESCRIPTIONS
+========================================================== */
+
+const categoryDescriptions = {
+
+cognitive:
+"Explore memory, attention, perception, thinking and decision making.",
+
+emotion:
+"Explore feelings, motivation, stress and emotional regulation.",
+
+social:
+"Explore how other people and groups influence human behaviour.",
+
+developmental:
+"Explore how people change across childhood, adolescence and adulthood.",
+
+personality:
+"Explore traits, personality theories and individual differences.",
+
+biological:
+"Explore the brain, neurons, hormones and biological influences on behaviour.",
+
+clinical:
+"Explore psychological disorders, assessment and psychotherapy.",
+
+health:
+"Explore stress, wellbeing, health behaviour and the mind-body connection.",
+
+educational:
+"Explore learning, intelligence, motivation and education.",
+
+organizational:
+"Explore psychology in workplaces, teams and organizations.",
+
+research:
+"Explore the scientific methods used to study human behaviour.",
+
+culture:
+"Explore how culture and society influence cognition and behaviour.",
+
+india:
+"Explore Indian contributions and perspectives in psychology."
+
+};
+
+
+/* ==========================================================
+GO TO SECTION
+========================================================== */
+
+function go(id){
+
+    const element =
+        document.getElementById(id);
+
+    if(!element)return;
+
+    element.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+
+}
+
+
+/* ==========================================================
+SHOW CATEGORY
+IMPORTANT:
+CATEGORY CARD DOES NOT OPEN MODAL.
+IT ONLY LOADS FEATURED TOPICS.
+========================================================== */
+
+function showCategory(category){
+
+    const topics =
+        data[category];
+
+    if(!topics)return;
+
+    const box =
+        document.getElementById("topics");
+
+    const title =
+        document.getElementById("featuredTitle");
+
+    const description =
+        document.getElementById("featuredDescription");
+
+    const eyebrow =
+        document.getElementById("featuredEyebrow");
+
+
+    eyebrow.textContent =
+        category === "india"
+        ? "Indian psychology"
+        : "Explore this branch";
+
+
+    title.textContent =
+        categoryNames[category];
+
+
+    description.textContent =
+        categoryDescriptions[category];
+
+
+    box.innerHTML="";
+
+
+    topics.forEach(topic=>{
+
+        const card =
+            document.createElement("div");
+
+        card.className="topic";
+
+
+        const image =
+            topicImages[topic] ||
+            fallbackImage(topic);
+
+
+        card.innerHTML = `
+
+            <img
+                src="${escapeHTML(image)}"
+                alt="${escapeHTML(topic)}"
+                onerror="this.src='${escapeJS(fallbackImage(topic))}'"
+            >
+
+            <div class="topicbody">
+
+                <h3>
+                    ${escapeHTML(topic)}
+                </h3>
+
+                <p>
+                    Explore the psychology behind
+                    ${escapeHTML(topic.toLowerCase())}.
+                </p>
+
+            </div>
+
+        `;
+
+
+        /*
+        VERY IMPORTANT:
+        Only clicking a FEATURED topic opens the modal.
+        */
+
+        card.addEventListener(
+            "click",
+            function(){
+
+                openTopic(topic);
+
+            }
+        );
+
+
+        box.appendChild(card);
+
+    });
+
+
+    /*
+    NOW scroll to featured topics.
+    */
+
+    setTimeout(()=>{
+
+        go("featuredSection");
+
+    },50);
+
+}
+
+
+/* ==========================================================
+FALLBACK IMAGE
+========================================================== */
+
+function fallbackImage(topic){
+
+    return (
+        "https://images.unsplash.com/" +
+        "photo-1559757175-0eb30cd8c063" +
+        "?auto=format&fit=crop&w=1000&q=80"
+    );
+
+}
+
+
+/* ==========================================================
+SEARCH
+========================================================== */
+
+function search(){
+
+    const input =
+        document.getElementById("searchInput");
+
+    const topic =
+        input.value.trim();
+
+    if(!topic)return;
+
+    document.getElementById("status").textContent =
+        "Opening psychology topic: " + topic;
+
+    openTopic(topic);
+
+}
+
+
+/* ==========================================================
+OPEN TOPIC
+ONLY FEATURED TOPICS / SEARCH / RABBIT HOLES USE THIS.
+========================================================== */
+
+async function openTopic(topic){
+
+    modal.classList.add("show");
+
+
+    modalContent.innerHTML = `
+
+        <div class="loader">
+
+            <div class="spinner"></div>
+
+            Researching
+
+            <b>
+                ${escapeHTML(topic)}
+            </b>
+
+            ...
+
+        </div>
+
+    `;
+
+
+    try{
+
+        const url =
+            "https://en.wikipedia.org/api/rest_v1/page/summary/" +
+            encodeURIComponent(
+                topic.replace(/ /g,"_")
+            );
+
+
+        const response =
+            await fetch(url);
+
+
+        if(!response.ok)
+            throw new Error("Article unavailable");
+
+
+        const article =
+            await response.json();
+
+
+        let image =
+            article.originalimage?.source ||
+            article.thumbnail?.source ||
+            topicImages[topic] ||
+            "";
+
+
+        if(!image){
+
+            image =
+                await findImage(topic);
+
+        }
+
+
+        renderArticle(
+            article,
+            topic,
+            image
+        );
+
+
+    }catch(error){
+
+        console.log(
+            "Wikipedia lookup failed:",
+            topic
+        );
+
+
+        try{
+
+            const result =
+                await fallbackSearch(topic);
+
+
+            if(result){
+
+                renderArticle(
+                    result,
+                    topic,
+                    result.originalimage?.source ||
+                    result.thumbnail?.source ||
+                    topicImages[topic] ||
+                    ""
+                );
+
+            }else{
+
+                showError(topic);
+
+            }
+
+
+        }catch(err){
+
+            showError(topic);
+
+        }
+
+    }
+
+}
+
+
+/* ==========================================================
+FIND IMAGE
+========================================================== */
+
+async function findImage(topic){
+
+    try{
+
+        const url =
+            "https://en.wikipedia.org/w/api.php" +
+            "?action=query" +
+            "&generator=search" +
+            "&gsrsearch=" +
+            encodeURIComponent(topic) +
+            "&gsrlimit=1" +
+            "&prop=pageimages" +
+            "&piprop=original" +
+            "&format=json" +
+            "&origin=*";
+
+
+        const response =
+            await fetch(url);
+
+
+        const json =
+            await response.json();
+
+
+        if(
+            json.query &&
+            json.query.pages
+        ){
+
+            const page =
+                Object.values(
+                    json.query.pages
+                )[0];
+
+
+            if(
+                page &&
+                page.original &&
+                page.original.source
+            ){
+
+                return page.original.source;
+
+            }
+
+        }
+
+    }catch(error){
+
+        console.log(
+            "Image lookup failed:",
+            topic
+        );
+
+    }
+
+
+    return topicImages[topic] || "";
+
+}
+
+
+/* ==========================================================
+FALLBACK SEARCH
+========================================================== */
+
+async function fallbackSearch(topic){
+
+    const url =
+        "https://en.wikipedia.org/w/api.php" +
+        "?action=query" +
+        "&generator=search" +
+        "&gsrsearch=" +
+        encodeURIComponent(topic) +
+        "&gsrlimit=1" +
+        "&prop=extracts|pageimages|info" +
+        "&explaintext=1" +
+        "&exintro=1" +
+        "&exchars=4000" +
+        "&piprop=thumbnail|original" +
+        "&pithumbsize=1000" +
+        "&inprop=url" +
+        "&format=json" +
+        "&origin=*";
+
+
+    const response =
+        await fetch(url);
+
+
+    const json =
+        await response.json();
+
+
+    if(
+        json.query &&
+        json.query.pages
+    ){
+
+        const p =
+            Object.values(
+                json.query.pages
+            )[0];
+
+
+        return {
+
+            title:p.title,
+
+            extract:p.extract,
+
+            description:
+                p.description || "",
+
+            thumbnail:p.thumbnail,
+
+            originalimage:p.original,
+
+            content_urls:{
+                desktop:{
+                    page:
+                        "https://en.wikipedia.org/wiki/" +
+                        encodeURIComponent(
+                            p.title.replace(/ /g,"_")
+                        )
+                }
+            }
+
+        };
+
+    }
+
+
+    return null;
+
+}
+
+
+/* ==========================================================
+ARTICLE MODAL
+========================================================== */
+
+function renderArticle(
+    article,
+    topic,
+    image
+){
+
+    const title =
+        article.title ||
+        topic;
+
+
+    const description =
+        article.description ||
+        "Psychology topic";
+
+
+    const text =
+        article.extract ||
+        "No summary is available.";
+
+
+    const wiki =
+        article.content_urls?.desktop?.page ||
+
+        "https://en.wikipedia.org/wiki/" +
+        encodeURIComponent(
+            title.replace(/ /g,"_")
+        );
+
+
+    const paragraphs =
+        makeParagraphs(text);
+
+
+    const finalImage =
+        image ||
+        topicImages[title] ||
+        fallbackImage(title);
+
+
+    const related =
+        getRelatedTopics(title);
+
+
+    modalContent.innerHTML = `
+
+        <div class="modaltop">
+
+            <div>
+
+                <img
+                    class="modalimg"
+                    src="${escapeHTML(finalImage)}"
+                    alt="${escapeHTML(title)}"
+
+                    onerror="
+                        this.src='${escapeJS(
+                            topicImages[title] ||
+                            fallbackImage(title)
+                        )}'
+                    "
+                >
+
+            </div>
+
+
+            <div class="modalintro">
+
+                <div class="tag">
+                    PSYCHOLOGICAL ARCHIVE
+                </div>
+
+                <h2>
+                    ${escapeHTML(title)}
+                </h2>
+
+                <div class="description">
+                    ${escapeHTML(description)}
+                </div>
+
+                <br>
+
+
+                <div class="actions">
+
+                    <button
+                        id="saveButton"
+                        class="goldbtn">
+                        ❤️ Save
+                    </button>
+
+
+                    <button
+                        class="smallbtn"
+                        onclick="window.open(
+                            '${escapeJS(wiki)}',
+                            '_blank'
+                        )">
+
+                        📖 Full Article
+
+                    </button>
+
+
+                    <button
+                        class="smallbtn"
+                        onclick="rabbitHole(
+                            '${escapeJS(title)}'
+                        )">
+
+                        🕳️ Rabbit Hole
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modalbody">
+
+
+            <div class="facts">
+
+                <div class="fact">
+
+                    <strong>
+                        Topic
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(title)}
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <strong>
+                        Category
+                    </strong>
+
+                    <span>
+                        Psychology
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <strong>
+                        Source
+                    </strong>
+
+                    <span>
+                        Wikipedia / Wikimedia
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="infoblock">
+
+                <h3>
+                    🧠 Psychological Overview
+                </h3>
+
+                ${paragraphs.map(
+                    p=>`
+
+                        <p style="margin-bottom:15px">
+
+                            ${escapeHTML(p)}
+
+                        </p>
+
+                    `
+                ).join("")}
+
+            </div>
+
+
+            <div class="infoblock">
+
+                <h3>
+                    🔎 How to Understand This Topic
+                </h3>
+
+                <p>
+
+                    Psychology becomes easier when you
+                    connect <b>${escapeHTML(title)}</b>
+                    with the brain, cognition, emotion,
+                    behaviour, development and social
+                    environment.
+
+                    Ask what psychological process is
+                    involved, how it can be observed,
+                    what factors influence it and how
+                    researchers study it.
+
+                </p>
+
+            </div>
+
+
+            <div class="infoblock">
+
+                <h3>
+                    🧩 You Might Also Want to Explore
+                </h3>
+
+                <div class="related">
+
+                    ${
+                        related.length
+                        ?
+
+                        related.map(
+                            item=>`
+
+                                <button
+                                    onclick="openTopic(
+                                        '${escapeJS(item)}'
+                                    )">
+
+                                    ${escapeHTML(item)}
+
+                                </button>
+
+                            `
+                        ).join("")
+
+                        :
+
+                        `
+
+                        <button
+                            onclick="searchFor(
+                                '${escapeJS(title)}'
+                            )">
+
+                            Find related psychology
+
+                        </button>
+
+                        `
+                    }
+
+                </div>
+
+            </div>
+
+
+            <div class="infoblock">
+
+                <h3>
+                    🕳️ Follow the Psychology Rabbit Hole
+                </h3>
+
+                <p>
+
+                    Don't stop at one concept.
+
+                    Follow the connections between
+                    cognition, emotion, personality,
+                    development, biology and society.
+
+                    One psychological question can
+                    open an entire new branch of ideas.
+
+                </p>
+
+                <br>
+
+
+                <div class="actions">
+
+                    <button
+                        class="goldbtn"
+                        onclick="rabbitHole(
+                            '${escapeJS(title)}'
+                        )">
+
+                        🕳️ Take Me Somewhere
+
+                    </button>
+
+
+                    <button
+                        class="smallbtn"
+                        onclick="window.open(
+                            '${escapeJS(wiki)}',
+                            '_blank'
+                        )">
+
+                        🌐 Read Full Wikipedia Article
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="infoblock">
+
+                <h3>
+                    🌐 External Exploration
+                </h3>
+
+                <p>
+
+                    Wikipedia provides references,
+                    additional images, diagrams,
+                    citations and links for deeper
+                    exploration.
+
+                </p>
+
+                <br>
+
+
+                <div class="actions">
+
+                    <button
+                        class="goldbtn"
+                        onclick="window.open(
+                            '${escapeJS(wiki)}',
+                            '_blank'
+                        )">
+
+                        📖 Open Wikipedia
+
+                    </button>
+
+
+                    <button
+                        class="smallbtn"
+                        onclick="searchWeb(
+                            '${escapeJS(title)}'
+                        )">
+
+                        🔎 Search More Sources
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    updateSaveButton(title);
+
+}
+
+
+/* ==========================================================
+RELATED TOPICS
+========================================================== */
+
+function getRelatedTopics(topic){
+
+    const lower =
+        topic.toLowerCase();
+
+    const related = [];
+
+
+    for(const key in data){
+
+        const list =
+            data[key];
+
+
+        if(
+            list.some(
+                x =>
+                    x.toLowerCase() === lower
+            )
+        ){
+
+            list.forEach(item=>{
+
+                if(
+                    item.toLowerCase() !== lower &&
+                    related.length < 8
+                ){
+
+                    related.push(item);
+
+                }
+
+            });
+
+        }
+
+    }
+
+
+    return related;
+
+}
+
+
+/* ==========================================================
+RABBIT HOLE MAP
+========================================================== */
+
+const rabbitMap = {
+
+"Memory":[
+"Attention",
+"Learning",
+"Perception",
+"Thinking",
+"Language",
+"Emotion"
+],
+
+"Emotion":[
+"Motivation",
+"Stress",
+"Fear",
+"Happiness",
+"Emotional regulation",
+"Social psychology"
+],
+
+"Social psychology":[
+"Conformity",
+"Persuasion",
+"Social influence",
+"Group behaviour",
+"Prejudice",
+"Social identity"
+],
+
+"Personality":[
+"Personality psychology",
+"Big Five personality traits",
+"Introversion",
+"Extraversion",
+"Self concept",
+"Individual differences"
+],
+
+"Learning":[
+"Memory",
+"Attention",
+"Educational psychology",
+"Learning theory",
+"Motivation",
+"Intelligence"
+],
+
+"Brain":[
+"Neuron",
+"Neurotransmitter",
+"Brain chemistry",
+"Biological psychology",
+"Behavioural genetics",
+"Consciousness in Indian philosophy"
+],
+
+"Psychology in India":[
+"Indian psychology",
+"Girindrasekhar Bose",
+"Narendra Nath Sen Gupta",
+"Yoga psychology",
+"Indian philosophy",
+"Consciousness in Indian philosophy"
+]
+
+};
+
+
+/* ==========================================================
+RABBIT HOLE
+========================================================== */
+
+function rabbitHole(topic){
+
+    const known =
+        rabbitMap[topic];
+
+
+    if(known){
+
+        const next =
+            known[
+                Math.floor(
+                    Math.random() *
+                    known.length
+                )
+            ];
+
+
+        closeModal();
+
+
+        setTimeout(
+            ()=>openTopic(next),
+            250
+        );
+
+        return;
+
+    }
+
+
+    const related =
+        getRelatedTopics(topic);
+
+
+    if(related.length){
+
+        const next =
+            related[
+                Math.floor(
+                    Math.random() *
+                    related.length
+                )
+            ];
+
+
+        closeModal();
+
+
+        setTimeout(
+            ()=>openTopic(next),
+            250
+        );
+
+        return;
+
+    }
+
+
+    const choices = [
+
+        "Memory",
+        "Emotion",
+        "Social psychology",
+        "Personality",
+        "Learning",
+        "Brain"
+
+    ];
+
+
+    const next =
+        choices[
+            Math.floor(
+                Math.random() *
+                choices.length
+            )
+        ];
+
+
+    closeModal();
+
+
+    setTimeout(
+        ()=>openTopic(next),
+        250
+    );
+
+}
+
+
+/* ==========================================================
+SEARCH WEB
+========================================================== */
+
+function searchFor(topic){
+
+    window.open(
+        "https://www.google.com/search?q=" +
+        encodeURIComponent(
+            topic + " psychology"
+        ),
+        "_blank"
+    );
+
+}
+
+
+function searchWeb(topic){
+
+    window.open(
+        "https://www.google.com/search?q=" +
+        encodeURIComponent(
+            topic + " psychology"
+        ),
+        "_blank"
+    );
+
+}
+
+
+/* ==========================================================
+FAVORITES
+========================================================== */
+
+function getFavorites(){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(
+                "psycheFavorites"
+            )
+        ) || [];
+
+    }catch(error){
+
+        return [];
+
+    }
+
+}
+
+
+function isFavorite(topic){
+
+    return getFavorites()
+        .includes(topic);
+
+}
+
+
+function saveFavorite(topic){
+
+    let favorites =
+        getFavorites();
+
+
+    if(
+        !favorites.includes(topic)
+    ){
+
+        favorites.push(topic);
+
+
+        localStorage.setItem(
+            "psycheFavorites",
+            JSON.stringify(favorites)
+        );
+
+
+        showToast(
+            "❤️ Saved to your psychology library."
+        );
+
+    }else{
+
+        showToast(
+            "Already saved ❤️"
+        );
+
+    }
+
+
+    renderFavorites();
+
+    updateSaveButton(topic);
+
+}
+
+
+function unsaveFavorite(topic){
+
+    let favorites =
+        getFavorites();
+
+
+    favorites =
+        favorites.filter(
+            item => item !== topic
+        );
+
+
+    localStorage.setItem(
+        "psycheFavorites",
+        JSON.stringify(favorites)
+    );
+
+
+    showToast(
+        "🗑️ Removed from your psychology library."
+    );
+
+
+    renderFavorites();
+
+    updateSaveButton(topic);
+
+}
+
+
+/* ==========================================================
+SAVE BUTTON
+========================================================== */
+
+function updateSaveButton(topic){
+
+    const button =
+        document.getElementById(
+            "saveButton"
+        );
+
+
+    if(!button)return;
+
+
+    if(isFavorite(topic)){
+
+        button.textContent =
+            "💔 Unsave";
+
+
+        button.onclick =
+            function(){
+
+                unsaveFavorite(topic);
+
+            };
+
+
+        button.style.background =
+            "linear-gradient(135deg,#6f3434,#c76c6c)";
+
+        button.style.color="#fff";
+
+    }else{
+
+        button.textContent =
+            "❤️ Save";
+
+
+        button.onclick =
+            function(){
+
+                saveFavorite(topic);
+
+            };
+
+
+        button.style.background =
+            "linear-gradient(135deg,#725d99,#bca4df)";
+
+        button.style.color="#0b0710";
+
+    }
+
+}
+
+
+/* ==========================================================
+DISPLAY SAVED
+========================================================== */
+
+function renderFavorites(){
+
+    const box =
+        document.getElementById(
+            "favorites"
+        );
+
+
+    const favorites =
+        getFavorites();
+
+
+    if(!favorites.length){
+
+        box.innerHTML = `
+
+            <p
+                style="
+                    color:#777;
+                    text-align:center;
+                    width:100%;
+                    padding:25px;
+                "
+            >
+
+                Your psychology library is empty.
+
+                <br>
+
+                Open a topic and click
+                ❤️ Save.
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    box.innerHTML="";
+
+
+    favorites.forEach(topic=>{
+
+        const wrapper =
+            document.createElement("div");
+
+
+        wrapper.className =
+            "saved-item";
+
+
+        const openButton =
+            document.createElement("button");
+
+
+        openButton.className =
+            "favorite";
+
+
+        openButton.innerHTML =
+            "🧠 " +
+            escapeHTML(topic);
+
+
+        openButton.onclick =
+            function(){
+
+                openTopic(topic);
+
+            };
+
+
+        const removeButton =
+            document.createElement("button");
+
+
+        removeButton.className =
+            "unsave-btn";
+
+
+        removeButton.innerHTML =
+            "✕ Unsave";
+
+
+        removeButton.onclick =
+            function(event){
+
+                event.stopPropagation();
+
+                unsaveFavorite(topic);
+
+            };
+
+
+        wrapper.appendChild(
+            openButton
+        );
+
+
+        wrapper.appendChild(
+            removeButton
+        );
+
+
+        box.appendChild(
+            wrapper
+        );
+
+    });
+
+}
+
+
+/* ==========================================================
+SHOW FAVORITES
+========================================================== */
+
+function showFavorites(){
+
+    renderFavorites();
+
+
+    go("saved");
+
+}
+
+
+/* ==========================================================
+QUIZ
+========================================================== */
+
+const questions = [
+
+{
+
+q:"Which part of psychology studies memory, attention and thinking?",
+
+a:[
+"Cognitive psychology",
+"Social psychology",
+"Industrial psychology",
+"Biological psychology"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which process involves storing and later retrieving information?",
+
+a:[
+"Memory",
+"Conformity",
+"Persuasion",
+"Conditioning"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which field studies how people behave in groups?",
+
+a:[
+"Social psychology",
+"Biopsychology",
+"Clinical psychology",
+"Developmental psychology"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which concept refers to the process of learning through consequences?",
+
+a:[
+"Operant conditioning",
+"Perception",
+"Attachment",
+"Personality"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which field focuses on psychological development across the lifespan?",
+
+a:[
+"Developmental psychology",
+"Social psychology",
+"Organizational psychology",
+"Experimental physics"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"The Big Five is associated with what?",
+
+a:[
+"Personality traits",
+"Memory systems",
+"Brain anatomy",
+"Sleep cycles"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1541199249251-f713e6145474?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"What is a neuron?",
+
+a:[
+"A nerve cell",
+"A hormone",
+"A personality trait",
+"A social group"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&q=80"
+
+},
+
+{
+
+q:"Which field studies psychology in workplaces?",
+
+a:[
+"Organizational psychology",
+"Cognitive psychology",
+"Developmental psychology",
+"Evolutionary biology"
+],
+
+correct:0,
+
+image:
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
+
+}
+
+];
+
+
+let quizIndex=0;
+
+let score=0;
+
+
+function loadQuiz(){
+
+    const q =
+        questions[
+            quizIndex %
+            questions.length
+        ];
+
+
+    document.getElementById(
+        "quizQuestion"
+    ).textContent =
+        q.q;
+
+
+    document.getElementById(
+        "quizImage"
+    ).src =
+        q.image;
+
+
+    const options =
+        document.getElementById(
+            "quizOptions"
+        );
+
+
+    options.innerHTML="";
+
+
+    q.a.forEach(
+        (answer,index)=>{
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "quiz-option";
+
+
+            button.textContent =
+                answer;
+
+
+            button.onclick =
+                ()=>{
+                    answerQuiz(index);
+                };
+
+
+            options.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    document.getElementById(
+        "quizScore"
+    ).textContent =
+        "Score: " + score;
+
+}
+
+
+function answerQuiz(index){
+
+    const q =
+        questions[
+            quizIndex %
+            questions.length
+        ];
+
+
+    if(index === q.correct){
+
+        score++;
+
+        showToast(
+            "🎉 Correct!"
+        );
+
+    }else{
+
+        showToast(
+            "Not quite! Answer: " +
+            q.a[q.correct]
+        );
+
+    }
+
+
+    quizIndex++;
+
+
+    setTimeout(
+        loadQuiz,
+        700
+    );
+
+}
+
+
+/* ==========================================================
+RANDOM TOPIC
+========================================================== */
+
+const allTopics =
+    [
+        ...new Set(
+            Object.values(data).flat()
+        )
+    ];
+
+
+function randomTopic(){
+
+    const topic =
+        allTopics[
+            Math.floor(
+                Math.random() *
+                allTopics.length
+            )
+        ];
+
+
+    openTopic(topic);
+
+}
+
+
+/* ==========================================================
+TEXT HELPERS
+========================================================== */
+
+function makeParagraphs(text){
+
+    const sentences =
+        text.match(
+            /[^.!?]+[.!?]+/g
+        );
+
+
+    if(!sentences){
+
+        return [text];
+
+    }
+
+
+    const paragraphs=[];
+
+    let current="";
+
+
+    sentences.forEach(
+        sentence=>{
+
+            current += sentence;
+
+
+            if(
+                current.length > 500
+            ){
+
+                paragraphs.push(
+                    current.trim()
+                );
+
+                current="";
+
+            }
+
+        }
+    );
+
+
+    if(current.trim()){
+
+        paragraphs.push(
+            current.trim()
+        );
+
+    }
+
+
+    return paragraphs;
+
+}
+
+
+/* ==========================================================
+SECURITY HELPERS
+========================================================== */
+
+function escapeHTML(value){
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+function escapeJS(value){
+
+    return String(value)
+
+        .replace(
+            /\\/g,
+            "\\\\"
+        )
+
+        .replace(
+            /'/g,
+            "\\'"
+        )
+
+        .replace(
+            /"/g,
+            '\\"'
+        )
+
+        .replace(
+            /\n/g,
+            " "
+        );
+
+}
+
+
+/* ==========================================================
+MODAL
+========================================================== */
+
+function closeModal(){
+
+    modal.classList.remove(
+        "show"
+    );
+
+}
+
+
+modal.addEventListener(
+    "click",
+    event=>{
+
+        if(
+            event.target === modal
+        ){
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event=>{
+
+        if(
+            event.key === "Escape"
+        ){
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* ==========================================================
+TOAST
+========================================================== */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+        ()=>{
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+        2500
+    );
+
+}
+
+
+/* ==========================================================
+INIT
+========================================================== */
+
+renderFavorites();
+
+loadQuiz();
+
+
+setTimeout(
+    ()=>{
+
+        showToast(
+            "🧠 Welcome to PSYCHE."
+        );
+
+    },
+    1200
+);
+
+</script>
+
+</body>
+</html>

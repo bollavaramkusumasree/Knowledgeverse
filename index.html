@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KNOWLEDGEVERSE — 9 Worlds of Knowledge</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+
+    --accent:#61d6c7;
+    --accent2:#8ef4e5;
+    --glow:rgba(97,214,199,.35);
+
+    --bg1:#02080b;
+    --bg2:#06151a;
+    --panel:rgba(6,18,22,.78);
+
+    --text:#edfafa;
+    --muted:#91a9aa;
+
+    --card1:#61d6c7;
+    --card2:#b47cff;
+    --card3:#ffb84d;
+
+    --transition: .9s ease;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(44,115,120,.18),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            var(--bg1),
+            var(--bg2)
+        );
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+
+/* =========================================================
+   CURSOR CONSTELLATION CANVAS
+========================================================= */
+
+#spaceCanvas{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:-5;
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   CURSOR GLOW
+========================================================= */
+
+.cursor-glow{
+
+    position:fixed;
+
+    width:240px;
+    height:240px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    transform:translate(-50%,-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            var(--glow),
+            transparent 68%
+        );
+
+    filter:blur(10px);
+
+    z-index:-2;
+
+    opacity:.8;
+
+    transition:
+        background var(--transition);
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+nav{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    min-height:72px;
+
+    padding:13px 5%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    background:
+        rgba(2,9,12,.9);
+
+    border-bottom:
+        1px solid var(--glow);
+
+    backdrop-filter:blur(18px);
+
+    transition:
+        border-color var(--transition);
+}
+
+.logo{
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+
+    color:var(--accent2);
+
+    white-space:nowrap;
+
+    text-shadow:
+        0 0 20px var(--glow);
+
+    transition:
+        color var(--transition),
+        text-shadow var(--transition);
+}
+
+.logo small{
+
+    display:block;
+
+    font-size:8px;
+
+    letter-spacing:4px;
+
+    color:#718789;
+
+    margin-top:4px;
+}
+
+.navlinks{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+    justify-content:flex-end;
+}
+
+.navbtn{
+
+    font-family:inherit;
+
+    padding:9px 15px;
+
+    border-radius:22px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    background:
+        rgba(9,27,31,.8);
+
+    color:#dcebea;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.navbtn:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--accent);
+
+    box-shadow:
+        0 0 22px var(--glow);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    min-height:86vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:90px 6% 70px;
+}
+
+.hero-inner{
+
+    max-width:1050px;
+}
+
+.eyebrow{
+
+    color:var(--accent2);
+
+    letter-spacing:6px;
+
+    font-size:12px;
+
+    text-transform:uppercase;
+
+    margin-bottom:24px;
+
+    text-shadow:
+        0 0 20px var(--glow);
+}
+
+.hero-symbol{
+
+    font-size:42px;
+
+    margin-bottom:24px;
+
+    animation:
+        floating 4s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 18px var(--glow)
+        );
+}
+
+@keyframes floating{
+
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+.hero h1{
+
+    font-size:
+        clamp(
+            48px,
+            7vw,
+            88px
+        );
+
+    line-height:1;
+
+    letter-spacing:2px;
+
+    color:#f4ffff;
+
+    text-shadow:
+        0 15px 70px #000;
+
+    transition:
+        text-shadow var(--transition);
+}
+
+.hero h1 span{
+
+    display:block;
+
+    margin-top:28px;
+
+    color:var(--accent2);
+
+    text-shadow:
+        0 0 35px var(--glow);
+
+    transition:
+        color var(--transition),
+        text-shadow var(--transition);
+}
+
+.hero p{
+
+    max-width:760px;
+
+    margin:32px auto;
+
+    color:#b4c5c5;
+
+    font-size:17px;
+
+    line-height:1.85;
+}
+
+.primary-btn{
+
+    border:0;
+
+    padding:14px 25px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--accent),
+            var(--accent2)
+        );
+
+    color:#031011;
+
+    font-family:inherit;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+        0 0 30px var(--glow);
+}
+
+.primary-btn:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+        0 12px 40px var(--glow);
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section{
+
+    width:min(1200px,92%);
+
+    margin:110px auto;
+}
+
+.heading{
+
+    text-align:center;
+
+    margin-bottom:45px;
+}
+
+.heading small{
+
+    color:var(--accent2);
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:11px;
+}
+
+.heading h2{
+
+    font-size:43px;
+
+    margin-top:10px;
+
+    color:#edfafa;
+}
+
+.heading p{
+
+    max-width:720px;
+
+    margin:14px auto;
+
+    color:#8fa4a5;
+
+    line-height:1.75;
+}
+
+
+/* =========================================================
+   9 WORLDS
+========================================================= */
+
+.world-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:22px;
+}
+
+.world{
+
+    position:relative;
+
+    min-height:230px;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,25,29,.9),
+            rgba(3,10,13,.96)
+        );
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.world:before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    border-radius:50%;
+
+    right:-70px;
+    bottom:-80px;
+
+    background:
+        var(--world-aura);
+
+    filter:blur(40px);
+
+    opacity:.5;
+
+    transition:.4s;
+}
+
+.world:after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            rgba(255,255,255,.035),
+            transparent 70%
+        );
+
+    transform:
+        translateX(-100%);
+
+    transition:.7s;
+}
+
+.world:hover{
+
+    transform:
+        translateY(-9px)
+        scale(1.015);
+
+    border-color:
+        var(--world-aura);
+
+    box-shadow:
+        0 18px 55px rgba(0,0,0,.55),
+        0 0 35px var(--world-aura);
+}
+
+.world:hover:before{
+
+    opacity:.95;
+
+    transform:scale(1.5);
+}
+
+.world:hover:after{
+
+    transform:translateX(100%);
+}
+
+.world-icon{
+
+    font-size:42px;
+
+    margin-bottom:20px;
+
+    position:relative;
+
+    z-index:2;
+
+    filter:
+        drop-shadow(
+            0 0 12px var(--world-aura)
+        );
+}
+
+.world h3{
+
+    position:relative;
+
+    z-index:2;
+
+    color:#f1ffff;
+
+    font-size:23px;
+
+    margin-bottom:9px;
+}
+
+.world p{
+
+    position:relative;
+
+    z-index:2;
+
+    color:#9eb1b2;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+
+/* INDIVIDUAL AURAS */
+
+.history{
+    --world-aura:#d6a84f;
+}
+
+.geography{
+    --world-aura:#54d6b0;
+}
+
+.civics{
+    --world-aura:#ff6464;
+}
+
+.economics{
+    --world-aura:#f0c75e;
+}
+
+.biology{
+    --world-aura:#72dc72;
+}
+
+.physics{
+    --world-aura:#75a9ff;
+}
+
+.chemistry{
+    --world-aura:#b678ff;
+}
+
+.psychology{
+    --world-aura:#ff82bd;
+}
+
+.technology{
+    --world-aura:#39d9e8;
+}
+
+
+/* =========================================================
+   SOLAR SYSTEM
+========================================================= */
+
+.universe-section{
+
+    width:min(1250px,96%);
+
+    margin:
+        130px auto
+        100px;
+
+    text-align:center;
+}
+
+.universe-heading{
+
+    margin-bottom:55px;
+}
+
+.universe-heading small{
+
+    color:var(--accent2);
+
+    letter-spacing:5px;
+
+    font-size:11px;
+}
+
+.universe-heading h2{
+
+    font-size:
+        clamp(38px,6vw,64px);
+
+    margin-top:18px;
+
+    line-height:1.25;
+
+    color:#f2ffff;
+
+    text-shadow:
+        0 0 30px var(--glow);
+}
+
+.universe-heading p{
+
+    color:#879e9f;
+
+    margin-top:15px;
+}
+
+
+/* SOLAR SYSTEM CONTAINER */
+
+.solar-system{
+
+    position:relative;
+
+    width:min(850px,94vw);
+
+    height:min(850px,94vw);
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+
+/* SUN */
+
+.sun{
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff7b0,
+            #ffd43b 35%,
+            #ff8c00 72%,
+            #ff4d00
+        );
+
+    box-shadow:
+        0 0 35px #ffb300,
+        0 0 80px #ff8c0055,
+        0 0 140px #ff7a0030;
+
+    cursor:pointer;
+
+    z-index:20;
+
+    transition:
+        transform .35s,
+        filter .35s;
+}
+
+.sun:hover{
+
+    transform:scale(1.18);
+
+    filter:
+        brightness(1.2);
+}
+
+
+/* ORBITS */
+
+.orbit{
+
+    position:absolute;
+
+    border:
+        1px solid rgba(160,210,220,.12);
+
+    border-radius:50%;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    pointer-events:none;
+
+    transition:
+        border-color var(--transition);
+}
+
+
+/* PLANETS */
+
+.planet-orbit{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    animation:
+        orbit linear infinite;
+
+    transform-origin:
+        center center;
+
+    pointer-events:none;
+}
+
+.planet{
+
+    position:absolute;
+
+    top:0;
+
+    left:50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    pointer-events:auto;
+
+    transition:
+        transform .3s,
+        box-shadow .3s;
+
+    z-index:30;
+}
+
+.planet:hover{
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.65);
+
+    z-index:50;
+}
+
+
+/* ORBIT ANIMATION */
+
+@keyframes orbit{
+
+    from{
+        transform:
+            translate(-50%,-50%)
+            rotate(0deg);
+    }
+
+    to{
+        transform:
+            translate(-50%,-50%)
+            rotate(360deg);
+    }
+}
+
+
+/* PLANET SIZES */
+
+.o1{
+    width:135px;
+    height:135px;
+    animation-duration:8s;
+}
+
+.o2{
+    width:190px;
+    height:190px;
+    animation-duration:12s;
+}
+
+.o3{
+    width:250px;
+    height:250px;
+    animation-duration:17s;
+}
+
+.o4{
+    width:315px;
+    height:315px;
+    animation-duration:22s;
+}
+
+.o5{
+    width:385px;
+    height:385px;
+    animation-duration:29s;
+}
+
+.o6{
+    width:460px;
+    height:460px;
+    animation-duration:36s;
+}
+
+.o7{
+    width:535px;
+    height:535px;
+    animation-duration:43s;
+}
+
+.o8{
+    width:610px;
+    height:610px;
+    animation-duration:50s;
+}
+
+
+/* PLANET LOOKS */
+
+.mercury{
+
+    width:13px;
+    height:13px;
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #ddd,
+            #888
+        );
+
+    box-shadow:
+        0 0 12px #aaa;
+}
+
+.venus{
+
+    width:20px;
+    height:20px;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ffe5a0,
+            #c87829
+        );
+
+    box-shadow:
+        0 0 18px #e8a23a;
+}
+
+.earth{
+
+    width:23px;
+    height:23px;
+
+    background:
+        radial-gradient(
+            circle at 35% 25%,
+            #78d9ff,
+            #2777c9 48%,
+            #2f9b52 52%,
+            #174b9c
+        );
+
+    box-shadow:
+        0 0 22px #39bfff;
+}
+
+.mars{
+
+    width:18px;
+    height:18px;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ff9c75,
+            #a52f22
+        );
+
+    box-shadow:
+        0 0 18px #ed5138;
+}
+
+.jupiter{
+
+    width:43px;
+    height:43px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            #d8ad7b 0 5px,
+            #a9704b 5px 9px,
+            #e0c095 9px 14px,
+            #b57c54 14px 18px
+        );
+
+    box-shadow:
+        0 0 25px #d59d68;
+}
+
+.saturn{
+
+    width:37px;
+    height:37px;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #f0d79a,
+            #a98455
+        );
+
+    box-shadow:
+        0 0 20px #d5b36d;
+}
+
+.saturn:after{
+
+    content:"";
+
+    position:absolute;
+
+    width:65px;
+    height:20px;
+
+    border:
+        3px solid #d9bd7a;
+
+    border-radius:50%;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(-18deg);
+}
+
+.uranus{
+
+    width:28px;
+    height:28px;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #bafaff,
+            #4bbec9
+        );
+
+    box-shadow:
+        0 0 22px #65e6ed;
+}
+
+.neptune{
+
+    width:27px;
+    height:27px;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #729dff,
+            #173b9c
+        );
+
+    box-shadow:
+        0 0 23px #416fff;
+}
+
+
+/* =========================================================
+   PLANET LABEL
+========================================================= */
+
+.planet-label{
+
+    position:absolute;
+
+    left:50%;
+
+    transform:
+        translateX(-50%);
+
+    top:calc(50% + 315px);
+
+    color:#718889;
+
+    font-size:12px;
+
+    opacity:.7;
+}
+
+
+/* =========================================================
+   PLANET CONTROLS
+========================================================= */
+
+.universe-controls{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.reset-btn{
+
+    padding:10px 19px;
+
+    border-radius:25px;
+
+    background:
+        rgba(8,22,25,.8);
+
+    border:
+        1px solid rgba(255,255,255,.14);
+
+    color:#b8cccc;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    transition:.3s;
+}
+
+.reset-btn:hover{
+
+    color:white;
+
+    border-color:var(--accent);
+
+    box-shadow:
+        0 0 20px var(--glow);
+}
+
+.theme-note{
+
+    margin-top:14px;
+
+    font-size:12px;
+
+    color:#667c7d;
+}
+
+
+/* =========================================================
+   FUN FACTS
+========================================================= */
+
+.fun-section{
+
+    width:min(1000px,92%);
+
+    margin:120px auto;
+}
+
+.fun-box{
+
+    position:relative;
+
+    padding:
+        50px 45px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(8,25,29,.9),
+            rgba(3,10,13,.96)
+        );
+
+    border:
+        1px solid var(--glow);
+
+    box-shadow:
+        0 0 45px rgba(0,0,0,.4);
+
+    overflow:hidden;
+}
+
+.fun-box:before{
+
+    content:"";
+
+    position:absolute;
+
+    width:280px;
+    height:280px;
+
+    border-radius:50%;
+
+    background:
+        var(--glow);
+
+    filter:blur(80px);
+
+    left:-130px;
+    top:-140px;
+
+    opacity:.4;
+}
+
+.fun-emoji{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+    position:relative;
+}
+
+.fun-box h2{
+
+    position:relative;
+
+    font-size:
+        clamp(35px,5vw,52px);
+
+    color:var(--accent2);
+
+    margin-bottom:20px;
+}
+
+.fun-box p{
+
+    position:relative;
+
+    max-width:760px;
+
+    margin:auto;
+
+    font-size:19px;
+
+    line-height:1.8;
+
+    color:#d2dfdf;
+
+    min-height:95px;
+}
+
+.fact-number{
+
+    margin-top:20px;
+
+    color:#687f80;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+
+    margin-top:120px;
+
+    padding:65px 7%;
+
+    text-align:center;
+
+    border-top:
+        1px solid var(--glow);
+
+    background:
+        rgba(1,6,8,.92);
+
+    transition:
+        border-color var(--transition);
+}
+
+footer h2{
+
+    font-size:35px;
+
+    letter-spacing:6px;
+
+    color:var(--accent2);
+
+    text-shadow:
+        0 0 25px var(--glow);
+}
+
+footer p{
+
+    margin-top:15px;
+
+    color:#718384;
+
+    line-height:1.8;
+}
+
+footer small{
+
+    display:block;
+
+    margin-top:25px;
+
+    color:#46595a;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:850px){
+
+    .world-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .solar-system{
+
+        width:95vw;
+        height:95vw;
+    }
+
+    .o1{
+        width:110px;
+        height:110px;
+    }
+
+    .o2{
+        width:155px;
+        height:155px;
+    }
+
+    .o3{
+        width:205px;
+        height:205px;
+    }
+
+    .o4{
+        width:260px;
+        height:260px;
+    }
+
+    .o5{
+        width:315px;
+        height:315px;
+    }
+
+    .o6{
+        width:375px;
+        height:375px;
+    }
+
+    .o7{
+        width:435px;
+        height:435px;
+    }
+
+    .o8{
+        width:495px;
+        height:495px;
+    }
+}
+
+
+@media(max-width:600px){
+
+    nav{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .navlinks{
+
+        justify-content:flex-start;
+    }
+
+    .world-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+
+        min-height:78vh;
+
+        padding-top:60px;
+    }
+
+    .hero h1{
+
+        font-size:48px;
+    }
+
+    .fun-box{
+
+        padding:35px 22px;
+    }
+
+    .fun-box p{
+
+        font-size:16px;
+    }
+
+    .solar-system{
+
+        width:100vw;
+        height:100vw;
+
+        transform:
+            scale(.92);
+    }
+
+    .sun{
+
+        width:75px;
+        height:75px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<canvas id="spaceCanvas"></canvas>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav>
+
+    <div class="logo">
+
+        KNOWLEDGEVERSE
+
+        <small>
+            9 WORLDS • INFINITE CURIOSITY
+        </small>
+
+    </div>
+
+
+    <div class="navlinks">
+
+        <button
+            class="navbtn"
+            onclick="scrollToSection('worlds')">
+
+            Explore
+
+        </button>
+
+
+        <button
+            class="navbtn"
+            onclick="scrollToSection('universe')">
+
+            Universe
+
+        </button>
+
+
+        <button
+            class="navbtn"
+            onclick="scrollToSection('fun')">
+
+            Fun Facts
+
+        </button>
+
+
+        <button
+            class="navbtn"
+            onclick="randomFact()">
+
+            ✨ Surprise Me
+
+        </button>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="eyebrow">
+
+            HISTORY • SCIENCE • SOCIETY • TECHNOLOGY
+
+        </div>
+
+
+        <div class="hero-symbol">
+
+            🌌 ✦ 🪐 ✦ 🧠
+
+        </div>
+
+
+        <h1>
+
+            9 WORLDS
+
+            <span>
+                OF KNOWLEDGE
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            One universe.
+            Thousands of questions.
+            An endless number of things to discover.
+
+            Explore humanity, life, matter, technology,
+            society and the universe — one world at a time.
+
+        </p>
+
+
+        <button
+            class="primary-btn"
+            onclick="scrollToSection('worlds')">
+
+            BEGIN EXPLORING ↓
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     WORLDS
+========================================================= -->
+
+<section
+    class="section"
+    id="worlds">
+
+    <div class="heading">
+
+        <small>
+            Choose your world
+        </small>
+
+        <h2>
+            The KnowledgeVerse
+        </h2>
+
+        <p>
+
+            Nine interconnected encyclopedias.
+            Pick a subject and fall down the rabbit hole.
+
+        </p>
+
+    </div>
+
+
+    <div class="world-grid">
+
+
+        <!-- HISTORY -->
+
+        <div
+            class="world history"
+            onclick="openWorld('history.html')">
+
+            <div class="world-icon">
+                🏺
+            </div>
+
+            <h3>
+                History
+            </h3>
+
+            <p>
+                Civilizations, empires, revolutions,
+                people, cultures and the events
+                that shaped humanity.
+            </p>
+
+        </div>
+
+
+
+        <!-- GEOGRAPHY -->
+
+        <div
+            class="world geography"
+            onclick="openWorld('geography.html')">
+
+            <div class="world-icon">
+                🌍
+            </div>
+
+            <h3>
+                Geography
+            </h3>
+
+            <p>
+                Continents, countries, landscapes,
+                climate, oceans, maps and our
+                incredible planet.
+            </p>
+
+        </div>
+
+
+
+        <!-- CIVICS -->
+
+        <div
+            class="world civics"
+            onclick="openWorld('civics.html')">
+
+            <div class="world-icon">
+                ⚖️
+            </div>
+
+            <h3>
+                Civics
+            </h3>
+
+            <p>
+                Governments, constitutions,
+                democracy, rights, institutions
+                and citizenship.
+            </p>
+
+        </div>
+
+
+
+        <!-- ECONOMICS -->
+
+        <div
+            class="world economics"
+            onclick="openWorld('economics.html')">
+
+            <div class="world-icon">
+                💰
+            </div>
+
+            <h3>
+                Economics
+            </h3>
+
+            <p>
+                Markets, money, trade, inflation,
+                businesses, resources and how
+                economies work.
+            </p>
+
+        </div>
+
+
+
+        <!-- BIOLOGY -->
+
+        <div
+            class="world biology"
+            onclick="openWorld('biology.html')">
+
+            <div class="world-icon">
+                🧬
+            </div>
+
+            <h3>
+                Biology
+            </h3>
+
+            <p>
+                Cells, genetics, evolution,
+                ecosystems, organisms and
+                the science of life.
+            </p>
+
+        </div>
+
+
+
+        <!-- PHYSICS -->
+
+        <div
+            class="world physics"
+            onclick="openWorld('physics.html')">
+
+            <div class="world-icon">
+                ⚛️
+            </div>
+
+            <h3>
+                Physics
+            </h3>
+
+            <p>
+                Matter, energy, forces, space,
+                time, quantum mechanics and
+                the laws of reality.
+            </p>
+
+        </div>
+
+
+
+        <!-- CHEMISTRY -->
+
+        <div
+            class="world chemistry"
+            onclick="openWorld('chemistry.html')">
+
+            <div class="world-icon">
+                🧪
+            </div>
+
+            <h3>
+                Chemistry
+            </h3>
+
+            <p>
+                Atoms, molecules, reactions,
+                elements, materials and the
+                chemistry of everything.
+            </p>
+
+        </div>
+
+
+
+        <!-- PSYCHOLOGY -->
+
+        <div
+            class="world psychology"
+            onclick="openWorld('psychology.html')">
+
+            <div class="world-icon">
+                🧠
+            </div>
+
+            <h3>
+                Psychology
+            </h3>
+
+            <p>
+                Mind, behaviour, memory,
+                perception, emotions, cognition
+                and human behaviour.
+            </p>
+
+        </div>
+
+
+
+        <!-- TECHNOLOGY -->
+
+        <div
+            class="world technology"
+            onclick="openWorld('technology.html')">
+
+            <div class="world-icon">
+                💻
+            </div>
+
+            <h3>
+                Technology
+            </h3>
+
+            <p>
+                Computing, AI, robotics,
+                biotechnology, hardware, software
+                and the technologies shaping tomorrow.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SOLAR SYSTEM
+========================================================= -->
+
+<section
+    class="universe-section"
+    id="universe">
+
+    <div class="universe-heading">
+
+        <small>
+            A LITTLE CURIOUS CORNER
+        </small>
+
+        <h2>
+            Explore Our Universe
+        </h2>
+
+        <p>
+            Move closer. Look around.
+            Click a planet and change the atmosphere of KnowledgeVerse.
+        </p>
+
+    </div>
+
+
+    <div class="solar-system">
+
+
+        <!-- ORBITS -->
+
+        <div
+            class="orbit"
+            style="
+                width:135px;
+                height:135px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:190px;
+                height:190px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:250px;
+                height:250px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:315px;
+                height:315px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:385px;
+                height:385px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:460px;
+                height:460px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:535px;
+                height:535px;
+            ">
+        </div>
+
+        <div
+            class="orbit"
+            style="
+                width:610px;
+                height:610px;
+            ">
+        </div>
+
+
+
+        <!-- SUN -->
+
+        <div
+            class="sun"
+            title="Sun"
+            onclick="planetTheme('sun')">
+        </div>
+
+
+
+        <!-- MERCURY -->
+
+        <div class="planet-orbit o1">
+
+            <div
+                class="planet mercury"
+                title="Mercury"
+                onclick="planetTheme('mercury')">
+            </div>
+
+        </div>
+
+
+
+        <!-- VENUS -->
+
+        <div class="planet-orbit o2">
+
+            <div
+                class="planet venus"
+                title="Venus"
+                onclick="planetTheme('venus')">
+            </div>
+
+        </div>
+
+
+
+        <!-- EARTH -->
+
+        <div class="planet-orbit o3">
+
+            <div
+                class="planet earth"
+                title="Earth"
+                onclick="planetTheme('earth')">
+            </div>
+
+        </div>
+
+
+
+        <!-- MARS -->
+
+        <div class="planet-orbit o4">
+
+            <div
+                class="planet mars"
+                title="Mars"
+                onclick="planetTheme('mars')">
+            </div>
+
+        </div>
+
+
+
+        <!-- JUPITER -->
+
+        <div class="planet-orbit o5">
+
+            <div
+                class="planet jupiter"
+                title="Jupiter"
+                onclick="planetTheme('jupiter')">
+            </div>
+
+        </div>
+
+
+
+        <!-- SATURN -->
+
+        <div class="planet-orbit o6">
+
+            <div
+                class="planet saturn"
+                title="Saturn"
+                onclick="planetTheme('saturn')">
+            </div>
+
+        </div>
+
+
+
+        <!-- URANUS -->
+
+        <div class="planet-orbit o7">
+
+            <div
+                class="planet uranus"
+                title="Uranus"
+                onclick="planetTheme('uranus')">
+            </div>
+
+        </div>
+
+
+
+        <!-- NEPTUNE -->
+
+        <div class="planet-orbit o8">
+
+            <div
+                class="planet neptune"
+                title="Neptune"
+                onclick="planetTheme('neptune')">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="universe-controls">
+
+        <button
+            class="reset-btn"
+            onclick="resetUniverse()">
+
+            🌌 Reset Universe
+
+        </button>
+
+    </div>
+
+
+    <div class="theme-note">
+
+        Click a planet to change the KnowledgeVerse atmosphere.
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FUN FACTS
+========================================================= -->
+
+<section
+    class="fun-section"
+    id="fun">
+
+    <div class="fun-box">
+
+        <div class="fun-emoji">
+            ✨
+        </div>
+
+        <h2>
+            Bored?
+        </h2>
+
+        <p id="factText">
+            Loading something interesting...
+        </p>
+
+        <div class="fact-number"
+             id="factLabel">
+        </div>
+
+        <br>
+
+        <button
+            class="primary-btn"
+            onclick="randomFact()">
+
+            GIVE ME SOMETHING INTERESTING ✨
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <h2>
+        KNOWLEDGEVERSE
+    </h2>
+
+    <p>
+
+        Stay curious.
+        Keep asking questions.
+        There is always something new to learn.
+
+    </p>
+
+    <small>
+
+        9 Worlds • Infinite Knowledge • Endless Curiosity
+
+    </small>
+
+</footer>
+
+
+
+<script>
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+function scrollToSection(id){
+
+    const section =
+        document.getElementById(id);
+
+    if(section){
+
+        section.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    }
+
+}
+
+
+/* =========================================================
+   OPEN ENCYCLOPEDIA
+========================================================= */
+
+function openWorld(file){
+
+    window.location.href = file;
+
+}
+
+
+/* =========================================================
+   CURSOR GLOW
+========================================================= */
+
+const cursorGlow =
+    document.getElementById("cursorGlow");
+
+document.addEventListener(
+    "mousemove",
+    function(e){
+
+        cursorGlow.style.left =
+            e.clientX + "px";
+
+        cursorGlow.style.top =
+            e.clientY + "px";
+
+    }
+);
+
+
+
+/* =========================================================
+   CONSTELLATION BACKGROUND
+========================================================= */
+
+const canvas =
+    document.getElementById("spaceCanvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let stars = [];
+
+let mouse = {
+    x:-1000,
+    y:-1000
+};
+
+
+function resizeCanvas(){
+
+    canvas.width =
+        window.innerWidth;
+
+    canvas.height =
+        window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+document.addEventListener(
+    "mousemove",
+    function(e){
+
+        mouse.x =
+            e.clientX;
+
+        mouse.y =
+            e.clientY;
+
+    }
+);
+
+
+for(let i=0;i<110;i++){
+
+    stars.push({
+
+        x:
+            Math.random() *
+            window.innerWidth,
+
+        y:
+            Math.random() *
+            window.innerHeight,
+
+        r:
+            Math.random()*1.6+.3,
+
+        vx:
+            (Math.random()-.5)*.12,
+
+        vy:
+            (Math.random()-.5)*.12
+
+    });
+
+}
+
+
+function drawSpace(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    stars.forEach(
+        s => {
+
+            s.x += s.vx;
+            s.y += s.vy;
+
+
+            if(s.x < 0)
+                s.x = canvas.width;
+
+            if(s.x > canvas.width)
+                s.x = 0;
+
+            if(s.y < 0)
+                s.y = canvas.height;
+
+            if(s.y > canvas.height)
+                s.y = 0;
+
+
+            const dx =
+                mouse.x-s.x;
+
+            const dy =
+                mouse.y-s.y;
+
+            const distance =
+                Math.sqrt(
+                    dx*dx +
+                    dy*dy
+                );
+
+
+            let radius =
+                s.r;
+
+            if(distance < 180){
+
+                radius +=
+                    (1-distance/180)*2;
+
+            }
+
+
+            ctx.beginPath();
+
+            ctx.arc(
+                s.x,
+                s.y,
+                radius,
+                0,
+                Math.PI*2
+            );
+
+            ctx.fillStyle =
+                "rgba(180,235,235,.75)";
+
+            ctx.fill();
+
+        }
+    );
+
+
+    for(let i=0;i<stars.length;i++){
+
+        for(let j=i+1;j<stars.length;j++){
+
+            const dx =
+                stars[i].x-stars[j].x;
+
+            const dy =
+                stars[i].y-stars[j].y;
+
+            const distance =
+                Math.sqrt(
+                    dx*dx +
+                    dy*dy
+                );
+
+
+            if(distance < 100){
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    stars[i].x,
+                    stars[i].y
+                );
+
+                ctx.lineTo(
+                    stars[j].x,
+                    stars[j].y
+                );
+
+                ctx.strokeStyle =
+                    `rgba(100,210,210,${(1-distance/100)*.14})`;
+
+                ctx.lineWidth=.5;
+
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+
+    /* CURSOR CONNECTIONS */
+
+    stars.forEach(
+        s => {
+
+            const dx =
+                mouse.x-s.x;
+
+            const dy =
+                mouse.y-s.y;
+
+            const distance =
+                Math.sqrt(
+                    dx*dx+
+                    dy*dy
+                );
+
+
+            if(distance < 190){
+
+                ctx.beginPath();
+
+                ctx.moveTo(
+                    mouse.x,
+                    mouse.y
+                );
+
+                ctx.lineTo(
+                    s.x,
+                    s.y
+                );
+
+                ctx.strokeStyle =
+                    `rgba(120,240,230,${(1-distance/190)*.3})`;
+
+                ctx.lineWidth=.7;
+
+                ctx.stroke();
+
+            }
+
+        }
+    );
+
+
+    requestAnimationFrame(
+        drawSpace
+    );
+
+}
+
+drawSpace();
+
+
+
+/* =========================================================
+   FUN FACTS
+========================================================= */
+
+const facts = [
+
+    "A day on Venus is longer than a year on Venus.",
+
+    "Octopuses have three hearts.",
+
+    "Lightning can heat the surrounding air to temperatures hotter than the surface of the Sun.",
+
+    "Bananas are botanically berries, while strawberries are not true berries.",
+
+    "The human brain contains roughly 86 billion neurons.",
+
+    "A teaspoon of neutron-star material would have an enormous mass because neutron stars are incredibly dense.",
+
+    "Honey can remain edible for extremely long periods when properly preserved.",
+
+    "The shortest war in recorded history lasted less than an hour.",
+
+    "Earth is not a perfect sphere; it is slightly flattened at the poles.",
+
+    "Some bamboo species can grow almost a metre in a single day under ideal conditions.",
+
+    "The fingerprints of a koala are remarkably similar to human fingerprints.",
+
+    "Water can exist as solid, liquid and gas simultaneously at its triple point.",
+
+    "There are more possible games of chess than atoms in the observable universe.",
+
+    "A group of flamingos is called a flamboyance.",
+
+    "The Sahara was once much greener and wetter than it is today.",
+
+    "Sound cannot travel through a vacuum because it needs a medium.",
+
+    "The Eiffel Tower can become slightly taller during hot weather because metals expand when heated.",
+
+    "Your bones are living tissue and continuously remodel themselves.",
+
+    "Jupiter is so massive that its mass is more than twice that of all the other planets combined.",
+
+    "Some fungi can control the behaviour of insects they infect.",
+
+    "The Moon is slowly moving away from Earth.",
+
+    "A day on Mercury is longer than its year.",
+
+    "There are volcanoes on Earth that exist beneath glaciers.",
+
+    "Sharks existed before trees appeared on Earth.",
+
+    "The observable universe contains an enormous number of galaxies.",
+
+    "DNA molecules contain chemical information used by living organisms to develop and function.",
+
+    "Glass is an amorphous solid rather than a typical crystalline solid.",
+
+    "The human body contains trillions of microorganisms living in and on it.",
+
+    "Some stars are so dense that a teaspoon of their material would weigh billions of tonnes on Earth.",
+
+    "Plants can communicate chemically with neighbouring plants and interact with fungal networks in soil.",
+
+    "The Great Wall of China is made from many different materials depending on the region and period.",
+
+    "A photon has no rest mass, yet light carries energy and momentum.",
+
+    "Saturn is less dense than water, meaning it would theoretically float in a sufficiently large body of water.",
+
+    "The first computers were enormous compared with modern personal computers.",
+
+    "Ants can form complex colonies with specialised roles and sophisticated communication.",
+
+    "The Pacific Ocean is larger than the total land area of Earth.",
+
+    "Some animals can regenerate body parts that humans cannot.",
+
+    "Black holes can merge and produce gravitational waves.",
+
+    "Your brain itself does not contain pain receptors.",
+
+    "There are organisms that can survive extreme environments such as intense radiation, high pressure and very low temperatures.",
+
+    "The atoms in your body were forged through cosmic processes involving ancient stars.",
+
+    "Earth's atmosphere is mostly nitrogen, not oxygen.",
+
+    "A single human chromosome can contain hundreds or thousands of genes.",
+
+    "Neptune has some of the fastest winds measured in the Solar System.",
+
+    "The universe is expanding.",
+
+    "Some materials become superconducting at sufficiently low temperatures.",
+
+    "Memory is not a perfect recording; remembering something involves reconstructive processes.",
+
+    "The number zero was developed independently in different mathematical traditions before becoming part of modern mathematics.",
+
+    "There are lakes beneath Antarctica hidden under kilometres of ice."
+
+];
+
+
+let factIndex = 0;
+
+
+function showFact(){
+
+    const factText =
+        document.getElementById(
+            "factText"
+        );
+
+    const factLabel =
+        document.getElementById(
+            "factLabel"
+        );
+
+
+    factText.style.opacity="0";
+
+
+    setTimeout(
+        function(){
+
+            factText.textContent =
+                facts[factIndex];
+
+            factLabel.textContent =
+                "✨ Click again to discover another curiosity";
+
+            factText.style.opacity="1";
+
+        },
+        180
+    );
+
+}
+
+
+function randomFact(){
+
+    let next =
+        Math.floor(
+            Math.random() *
+            facts.length
+        );
+
+
+    while(
+        next === factIndex &&
+        facts.length > 1
+    ){
+
+        next =
+            Math.floor(
+                Math.random() *
+                facts.length
+            );
+
+    }
+
+
+    factIndex = next;
+
+    showFact();
+
+}
+
+
+showFact();
+
+
+
+/* =========================================================
+   PLANET THEMES
+========================================================= */
+
+const themes = {
+
+    default:{
+
+        accent:"#61d6c7",
+
+        accent2:"#8ef4e5",
+
+        glow:"rgba(97,214,199,.35)",
+
+        bg1:"#02080b",
+
+        bg2:"#06151a"
+
+    },
+
+
+    sun:{
+
+        accent:"#ff9d32",
+
+        accent2:"#ffe082",
+
+        glow:"rgba(255,157,50,.38)",
+
+        bg1:"#100803",
+
+        bg2:"#211106"
+
+    },
+
+
+    mercury:{
+
+        accent:"#bfc5ca",
+
+        accent2:"#f0f2f3",
+
+        glow:"rgba(190,200,205,.3)",
+
+        bg1:"#08090a",
+
+        bg2:"#17191b"
+
+    },
+
+
+    venus:{
+
+        accent:"#e5a044",
+
+        accent2:"#ffd58a",
+
+        glow:"rgba(229,160,68,.38)",
+
+        bg1:"#100903",
+
+        bg2:"#251508"
+
+    },
+
+
+    earth:{
+
+        accent:"#38c8a1",
+
+        accent2:"#72dcff",
+
+        glow:"rgba(56,200,161,.38)",
+
+        bg1:"#020b0d",
+
+        bg2:"#031a20"
+
+    },
+
+
+    mars:{
+
+        accent:"#e85c43",
+
+        accent2:"#ff9a73",
+
+        glow:"rgba(232,92,67,.38)",
+
+        bg1:"#0d0504",
+
+        bg2:"#210b08"
+
+    },
+
+
+    jupiter:{
+
+        accent:"#d19a69",
+
+        accent2:"#f0c394",
+
+        glow:"rgba(209,154,105,.38)",
+
+        bg1:"#0c0806",
+
+        bg2:"#21150e"
+
+    },
+
+
+    saturn:{
+
+        accent:"#d9b76c",
+
+        accent2:"#f5dba2",
+
+        glow:"rgba(217,183,108,.38)",
+
+        bg1:"#0b0905",
+
+        bg2:"#201b0d"
+
+    },
+
+
+    uranus:{
+
+        accent:"#50dce1",
+
+        accent2:"#b6ffff",
+
+        glow:"rgba(80,220,225,.4)",
+
+        bg1:"#020b0d",
+
+        bg2:"#062126"
+
+    },
+
+
+    neptune:{
+
+        accent:"#4e83ff",
+
+        accent2:"#94b8ff",
+
+        glow:"rgba(78,131,255,.4)",
+
+        bg1:"#020512",
+
+        bg2:"#07133a"
+
+    }
+
+};
+
+
+
+function planetTheme(name){
+
+    const theme =
+        themes[name];
+
+    if(!theme)
+        return;
+
+
+    const root =
+        document.documentElement;
+
+
+    root.style.setProperty(
+        "--accent",
+        theme.accent
+    );
+
+    root.style.setProperty(
+        "--accent2",
+        theme.accent2
+    );
+
+    root.style.setProperty(
+        "--glow",
+        theme.glow
+    );
+
+    root.style.setProperty(
+        "--bg1",
+        theme.bg1
+    );
+
+    root.style.setProperty(
+        "--bg2",
+        theme.bg2
+    );
+
+
+    /* Make the transition feel like the universe is changing */
+
+    document.body.animate(
+
+        [
+            {
+                filter:"brightness(.65)"
+            },
+
+            {
+                filter:"brightness(1)"
+            }
+
+        ],
+
+        {
+            duration:850,
+            easing:"ease-out"
+        }
+
+    );
+
+}
+
+
+
+function resetUniverse(){
+
+    planetTheme("default");
+
+}
+
+
+</script>
+
+</body>
+</html>

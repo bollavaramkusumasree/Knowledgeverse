@@ -1,0 +1,3903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>ECONOMIA — The Economics Encyclopedia</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --gold:#e5c477;
+    --gold2:#f5dc9c;
+    --green:#668c67;
+    --deep:#080b09;
+    --text:#eee9dc;
+    --muted:#aeb5a7;
+    --border:rgba(229,196,119,.25);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#050806;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    background:
+        linear-gradient(rgba(4,8,6,.72),rgba(3,7,5,.95)),
+        url("https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=2200&q=90")
+        center/cover fixed;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-9;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(120,170,90,.12),transparent 28%),
+        radial-gradient(circle at 85% 70%,rgba(180,130,45,.10),transparent 30%);
+}
+
+/* NAV */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    padding:12px 5%;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:rgba(4,8,6,.95);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:26px;
+    letter-spacing:5px;
+    font-weight:bold;
+    color:var(--gold2);
+    white-space:nowrap;
+}
+
+.logo small{
+    display:block;
+    font-size:9px;
+    letter-spacing:4px;
+    color:#8f988c;
+    margin-top:3px;
+}
+
+.navlinks{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+button{
+    font-family:inherit;
+}
+
+.navbtn,
+.smallbtn{
+    background:rgba(25,35,27,.85);
+    border:1px solid var(--border);
+    color:#eee;
+    padding:9px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+    transform:translateY(-2px);
+    background:rgba(229,196,119,.13);
+}
+
+.goldbtn{
+    border:0;
+    background:linear-gradient(135deg,#987237,#ebca7b);
+    color:#171108;
+    padding:12px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.goldbtn:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 8px 30px #c89c4355;
+}
+
+/* HERO */
+
+.hero{
+    min-height:78vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 6%;
+}
+
+.hero-inner{
+    max-width:1050px;
+}
+
+.eyebrow{
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:12px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero-icons{
+    font-size:27px;
+    letter-spacing:16px;
+    margin:25px 0;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    50%{transform:translateY(-8px);}
+}
+
+.hero h1{
+    font-size:clamp(65px,11vw,145px);
+    line-height:.82;
+    color:#f4ecdc;
+    text-shadow:0 12px 60px #000;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:800px;
+    margin:35px auto;
+    font-size:19px;
+    line-height:1.8;
+    color:#c5c8bd;
+}
+
+/* SEARCH */
+
+.searchwrap{
+    width:min(1100px,92%);
+    margin:-30px auto 60px;
+    position:relative;
+    z-index:10;
+}
+
+.searchbox{
+    display:flex;
+    padding:8px;
+    background:rgba(7,13,9,.97);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:0;
+    outline:0;
+    color:white;
+    font-family:inherit;
+    font-size:17px;
+    padding:15px;
+}
+
+.searchbox button{
+    border:0;
+    background:var(--gold);
+    border-radius:10px;
+    padding:0 25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.status{
+    min-height:22px;
+    text-align:center;
+    color:#9da99b;
+    padding:13px;
+}
+
+/* SECTIONS */
+
+.section{
+    width:min(1250px,92%);
+    margin:95px auto;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:38px;
+}
+
+.heading small{
+    color:var(--gold);
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:11px;
+}
+
+.heading h2{
+    font-size:43px;
+    margin-top:8px;
+}
+
+.heading p{
+    max-width:700px;
+    margin:12px auto;
+    color:#999f94;
+    line-height:1.7;
+}
+
+/* CATEGORIES */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.category{
+    height:190px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    padding:24px;
+    cursor:pointer;
+    position:relative;
+    background:
+        linear-gradient(145deg,rgba(5,11,7,.58),rgba(4,8,6,.94)),
+        var(--bg) center/cover;
+    transition:.3s;
+}
+
+.category:hover{
+    transform:translateY(-8px);
+    border-color:#e5c47799;
+    box-shadow:0 20px 50px #000a;
+}
+
+.category .emoji{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.category h3{
+    font-size:21px;
+    color:var(--gold2);
+}
+
+.category p{
+    font-size:13px;
+    line-height:1.5;
+    color:#afb5a9;
+    margin-top:7px;
+}
+
+/* TOPICS */
+
+.topicgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+    gap:20px;
+}
+
+.topic{
+    background:rgba(9,15,11,.95);
+    border:1px solid rgba(229,196,119,.18);
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.topic:hover{
+    transform:translateY(-7px);
+    border-color:#e5c47788;
+    box-shadow:0 18px 45px #000a;
+}
+
+.topic img{
+    width:100%;
+    height:175px;
+    object-fit:cover;
+    display:block;
+    background:#162018;
+}
+
+.topicbody{
+    padding:18px;
+}
+
+.topicbody h3{
+    color:var(--gold2);
+    margin-bottom:8px;
+    font-size:19px;
+}
+
+.topicbody p{
+    color:#aeb3a9;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* FEATURE */
+
+.explorer{
+    background:
+        linear-gradient(rgba(7,16,10,.78),rgba(7,16,10,.96)),
+        url("https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:45px;
+    text-align:center;
+}
+
+.explorer h2{
+    font-size:42px;
+    color:var(--gold2);
+    margin-bottom:12px;
+}
+
+.explorer p{
+    color:#aeb5a9;
+    max-width:700px;
+    margin:0 auto 25px;
+    line-height:1.8;
+}
+
+/* FACTS */
+
+.factstrip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+}
+
+.factbox{
+    padding:22px;
+    border-radius:13px;
+    background:
+        linear-gradient(rgba(8,17,11,.8),rgba(8,17,11,.95)),
+        url("https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80")
+        center/cover;
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.factbox b{
+    font-size:27px;
+    display:block;
+    color:var(--gold2);
+}
+
+.factbox span{
+    font-size:12px;
+    color:#a9b0a4;
+}
+
+/* RABBIT HOLES */
+
+.rabbit{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.rabbit-card{
+    min-height:250px;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:
+        linear-gradient(145deg,rgba(5,12,7,.58),rgba(5,9,7,.95)),
+        var(--bg) center/cover;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.rabbit-card:hover{
+    transform:scale(1.015);
+}
+
+.rabbit-card h3{
+    font-size:28px;
+    color:var(--gold2);
+    margin-bottom:12px;
+}
+
+.rabbit-card p{
+    color:#b5bbaf;
+    line-height:1.7;
+}
+
+/* QUIZ */
+
+.quiz{
+    max-width:850px;
+    margin:auto;
+    padding:35px;
+    border-radius:18px;
+    background:rgba(9,18,12,.94);
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.quiz-image{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.quiz h3{
+    font-size:27px;
+    color:var(--gold2);
+    margin-bottom:22px;
+}
+
+.quiz-options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.quiz-option{
+    padding:14px;
+    background:#17251a;
+    border:1px solid #ffffff12;
+    border-radius:10px;
+    color:#eee;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quiz-option:hover{
+    background:#304a34;
+    border-color:var(--gold);
+}
+
+.quiz-score{
+    margin-top:20px;
+    color:var(--gold);
+}
+
+/* SAVED */
+
+.favorites{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.saved-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.favorite{
+    padding:10px 16px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    background:#152318;
+    color:#ddd;
+    cursor:pointer;
+}
+
+.unsave-btn{
+    background:rgba(90,30,30,.75);
+    border:1px solid rgba(220,100,100,.35);
+    color:#ffd4d4;
+    padding:9px 13px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.unsave-btn:hover{
+    background:rgba(150,45,45,.8);
+    transform:translateY(-2px);
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:500;
+    background:#000d;
+    backdrop-filter:blur(9px);
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modalbox{
+    width:min(1100px,97vw);
+    max-height:93vh;
+    overflow-y:auto;
+    background:
+        linear-gradient(rgba(7,16,10,.97),rgba(7,16,10,.98)),
+        url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 30px 100px #000;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:17px;
+    z-index:10;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#081009dd;
+    border:1px solid var(--border);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.modaltop{
+    display:grid;
+    grid-template-columns:42% 58%;
+    min-height:350px;
+}
+
+.modalimg{
+    width:100%;
+    height:100%;
+    min-height:350px;
+    object-fit:cover;
+    background:#121b15;
+}
+
+.modalintro{
+    padding:45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.tag{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.modalintro h2{
+    font-size:46px;
+    color:var(--gold2);
+    margin:13px 0;
+}
+
+.description{
+    color:#aeb6aa;
+    font-size:16px;
+    line-height:1.6;
+}
+
+.modalbody{
+    padding:35px 45px 50px;
+}
+
+.infoblock{
+    margin-bottom:35px;
+}
+
+.infoblock h3{
+    color:var(--gold2);
+    font-size:24px;
+    padding-bottom:9px;
+    border-bottom:1px solid #e5c47722;
+    margin-bottom:14px;
+}
+
+.infoblock p{
+    font-size:16px;
+    line-height:1.9;
+    color:#d0d3c9;
+}
+
+.facts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.fact{
+    padding:17px;
+    background:#ffffff06;
+    border:1px solid #e5c4771c;
+    border-radius:10px;
+}
+
+.fact strong{
+    display:block;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:6px;
+}
+
+.fact span{
+    color:#ddd;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* LOADER */
+
+.loader{
+    padding:70px;
+    text-align:center;
+    color:var(--gold);
+}
+
+.spinner{
+    width:48px;
+    height:48px;
+    margin:0 auto 20px;
+    border:3px solid #ffffff18;
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg);}
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translate(-50%,130px);
+    background:#17251a;
+    border:1px solid var(--border);
+    padding:13px 20px;
+    border-radius:30px;
+    z-index:1000;
+    transition:.3s;
+    box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+}
+
+/* FOOTER */
+
+footer{
+    padding:65px 7%;
+    margin-top:100px;
+    text-align:center;
+    background:#030704;
+    border-top:1px solid var(--border);
+}
+
+footer h2{
+    font-size:32px;
+    color:var(--gold);
+    letter-spacing:5px;
+}
+
+footer p{
+    color:#777f76;
+    line-height:1.8;
+    margin-top:12px;
+}
+
+footer small{
+    display:block;
+    color:#555;
+    margin-top:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:760px){
+
+    nav{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .navlinks{
+        justify-content:flex-start;
+    }
+
+    .hero{
+        min-height:70vh;
+        padding-top:50px;
+    }
+
+    .hero h1{
+        font-size:65px;
+    }
+
+    .searchbox{
+        flex-direction:column;
+    }
+
+    .searchbox button{
+        height:48px;
+    }
+
+    .rabbit{
+        grid-template-columns:1fr;
+    }
+
+    .quiz-options{
+        grid-template-columns:1fr;
+    }
+
+    .modaltop{
+        grid-template-columns:1fr;
+    }
+
+    .modalimg{
+        min-height:250px;
+        max-height:350px;
+    }
+
+    .modalintro,
+    .modalbody{
+        padding:25px;
+    }
+
+    .modalintro h2{
+        font-size:35px;
+    }
+
+    .saved-item{
+        width:100%;
+        justify-content:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+ECONOMIA
+<small>THE ECONOMICS ENCYCLOPEDIA</small>
+</div>
+
+<div class="navlinks">
+
+<button class="navbtn" onclick="go('categories')">
+Explore
+</button>
+
+<button class="navbtn" onclick="go('topicsSection')">
+Topics
+</button>
+
+<button class="navbtn" onclick="go('quiz')">
+Quiz
+</button>
+
+<button class="navbtn" onclick="randomTopic()">
+🎲 Surprise Me
+</button>
+
+<button class="navbtn" onclick="showFavorites()">
+❤️ Saved
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+Money • Markets • People • Society
+</div>
+
+<div class="hero-icons">
+💰 📈 🏦 🌍 💹 🪙
+</div>
+
+<h1>
+HOW<br>
+<span>ECONOMY.</span>
+</h1>
+
+<p>
+Why do prices rise?
+Why do markets exist?
+What makes a country rich?
+Why do recessions happen?
+Explore the ideas, systems and forces that shape
+the economic world around us.
+</p>
+
+<button class="goldbtn" onclick="go('categories')">
+EXPLORE ECONOMICS ↓
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search anything... GDP, inflation, capitalism, banks, India..."
+onkeydown="if(event.key==='Enter')search()">
+
+<button onclick="search()">
+SEARCH
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+<div class="heading">
+
+<small>Choose your rabbit hole</small>
+
+<h2>Explore Economics</h2>
+
+<p>
+From basic economic ideas to global markets,
+economics connects almost every part of modern life.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80')"
+onclick="category('basics')">
+
+<div class="emoji">📚</div>
+
+<h3>Economic Basics</h3>
+
+<p>
+Scarcity, opportunity cost, incentives, markets and economic systems.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=900&q=80')"
+onclick="category('markets')">
+
+<div class="emoji">📈</div>
+
+<h3>Markets</h3>
+
+<p>
+Supply, demand, prices, competition and market structures.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=900&q=80')"
+onclick="category('macro')">
+
+<div class="emoji">🌍</div>
+
+<h3>Macroeconomics</h3>
+
+<p>
+GDP, inflation, unemployment, recessions and economic growth.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80')"
+onclick="category('money')">
+
+<div class="emoji">💰</div>
+
+<h3>Money & Banking</h3>
+
+<p>
+Money, banks, interest rates, central banks and monetary policy.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80')"
+onclick="category('trade')">
+
+<div class="emoji">🚢</div>
+
+<h3>Trade & Globalization</h3>
+
+<p>
+Imports, exports, tariffs, globalization and international trade.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80')"
+onclick="category('development')">
+
+<div class="emoji">🏗️</div>
+
+<h3>Development</h3>
+
+<p>
+Poverty, inequality, human development and living standards.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80')"
+onclick="category('labor')">
+
+<div class="emoji">👷</div>
+
+<h3>Labour & Employment</h3>
+
+<p>
+Wages, jobs, productivity, labour markets and unemployment.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80')"
+onclick="category('business')">
+
+<div class="emoji">🏢</div>
+
+<h3>Business</h3>
+
+<p>
+Firms, entrepreneurship, profits, productivity and industries.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1604594849809-dfedbc827105?auto=format&fit=crop&w=900&q=80')"
+onclick="category('finance')">
+
+<div class="emoji">💹</div>
+
+<h3>Finance</h3>
+
+<p>
+Stocks, bonds, investing, risk, financial markets and returns.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80')"
+onclick="category('government')">
+
+<div class="emoji">🏛️</div>
+
+<h3>Government & Policy</h3>
+
+<p>
+Taxes, government spending, fiscal policy and public finance.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INDIA -->
+
+<section class="section">
+
+<div class="explorer">
+
+<div style="font-size:45px">
+🇮🇳
+</div>
+
+<h2>
+India's Economy
+</h2>
+
+<p>
+Explore India's economic structure, growth,
+agriculture, industries, services, taxation,
+monetary policy, trade and development.
+</p>
+
+<button class="goldbtn" onclick="openTopic('Economy of India')">
+EXPLORE INDIA
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FACTS -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>Economy at a glance</small>
+
+<h2>Did You Know?</h2>
+
+</div>
+
+<div class="factstrip">
+
+<div class="factbox">
+<b>GDP</b>
+<span>Measures the value of goods and services produced in an economy.</span>
+</div>
+
+<div class="factbox">
+<b>₹</b>
+<span>India's currency is the Indian rupee.</span>
+</div>
+
+<div class="factbox">
+<b>∞</b>
+<span>Human wants are often treated as unlimited while resources are scarce.</span>
+</div>
+
+<div class="factbox">
+<b>📈</b>
+<span>Economic growth means an increase in production over time.</span>
+</div>
+
+<div class="factbox">
+<b>🏦</b>
+<span>Central banks influence money and interest rates.</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TOPICS -->
+
+<section class="section" id="topicsSection">
+
+<div class="heading">
+
+<small>Begin exploring</small>
+
+<h2>Featured Economics</h2>
+
+<p>
+Click any topic to open its economic profile.
+</p>
+
+</div>
+
+<div class="topicgrid" id="topics"></div>
+
+</section>
+
+
+<!-- RABBIT HOLES -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>Go deeper</small>
+
+<h2>Economic Rabbit Holes</h2>
+
+<p>
+Start with one question and follow the connections.
+</p>
+
+</div>
+
+<div class="rabbit">
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Inflation')">
+
+<h3>
+📈 Why does inflation happen?
+</h3>
+
+<p>
+Explore money supply, demand, prices, interest rates,
+expectations and monetary policy.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Supply and demand')">
+
+<h3>
+⚖️ Why do prices change?
+</h3>
+
+<p>
+Follow supply, demand, scarcity, competition and
+consumer behaviour.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Economic growth')">
+
+<h3>
+🌱 Why do economies grow?
+</h3>
+
+<p>
+Explore productivity, technology, capital, labour,
+investment and innovation.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Globalization')">
+
+<h3>
+🌍 Why are economies connected?
+</h3>
+
+<p>
+Discover international trade, supply chains,
+investment and globalization.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<div class="heading">
+
+<small>Test your brain</small>
+
+<h2>💰 Economics Challenge</h2>
+
+<p>
+How well do you understand the economy?
+</p>
+
+</div>
+
+<div class="quiz">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1200&q=80"
+alt="Economics">
+
+<h3 id="quizQuestion">
+Loading question...
+</h3>
+
+<div class="quiz-options" id="quizOptions"></div>
+
+<div class="quiz-score" id="quizScore">
+Score: 0
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SAVED -->
+
+<section class="section" id="saved">
+
+<div class="heading">
+
+<small>Your personal economics library</small>
+
+<h2>❤️ Saved Topics</h2>
+
+<p>
+Save interesting concepts and remove them whenever you want.
+</p>
+
+</div>
+
+<div class="favorites" id="favorites"></div>
+
+</section>
+
+
+<footer>
+
+<h2>ECONOMIA</h2>
+
+<p>
+The economy is everywhere.<br>
+Understand it, and the world starts making more sense.
+</p>
+
+<small>
+Topic information and imagery are retrieved dynamically
+from Wikipedia/Wikimedia when available.
+</small>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modalbox">
+
+<button class="close" onclick="closeModal()">
+×
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Loading economic archive...
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ==========================================================
+   ECONOMIA — ECONOMICS ENCYCLOPEDIA
+   FINAL VERSION
+   ========================================================== */
+
+
+/* ==========================================================
+   TOPIC DATA
+   ========================================================== */
+
+const data = {
+
+basics:[
+"Economics",
+"Scarcity",
+"Opportunity cost",
+"Incentive",
+"Utility",
+"Production",
+"Consumption",
+"Distribution",
+"Economic system",
+"Capitalism",
+"Socialism",
+"Mixed economy",
+"Command economy",
+"Market economy",
+"Factors of production",
+"Land",
+"Labour",
+"Capital",
+"Entrepreneurship",
+"Marginal utility",
+"Cost",
+"Benefit",
+"Trade-off",
+"Rational choice",
+"Specialization"
+],
+
+markets:[
+"Supply and demand",
+"Demand",
+"Supply",
+"Market",
+"Competition",
+"Perfect competition",
+"Monopoly",
+"Oligopoly",
+"Monopolistic competition",
+"Price mechanism",
+"Market equilibrium",
+"Price elasticity of demand",
+"Price elasticity of supply",
+"Cross elasticity of demand",
+"Income elasticity of demand",
+"Consumer surplus",
+"Producer surplus",
+"Market failure",
+"Externality",
+"Public good",
+"Information asymmetry"
+],
+
+macro:[
+"Gross domestic product",
+"GDP per capita",
+"Economic growth",
+"Inflation",
+"Deflation",
+"Unemployment",
+"Recession",
+"Depression (economics)",
+"Business cycle",
+"Aggregate demand",
+"Aggregate supply",
+"Stagflation",
+"National income",
+"Real GDP",
+"Nominal GDP",
+"Economic indicator",
+"Phillips curve",
+"Fiscal multiplier",
+"Productivity",
+"Standard of living"
+],
+
+money:[
+"Money",
+"Currency",
+"Commercial bank",
+"Central bank",
+"Reserve Bank of India",
+"Interest rate",
+"Monetary policy",
+"Money supply",
+"Banking",
+"Credit",
+"Compound interest",
+"Digital currency",
+"Inflation targeting",
+"Cash",
+"Deposit",
+"Loan",
+"Mortgage",
+"Credit card",
+"Reserve requirement",
+"Deposit multiplier"
+],
+
+trade:[
+"International trade",
+"Globalization",
+"Import",
+"Export",
+"Tariff",
+"Trade war",
+"Free trade",
+"Protectionism",
+"Balance of trade",
+"Balance of payments",
+"Foreign direct investment",
+"Exchange rate",
+"Comparative advantage",
+"Absolute advantage",
+"Trade agreement",
+"World Trade Organization",
+"Trade barrier",
+"Current account",
+"Capital account",
+"Multinational corporation"
+],
+
+development:[
+"Economic development",
+"Poverty",
+"Absolute poverty",
+"Inequality",
+"Income inequality",
+"Human Development Index",
+"Standard of living",
+"Developing country",
+"Developed country",
+"Microfinance",
+"Sustainable development",
+"Human capital",
+"Social mobility",
+"Life expectancy",
+"Literacy",
+"Extreme poverty",
+"Gender inequality",
+"Economic opportunity"
+],
+
+labor:[
+"Labour economics",
+"Labour market",
+"Employment",
+"Unemployment",
+"Minimum wage",
+"Human capital",
+"Productivity",
+"Wages",
+"Labour union",
+"Informal economy",
+"Labour force",
+"Full employment",
+"Underemployment",
+"Minimum wage in India",
+"Occupational safety",
+"Workforce",
+"Migration"
+],
+
+business:[
+"Business",
+"Firm",
+"Entrepreneurship",
+"Entrepreneur",
+"Profit",
+"Revenue",
+"Productivity",
+"Industrialization",
+"Corporation",
+"Small business",
+"Startup",
+"Economies of scale",
+"Business cycle",
+"Market share",
+"Corporate governance",
+"Business model",
+"Manufacturing",
+"Service sector",
+"Industry",
+"Multinational corporation"
+],
+
+finance:[
+"Financial market",
+"Stock market",
+"Share (finance)",
+"Bond",
+"Investment",
+"Portfolio",
+"Risk",
+"Return on investment",
+"Compound interest",
+"Mutual fund",
+"Inflation hedge",
+"Financial crisis",
+"Stock exchange",
+"Dividend",
+"Capital market",
+"Foreign exchange market",
+"Financial asset",
+"Asset management",
+"Index fund",
+"Credit risk"
+],
+
+government:[
+"Fiscal policy",
+"Government spending",
+"Tax",
+"Income tax",
+"Corporate tax",
+"Public finance",
+"Government budget",
+"Public debt",
+"Subsidy",
+"Public good",
+"Externality",
+"Taxation in India",
+"Fiscal deficit",
+"Budget deficit",
+"Public expenditure",
+"Government revenue",
+"Progressive tax",
+"Regressive tax",
+"Public sector",
+"Welfare state"
+]
+
+};
+
+
+/* ==========================================================
+   FEATURED
+   ========================================================== */
+
+const featured = [
+
+"Economics",
+"Inflation",
+"Gross domestic product",
+"Supply and demand",
+"Capitalism",
+"Stock market",
+"Money",
+"Reserve Bank of India",
+"Globalization",
+"Economic growth",
+"Poverty",
+"International trade",
+"Opportunity cost",
+"Monopoly",
+"Interest rate",
+"Unemployment",
+"Investment",
+"Tax",
+"Entrepreneurship",
+"Financial crisis"
+
+];
+
+
+/* ==========================================================
+   FALLBACK IMAGES
+   ========================================================== */
+
+const fallbackImages = {
+
+basics:
+"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85",
+
+markets:
+"https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1000&q=85",
+
+macro:
+"https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1000&q=85",
+
+money:
+"https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1000&q=85",
+
+trade:
+"https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1000&q=85",
+
+development:
+"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85",
+
+labor:
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=85",
+
+business:
+"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85",
+
+finance:
+"https://images.unsplash.com/photo-1604594849809-dfedbc827105?auto=format&fit=crop&w=1000&q=85",
+
+government:
+"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85"
+
+};
+
+
+/* ==========================================================
+   DOM
+   ========================================================== */
+
+const modal =
+document.getElementById("modal");
+
+const modalContent =
+document.getElementById("modalContent");
+
+const status =
+document.getElementById("status");
+
+
+/* ==========================================================
+   IMAGE CACHE
+   ========================================================== */
+
+const imageCache =
+new Map();
+
+const articleCache =
+new Map();
+
+
+/* ==========================================================
+   NAVIGATION
+   ========================================================== */
+
+function go(id){
+
+const el =
+document.getElementById(id);
+
+if(el){
+
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+}
+
+
+/* ==========================================================
+   FIND CATEGORY FOR TOPIC
+   ========================================================== */
+
+function getTopicCategory(topic){
+
+const normalized =
+String(topic).toLowerCase().trim();
+
+
+for(
+const categoryName in data
+){
+
+if(
+data[categoryName].some(
+item =>
+item.toLowerCase() === normalized
+)
+){
+
+return categoryName;
+
+}
+
+}
+
+
+/* Special cases */
+
+if(
+normalized.includes("inflation") ||
+normalized.includes("gdp") ||
+normalized.includes("recession") ||
+normalized.includes("unemployment") ||
+normalized.includes("growth") ||
+normalized.includes("national income")
+){
+
+return "macro";
+
+}
+
+if(
+normalized.includes("bank") ||
+normalized.includes("money") ||
+normalized.includes("currency") ||
+normalized.includes("interest") ||
+normalized.includes("credit") ||
+normalized.includes("loan")
+){
+
+return "money";
+
+}
+
+if(
+normalized.includes("trade") ||
+normalized.includes("export") ||
+normalized.includes("import") ||
+normalized.includes("global") ||
+normalized.includes("exchange rate")
+){
+
+return "trade";
+
+}
+
+if(
+normalized.includes("stock") ||
+normalized.includes("bond") ||
+normalized.includes("investment") ||
+normalized.includes("finance") ||
+normalized.includes("portfolio")
+){
+
+return "finance";
+
+}
+
+if(
+normalized.includes("tax") ||
+normalized.includes("government") ||
+normalized.includes("fiscal") ||
+normalized.includes("public")
+){
+
+return "government";
+
+}
+
+if(
+normalized.includes("labour") ||
+normalized.includes("labor") ||
+normalized.includes("employment") ||
+normalized.includes("wage") ||
+normalized.includes("work")
+){
+
+return "labor";
+
+}
+
+if(
+normalized.includes("business") ||
+normalized.includes("entrepreneur") ||
+normalized.includes("corporation") ||
+normalized.includes("startup") ||
+normalized.includes("firm")
+){
+
+return "business";
+
+}
+
+if(
+normalized.includes("poverty") ||
+normalized.includes("inequality") ||
+normalized.includes("development") ||
+normalized.includes("human development")
+){
+
+return "development";
+
+}
+
+if(
+normalized.includes("supply") ||
+normalized.includes("demand") ||
+normalized.includes("market") ||
+normalized.includes("competition") ||
+normalized.includes("monopoly") ||
+normalized.includes("elasticity")
+){
+
+return "markets";
+
+}
+
+return "basics";
+
+}
+
+
+/* ==========================================================
+   GET EXACT WIKIPEDIA ARTICLE
+   ========================================================== */
+
+async function getWikipediaArticle(topic){
+
+const key =
+topic.toLowerCase().trim();
+
+if(
+articleCache.has(key)
+){
+
+return articleCache.get(key);
+
+}
+
+try{
+
+const url =
+"https://en.wikipedia.org/w/api.php" +
+"?action=query" +
+"&prop=extracts|pageimages|info" +
+"&titles=" +
+encodeURIComponent(topic) +
+"&redirects=1" +
+"&exintro=1" +
+"&explaintext=1" +
+"&exchars=3500" +
+"&piprop=thumbnail|original" +
+"&pithumbsize=1000" +
+"&inprop=url" +
+"&format=json" +
+"&origin=*";
+
+const response =
+await fetch(url);
+
+if(!response.ok){
+
+return null;
+
+}
+
+const json =
+await response.json();
+
+if(
+!json.query ||
+!json.query.pages
+){
+
+return null;
+
+}
+
+const page =
+Object.values(
+json.query.pages
+)[0];
+
+if(
+!page ||
+page.missing !== undefined
+){
+
+return null;
+
+}
+
+articleCache.set(
+key,
+page
+);
+
+return page;
+
+}catch(error){
+
+console.warn(
+"Wikipedia lookup failed:",
+topic,
+error
+);
+
+return null;
+
+}
+
+}
+
+
+/* ==========================================================
+   WIKIPEDIA SEARCH FALLBACK
+   ========================================================== */
+
+async function searchWikipedia(topic){
+
+try{
+
+const url =
+"https://en.wikipedia.org/w/api.php" +
+"?action=query" +
+"&generator=search" +
+"&gsrsearch=" +
+encodeURIComponent(topic) +
+"&gsrlimit=1" +
+"&prop=extracts|pageimages|info" +
+"&exintro=1" +
+"&explaintext=1" +
+"&exchars=3500" +
+"&piprop=thumbnail|original" +
+"&pithumbsize=1000" +
+"&inprop=url" +
+"&format=json" +
+"&origin=*";
+
+const response =
+await fetch(url);
+
+if(!response.ok){
+
+return null;
+
+}
+
+const json =
+await response.json();
+
+if(
+!json.query ||
+!json.query.pages
+){
+
+return null;
+
+}
+
+return Object.values(
+json.query.pages
+)[0] || null;
+
+}catch(error){
+
+console.warn(
+"Wikipedia search failed:",
+topic
+);
+
+return null;
+
+}
+
+}
+
+
+/* ==========================================================
+   WIKIMEDIA COMMONS IMAGE
+   ========================================================== */
+
+async function getCommonsImage(topic){
+
+try{
+
+const queries = [
+
+topic + " economics",
+topic + " finance",
+topic
+
+];
+
+
+for(
+const query of queries
+){
+
+const url =
+"https://commons.wikimedia.org/w/api.php" +
+"?action=query" +
+"&generator=search" +
+"&gsrsearch=" +
+encodeURIComponent(query) +
+"&gsrnamespace=6" +
+"&gsrlimit=8" +
+"&prop=imageinfo" +
+"&iiprop=url" +
+"&iiurlwidth=1000" +
+"&format=json" +
+"&origin=*";
+
+
+const response =
+await fetch(url);
+
+if(!response.ok){
+
+continue;
+
+}
+
+const json =
+await response.json();
+
+if(
+!json.query ||
+!json.query.pages
+){
+
+continue;
+
+}
+
+const pages =
+Object.values(
+json.query.pages
+);
+
+
+for(
+const page of pages
+){
+
+const info =
+page.imageinfo?.[0];
+
+if(!info){
+
+continue;
+
+}
+
+const image =
+info.thumburl ||
+info.url;
+
+if(!image){
+
+continue;
+
+}
+
+const lower =
+image.toLowerCase();
+
+if(
+lower.includes(".svg") ||
+lower.includes("logo") ||
+lower.includes("icon") ||
+lower.includes("flag")
+){
+
+continue;
+
+}
+
+return image;
+
+}
+
+}
+
+}catch(error){
+
+console.warn(
+"Commons lookup failed:",
+topic
+);
+
+}
+
+return null;
+
+}
+
+
+/* ==========================================================
+   BEST IMAGE
+   ========================================================== */
+
+async function getTopicImage(topic){
+
+const key =
+topic.toLowerCase().trim();
+
+
+if(
+imageCache.has(key)
+){
+
+return imageCache.get(key);
+
+}
+
+
+/* Exact Wikipedia article */
+
+const article =
+await getWikipediaArticle(topic);
+
+let image = null;
+
+
+if(article){
+
+image =
+article.original?.source ||
+article.thumbnail?.source ||
+null;
+
+}
+
+
+/* Commons */
+
+if(!image){
+
+image =
+await getCommonsImage(topic);
+
+}
+
+
+/* Category fallback */
+
+if(!image){
+
+const categoryName =
+getTopicCategory(topic);
+
+image =
+fallbackImages[
+categoryName
+] ||
+fallbackImages.basics;
+
+}
+
+
+imageCache.set(
+key,
+image
+);
+
+return image;
+
+}
+
+
+/* ==========================================================
+   SAFE IMAGE FALLBACK
+   ========================================================== */
+
+function attachImageFallback(img,topic){
+
+img.onerror = function(){
+
+const categoryName =
+getTopicCategory(topic);
+
+const fallback =
+fallbackImages[
+categoryName
+] ||
+fallbackImages.basics;
+
+if(
+this.src !== fallback
+){
+
+this.src =
+fallback;
+
+}
+
+};
+
+}
+
+
+/* ==========================================================
+   LOAD IMAGE
+   ========================================================== */
+
+async function loadImage(topic,img){
+
+const categoryName =
+getTopicCategory(topic);
+
+
+/*
+Immediately give the card a meaningful
+category image while Wikipedia/Commons loads.
+*/
+
+img.src =
+fallbackImages[
+categoryName
+] ||
+fallbackImages.basics;
+
+
+attachImageFallback(
+img,
+topic
+);
+
+
+try{
+
+const image =
+await getTopicImage(topic);
+
+if(image){
+
+img.src =
+image;
+
+}
+
+}catch(error){
+
+console.warn(
+"Image unavailable:",
+topic
+);
+
+}
+
+}
+
+
+/* ==========================================================
+   CREATE TOPIC CARD
+   ========================================================== */
+
+function createTopicCard(topic){
+
+const card =
+document.createElement("div");
+
+card.className =
+"topic";
+
+
+card.innerHTML = `
+
+<img
+    src=""
+    alt="${escapeHTML(topic)}"
+    loading="lazy">
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(topic)}
+</h3>
+
+<p>
+Click to explore the history, concepts,
+effects and importance of ${escapeHTML(topic)}.
+</p>
+
+</div>
+
+`;
+
+
+const img =
+card.querySelector("img");
+
+
+card.onclick = function(){
+
+openTopic(topic);
+
+};
+
+
+loadImage(
+topic,
+img
+);
+
+
+return card;
+
+}
+
+
+/* ==========================================================
+   FEATURED
+   ========================================================== */
+
+function renderFeatured(){
+
+const box =
+document.getElementById("topics");
+
+box.innerHTML = "";
+
+
+featured.forEach(
+topic => {
+
+box.appendChild(
+createTopicCard(topic)
+);
+
+});
+
+}
+
+
+/* ==========================================================
+   CATEGORY
+   ========================================================== */
+
+function category(type){
+
+const list =
+data[type];
+
+if(!list){
+
+return;
+
+}
+
+
+const box =
+document.getElementById("topics");
+
+box.innerHTML = "";
+
+
+list.forEach(
+topic => {
+
+box.appendChild(
+createTopicCard(topic)
+);
+
+});
+
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+
+showToast(
+"📚 Economics topics loaded."
+);
+
+}
+
+
+/* ==========================================================
+   SEARCH
+   ========================================================== */
+
+async function search(){
+
+const input =
+document.getElementById(
+"searchInput"
+);
+
+const query =
+input.value.trim();
+
+
+if(!query){
+
+showToast(
+"Type an economic topic first 💰"
+);
+
+return;
+
+}
+
+
+status.textContent =
+"🔎 Searching the economic archive...";
+
+
+try{
+
+const exact =
+await getWikipediaArticle(query);
+
+
+let pages = [];
+
+
+if(exact){
+
+pages = [exact];
+
+}else{
+
+const result =
+await searchWikipedia(query);
+
+if(result){
+
+pages = [result];
+
+}
+
+}
+
+
+if(!pages.length){
+
+status.textContent =
+"Nothing found.";
+
+showToast(
+"No economic article found."
+);
+
+return;
+
+}
+
+
+status.textContent =
+pages.length +
+" result found.";
+
+
+renderSearchResults(
+pages
+);
+
+
+}catch(error){
+
+console.error(error);
+
+status.textContent =
+"Could not connect to Wikipedia.";
+
+}
+
+}
+
+
+/* ==========================================================
+   SEARCH RESULTS
+   ========================================================== */
+
+function renderSearchResults(pages){
+
+const box =
+document.getElementById("topics");
+
+box.innerHTML = "";
+
+
+pages.forEach(
+page => {
+
+const topic =
+page.title;
+
+const card =
+document.createElement("div");
+
+card.className =
+"topic";
+
+
+card.innerHTML = `
+
+<img
+    src=""
+    alt="${escapeHTML(topic)}"
+    loading="lazy">
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(topic)}
+</h3>
+
+<p>
+${escapeHTML(
+page.extract ||
+"Click to explore this topic."
+)}
+</p>
+
+</div>
+
+`;
+
+
+const img =
+card.querySelector("img");
+
+
+card.onclick = function(){
+
+openTopic(topic);
+
+};
+
+
+if(
+page.original?.source
+){
+
+imageCache.set(
+topic.toLowerCase().trim(),
+page.original.source
+);
+
+img.src =
+page.original.source;
+
+}else if(
+page.thumbnail?.source
+){
+
+imageCache.set(
+topic.toLowerCase().trim(),
+page.thumbnail.source
+);
+
+img.src =
+page.thumbnail.source;
+
+}else{
+
+loadImage(
+topic,
+img
+);
+
+}
+
+
+attachImageFallback(
+img,
+topic
+);
+
+
+box.appendChild(card);
+
+});
+
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+
+/* ==========================================================
+   OPEN TOPIC
+   ========================================================== */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+
+modalContent.innerHTML = `
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching
+<b>${escapeHTML(topic)}</b>...
+
+</div>
+
+`;
+
+
+try{
+
+let article =
+await getWikipediaArticle(topic);
+
+
+if(!article){
+
+article =
+await searchWikipedia(topic);
+
+}
+
+
+if(!article){
+
+showError(topic);
+
+return;
+
+}
+
+
+let image =
+article.original?.source ||
+article.thumbnail?.source ||
+null;
+
+
+/*
+IMPORTANT:
+If this article has no image, use the
+same image system used by the cards.
+*/
+
+if(!image){
+
+image =
+await getTopicImage(topic);
+
+}
+
+
+/*
+Store it so the card and modal share
+the same selected image.
+*/
+
+if(image){
+
+imageCache.set(
+topic.toLowerCase().trim(),
+image
+);
+
+}
+
+
+renderArticle(
+article,
+topic,
+image
+);
+
+
+}catch(error){
+
+console.error(
+"Topic loading failed:",
+error
+);
+
+showError(topic);
+
+}
+
+}
+
+
+/* ==========================================================
+   RENDER ARTICLE
+   ========================================================== */
+
+function renderArticle(
+article,
+topic,
+image
+){
+
+const title =
+article.title ||
+topic;
+
+const description =
+article.description ||
+"Economic topic";
+
+const text =
+article.extract ||
+"No summary is available.";
+
+
+const wiki =
+article.content_urls?.desktop?.page ||
+"https://en.wikipedia.org/wiki/" +
+encodeURIComponent(
+title.replace(/ /g,"_")
+);
+
+
+const paragraphs =
+makeParagraphs(text);
+
+
+const categoryName =
+getTopicCategory(title);
+
+
+const fallback =
+fallbackImages[
+categoryName
+] ||
+fallbackImages.basics;
+
+
+const finalImage =
+image || fallback;
+
+
+modalContent.innerHTML = `
+
+<div class="modaltop">
+
+<div>
+
+<img
+class="modalimg"
+src="${escapeHTML(finalImage)}"
+alt="${escapeHTML(title)}">
+
+</div>
+
+
+<div class="modalintro">
+
+<div class="tag">
+ECONOMIC ARCHIVE
+</div>
+
+<h2>
+${escapeHTML(title)}
+</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="goldbtn">
+❤️ Save
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open('${escapeJS(wiki)}','_blank')">
+📖 Full Article
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modalbody">
+
+
+<div class="facts">
+
+<div class="fact">
+
+<strong>
+Topic
+</strong>
+
+<span>
+${escapeHTML(title)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Category
+</strong>
+
+<span>
+Economics
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Archive
+</strong>
+
+<span>
+Wikipedia
+</span>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+💰 Economic Overview
+</h3>
+
+${paragraphs.map(
+p => `
+
+<p style="margin-bottom:15px">
+${escapeHTML(p)}
+</p>
+
+`
+).join("")}
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🧠 How to Understand This Topic
+</h3>
+
+<p>
+
+To understand
+<b>${escapeHTML(title)}</b>,
+look at how it connects with consumers,
+businesses, governments, markets, money,
+resources, incentives and international trade.
+
+Economics is interconnected:
+a change in one economic variable can
+influence several others.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🔎 Keep Exploring
+</h3>
+
+<p>
+
+From this topic, explore related concepts,
+economic policies, markets, countries,
+industries and historical events.
+
+The most interesting part of economics is
+seeing how seemingly unrelated ideas affect
+one another.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🕳️ Follow the Rabbit Hole
+</h3>
+
+<p>
+
+Don't stop at one concept.
+
+Follow the connections and discover how
+economics influences politics, technology,
+business, society and everyday life.
+
+</p>
+
+<br>
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="rabbitHole('${escapeJS(title)}')">
+🕳️ Take Me Somewhere
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open('${escapeJS(wiki)}','_blank')">
+🌐 Read Full Wikipedia Article
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+`;
+
+
+const modalImage =
+modalContent.querySelector(".modalimg");
+
+
+attachImageFallback(
+modalImage,
+title
+);
+
+
+updateSaveButton(
+title
+);
+
+}
+
+
+/* ==========================================================
+   RABBIT HOLES
+   ========================================================== */
+
+function rabbitHole(topic){
+
+const connections = {
+
+"Inflation":[
+"Interest rate",
+"Money supply",
+"Central bank",
+"Monetary policy",
+"Demand-pull inflation",
+"Cost-push inflation"
+],
+
+"Supply and demand":[
+"Market",
+"Price mechanism",
+"Competition",
+"Price elasticity of demand",
+"Consumer behaviour",
+"Scarcity"
+],
+
+"Economic growth":[
+"Gross domestic product",
+"Productivity",
+"Technology",
+"Investment",
+"Human capital",
+"Innovation"
+],
+
+"Globalization":[
+"International trade",
+"Foreign direct investment",
+"Import",
+"Export",
+"Multinational corporation",
+"Exchange rate"
+],
+
+"Economy of India":[
+"Reserve Bank of India",
+"Indian rupee",
+"Taxation in India",
+"Indian economy",
+"Inflation",
+"International trade"
+]
+
+};
+
+
+const choices =
+connections[topic] ||
+[
+"Economics",
+"Inflation",
+"Gross domestic product",
+"Money",
+"Markets",
+"International trade",
+"Opportunity cost",
+"Investment"
+];
+
+
+const next =
+choices[
+Math.floor(
+Math.random() *
+choices.length
+)
+];
+
+
+closeModal();
+
+
+setTimeout(
+() => openTopic(next),
+250
+);
+
+}
+
+
+/* ==========================================================
+   ERROR
+   ========================================================== */
+
+function showError(topic){
+
+modalContent.innerHTML = `
+
+<div class="loader">
+
+<div style="font-size:60px">
+💰
+</div>
+
+<h2
+style="
+margin:18px;
+color:#e5c477">
+${escapeHTML(topic)}
+</h2>
+
+<p
+style="
+color:#999;
+line-height:1.8">
+
+We couldn't retrieve this economic article.
+
+Try another spelling or search for a broader
+economic concept.
+
+</p>
+
+<br>
+
+<button
+class="goldbtn"
+onclick="searchFor('${escapeJS(topic)}')">
+SEARCH THE WEB
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function searchFor(topic){
+
+window.open(
+"https://www.google.com/search?q=" +
+encodeURIComponent(
+topic + " economics"
+),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+   SAVED / UNSAVED
+   ========================================================== */
+
+function getFavorites(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(
+"economiaFavorites"
+)
+) || [];
+
+}catch(error){
+
+return [];
+
+}
+
+}
+
+
+function isFavorite(topic){
+
+return getFavorites().includes(
+topic
+);
+
+}
+
+
+function saveFavorite(topic){
+
+let favorites =
+getFavorites();
+
+
+if(
+!favorites.includes(topic)
+){
+
+favorites.push(topic);
+
+localStorage.setItem(
+"economiaFavorites",
+JSON.stringify(favorites)
+);
+
+showToast(
+"❤️ Saved to your economics library."
+);
+
+}else{
+
+showToast(
+"Already saved ❤️"
+);
+
+}
+
+
+renderFavorites();
+
+updateSaveButton(
+topic
+);
+
+}
+
+
+function unsaveFavorite(topic){
+
+let favorites =
+getFavorites();
+
+
+favorites =
+favorites.filter(
+item => item !== topic
+);
+
+
+localStorage.setItem(
+"economiaFavorites",
+JSON.stringify(favorites)
+);
+
+
+showToast(
+"🗑️ Removed from your library."
+);
+
+
+renderFavorites();
+
+updateSaveButton(
+topic
+);
+
+}
+
+
+/* ==========================================================
+   SAVE BUTTON
+   ========================================================== */
+
+function updateSaveButton(topic){
+
+const button =
+document.getElementById(
+"saveButton"
+);
+
+
+if(!button){
+
+return;
+
+}
+
+
+if(
+isFavorite(topic)
+){
+
+button.textContent =
+"💔 Unsave";
+
+
+button.onclick =
+function(){
+
+unsaveFavorite(topic);
+
+};
+
+
+button.style.background =
+"linear-gradient(135deg,#6f3434,#c76c6c)";
+
+button.style.color =
+"#fff";
+
+
+}else{
+
+button.textContent =
+"❤️ Save";
+
+
+button.onclick =
+function(){
+
+saveFavorite(topic);
+
+};
+
+
+button.style.background =
+"linear-gradient(135deg,#987237,#ebca7b)";
+
+button.style.color =
+"#171108";
+
+}
+
+}
+
+
+/* ==========================================================
+   DISPLAY SAVED
+   ========================================================== */
+
+function renderFavorites(){
+
+const box =
+document.getElementById(
+"favorites"
+);
+
+const favorites =
+getFavorites();
+
+
+if(!favorites.length){
+
+box.innerHTML = `
+
+<p
+style="
+color:#777;
+text-align:center;
+width:100%;
+padding:25px;
+">
+
+Your economics library is empty.<br>
+
+Open a topic and click
+❤️ Save.
+
+</p>
+
+`;
+
+return;
+
+}
+
+
+box.innerHTML = "";
+
+
+favorites.forEach(
+topic => {
+
+const wrapper =
+document.createElement("div");
+
+wrapper.className =
+"saved-item";
+
+
+const openButton =
+document.createElement("button");
+
+openButton.className =
+"favorite";
+
+openButton.textContent =
+"💰 " + topic;
+
+
+openButton.onclick =
+function(){
+
+openTopic(topic);
+
+};
+
+
+const removeButton =
+document.createElement("button");
+
+removeButton.className =
+"unsave-btn";
+
+removeButton.textContent =
+"✕ Unsave";
+
+
+removeButton.onclick =
+function(event){
+
+event.stopPropagation();
+
+unsaveFavorite(topic);
+
+};
+
+
+wrapper.appendChild(
+openButton
+);
+
+wrapper.appendChild(
+removeButton
+);
+
+box.appendChild(
+wrapper
+);
+
+});
+
+}
+
+
+/* ==========================================================
+   SHOW FAVORITES
+   ========================================================== */
+
+function showFavorites(){
+
+renderFavorites();
+
+
+document
+.getElementById("saved")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ==========================================================
+   QUIZ
+   ========================================================== */
+
+const questions = [
+
+{
+q:"What does GDP measure?",
+a:[
+"Population",
+"Total economic output",
+"Government debt",
+"Interest rates"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What generally happens to purchasing power when inflation rises?",
+a:[
+"It increases",
+"It stays identical",
+"It decreases",
+"It disappears"
+],
+correct:2,
+image:"https://images.unsplash.com/photo-1580519542036-c47de6196ba5?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which institution is India's central bank?",
+a:[
+"SBI",
+"SEBI",
+"Reserve Bank of India",
+"Finance Commission"
+],
+correct:2,
+image:"https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What is the basic idea of opportunity cost?",
+a:[
+"The money in a bank",
+"The next best alternative given up",
+"The cost of production only",
+"A government tax"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which of these is an example of a financial asset?",
+a:[
+"Bond",
+"Road",
+"Factory building",
+"Machine"
+],
+correct:0,
+image:"https://images.unsplash.com/photo-1604594849809-dfedbc827105?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What does a tariff usually apply to?",
+a:[
+"Imports",
+"Domestic rainfall",
+"Population",
+"Interest rates"
+],
+correct:0,
+image:"https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What is unemployment?",
+a:[
+"Everyone working part-time",
+"People without work who are seeking work",
+"People who are retired",
+"People studying"
+],
+correct:1,
+image:"https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What happens when demand increases while supply stays constant?",
+a:[
+"Price tends to rise",
+"Price always becomes zero",
+"Supply disappears",
+"Currency disappears"
+],
+correct:0,
+image:"https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1200&q=80"
+}
+
+];
+
+
+let quizIndex = 0;
+
+let score = 0;
+
+
+function loadQuiz(){
+
+const q =
+questions[
+quizIndex %
+questions.length
+];
+
+
+document.getElementById(
+"quizQuestion"
+).textContent =
+q.q;
+
+
+document.getElementById(
+"quizImage"
+).src =
+q.image;
+
+
+const options =
+document.getElementById(
+"quizOptions"
+);
+
+
+options.innerHTML = "";
+
+
+q.a.forEach(
+(answer,index) => {
+
+const button =
+document.createElement(
+"button"
+);
+
+button.className =
+"quiz-option";
+
+button.textContent =
+answer;
+
+button.onclick =
+() => answerQuiz(index);
+
+options.appendChild(
+button
+);
+
+});
+
+
+document.getElementById(
+"quizScore"
+).textContent =
+"Score: " + score;
+
+}
+
+
+function answerQuiz(index){
+
+const q =
+questions[
+quizIndex %
+questions.length
+];
+
+
+if(
+index === q.correct
+){
+
+score++;
+
+showToast(
+"🎉 Correct!"
+);
+
+}else{
+
+showToast(
+"Not quite! Answer: " +
+q.a[q.correct]
+);
+
+}
+
+
+quizIndex++;
+
+
+setTimeout(
+loadQuiz,
+700
+);
+
+}
+
+
+/* ==========================================================
+   RANDOM TOPIC
+   ========================================================== */
+
+const allTopics =
+Object.values(data).flat();
+
+
+function randomTopic(){
+
+const topic =
+allTopics[
+Math.floor(
+Math.random() *
+allTopics.length
+)
+];
+
+
+openTopic(topic);
+
+}
+
+
+/* ==========================================================
+   TEXT HELPERS
+   ========================================================== */
+
+function makeParagraphs(text){
+
+const sentences =
+text.match(
+/[^.!?]+[.!?]+/g
+);
+
+
+if(!sentences){
+
+return [text];
+
+}
+
+
+const paragraphs = [];
+
+let current = "";
+
+
+sentences.forEach(
+sentence => {
+
+current += sentence;
+
+
+if(
+current.length > 500
+){
+
+paragraphs.push(
+current.trim()
+);
+
+current = "";
+
+}
+
+});
+
+
+if(
+current.trim()
+){
+
+paragraphs.push(
+current.trim()
+);
+
+}
+
+
+return paragraphs;
+
+}
+
+
+/* ==========================================================
+   SECURITY
+   ========================================================== */
+
+function escapeHTML(value){
+
+return String(value)
+
+.replace(/&/g,"&amp;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+return String(value)
+
+.replace(/\\/g,"\\\\")
+.replace(/'/g,"\\'")
+.replace(/"/g,'\\"')
+.replace(/\n/g," ");
+
+}
+
+
+/* ==========================================================
+   MODAL
+   ========================================================== */
+
+function closeModal(){
+
+modal.classList.remove(
+"show"
+);
+
+}
+
+
+modal.addEventListener(
+"click",
+event => {
+
+if(
+event.target === modal
+){
+
+closeModal();
+
+}
+
+});
+
+
+document.addEventListener(
+"keydown",
+event => {
+
+if(
+event.key === "Escape"
+){
+
+closeModal();
+
+}
+
+});
+
+
+/* ==========================================================
+   TOAST
+   ========================================================== */
+
+function showToast(message){
+
+const toast =
+document.getElementById(
+"toast"
+);
+
+
+toast.textContent =
+message;
+
+
+toast.classList.add(
+"show"
+);
+
+
+setTimeout(
+() => {
+
+toast.classList.remove(
+"show"
+);
+
+},
+2500
+);
+
+}
+
+
+/* ==========================================================
+   INIT
+   ========================================================== */
+
+renderFeatured();
+
+renderFavorites();
+
+loadQuiz();
+
+
+setTimeout(
+() => {
+
+showToast(
+"💰 Welcome to ECONOMIA."
+);
+
+},
+1200
+);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>CIVITAS — The Civics Encyclopedia</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --gold:#e5c477;
+    --gold2:#f5dc9c;
+    --green:#668c67;
+    --deep:#07100b;
+    --text:#eee9dc;
+    --muted:#aeb5a7;
+    --border:rgba(229,196,119,.25);
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Georgia,"Times New Roman",serif;
+    background:#050b07;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    background:
+    linear-gradient(rgba(2,7,4,.70),rgba(2,7,4,.94)),
+    url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=2200&q=90")
+    center/cover fixed;
+}
+
+body:after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-9;
+    pointer-events:none;
+    background:
+    radial-gradient(circle at 15% 20%,rgba(72,126,82,.15),transparent 28%),
+    radial-gradient(circle at 85% 70%,rgba(45,111,137,.12),transparent 30%);
+}
+
+button{
+    font-family:inherit;
+}
+
+.particle{
+    position:fixed;
+    z-index:20;
+    pointer-events:none;
+    animation:fall linear forwards;
+    opacity:.75;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-30px) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(105vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ================= NAV ================= */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    padding:12px 5%;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    background:rgba(4,9,6,.94);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(15px);
+}
+
+.logo{
+    font-size:26px;
+    letter-spacing:5px;
+    font-weight:bold;
+    color:var(--gold2);
+    white-space:nowrap;
+}
+
+.logo small{
+    display:block;
+    font-size:9px;
+    letter-spacing:4px;
+    color:#8f988c;
+    margin-top:3px;
+}
+
+.navlinks{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+.navbtn,
+.smallbtn{
+    background:rgba(25,42,27,.8);
+    border:1px solid var(--border);
+    color:#eee;
+    padding:9px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.navbtn:hover,
+.smallbtn:hover{
+    transform:translateY(-2px);
+    background:rgba(229,196,119,.13);
+}
+
+.goldbtn{
+    border:0;
+    background:linear-gradient(135deg,#987237,#ebca7b);
+    color:#171108;
+    padding:12px 20px;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.goldbtn:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 8px 30px #c89c4355;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:78vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 6%;
+}
+
+.hero-inner{
+    max-width:1050px;
+}
+
+.eyebrow{
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:12px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(60px,11vw,145px);
+    line-height:.82;
+    color:#f4ecdc;
+    text-shadow:0 12px 60px #000;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:820px;
+    margin:35px auto;
+    font-size:19px;
+    line-height:1.8;
+    color:#c5c8bd;
+}
+
+.hero-icons{
+    font-size:25px;
+    letter-spacing:15px;
+    margin:30px 0;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+/* ================= SEARCH ================= */
+
+.searchwrap{
+    width:min(1100px,92%);
+    margin:-30px auto 60px;
+    position:relative;
+    z-index:10;
+}
+
+.searchbox{
+    display:flex;
+    padding:8px;
+    background:rgba(7,15,10,.97);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:0 20px 70px #000a;
+}
+
+.searchbox input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:0;
+    outline:0;
+    color:white;
+    font-family:inherit;
+    font-size:17px;
+    padding:15px;
+}
+
+.searchbox button{
+    border:0;
+    background:var(--gold);
+    border-radius:10px;
+    padding:0 25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.status{
+    min-height:22px;
+    text-align:center;
+    color:#9da99b;
+    padding:13px;
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+    width:min(1250px,92%);
+    margin:95px auto;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:38px;
+}
+
+.heading small{
+    color:var(--gold);
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:11px;
+}
+
+.heading h2{
+    font-size:43px;
+    margin-top:8px;
+}
+
+.heading p{
+    max-width:700px;
+    margin:12px auto;
+    color:#999f94;
+    line-height:1.7;
+}
+
+/* ================= CATEGORY CARDS ================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+
+.category{
+    height:190px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    padding:24px;
+    cursor:pointer;
+    position:relative;
+    background:
+    linear-gradient(145deg,rgba(5,11,7,.58),rgba(4,8,6,.94)),
+    var(--bg) center/cover;
+    transition:.3s;
+}
+
+.category:hover{
+    transform:translateY(-8px);
+    border-color:#e5c47799;
+    box-shadow:0 20px 50px #000a;
+}
+
+.category .emoji{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.category h3{
+    font-size:21px;
+    color:var(--gold2);
+}
+
+.category p{
+    font-size:13px;
+    line-height:1.5;
+    color:#afb5a9;
+    margin-top:7px;
+}
+
+/* ================= TOPICS ================= */
+
+.topicgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+    gap:20px;
+}
+
+.topic{
+    background:rgba(9,18,12,.94);
+    border:1px solid rgba(229,196,119,.18);
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.topic:hover{
+    transform:translateY(-7px);
+    border-color:#e5c47788;
+    box-shadow:0 18px 45px #000a;
+}
+
+.topic img{
+    width:100%;
+    height:175px;
+    object-fit:cover;
+    display:block;
+    background:#162018;
+}
+
+.topicbody{
+    padding:18px;
+}
+
+.topicbody h3{
+    color:var(--gold2);
+    margin-bottom:8px;
+    font-size:19px;
+}
+
+.topicbody p{
+    color:#aeb3a9;
+    font-size:13px;
+    line-height:1.6;
+}
+
+/* ================= FACTS ================= */
+
+.factstrip{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+}
+
+.factbox{
+    padding:22px;
+    border-radius:13px;
+    background:
+    linear-gradient(rgba(8,17,11,.8),rgba(8,17,11,.95)),
+    url("https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80")
+    center/cover;
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.factbox b{
+    font-size:27px;
+    display:block;
+    color:var(--gold2);
+}
+
+.factbox span{
+    font-size:12px;
+    color:#a9b0a4;
+}
+
+/* ================= INDIA ================= */
+
+.explorer{
+    background:
+    linear-gradient(rgba(7,16,10,.82),rgba(7,16,10,.96)),
+    url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:45px;
+    text-align:center;
+}
+
+.explorer h2{
+    font-size:42px;
+    color:var(--gold2);
+    margin-bottom:12px;
+}
+
+.explorer p{
+    color:#aeb5a9;
+    max-width:700px;
+    margin:0 auto 25px;
+    line-height:1.8;
+}
+
+/* ================= RABBIT HOLES ================= */
+
+.rabbit{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.rabbit-card{
+    min-height:250px;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:
+    linear-gradient(145deg,rgba(5,12,7,.58),rgba(5,9,7,.95)),
+    var(--bg) center/cover;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.rabbit-card:hover{
+    transform:scale(1.015);
+}
+
+.rabbit-card h3{
+    font-size:28px;
+    color:var(--gold2);
+    margin-bottom:12px;
+}
+
+.rabbit-card p{
+    color:#b5bbaf;
+    line-height:1.7;
+}
+
+/* ================= QUIZ ================= */
+
+.quiz{
+    max-width:850px;
+    margin:auto;
+    padding:35px;
+    border-radius:18px;
+    background:rgba(9,18,12,.94);
+    border:1px solid var(--border);
+    text-align:center;
+}
+
+.quiz-image{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.quiz h3{
+    font-size:27px;
+    color:var(--gold2);
+    margin-bottom:22px;
+}
+
+.quiz-options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.quiz-option{
+    padding:14px;
+    background:#17251a;
+    border:1px solid #ffffff12;
+    border-radius:10px;
+    color:#eee;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.quiz-option:hover{
+    background:#304a34;
+    border-color:var(--gold);
+}
+
+.quiz-score{
+    margin-top:20px;
+    color:var(--gold);
+}
+
+/* ================= SAVED ================= */
+
+.favorites{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.saved-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.favorite{
+    padding:10px 16px;
+    border-radius:20px;
+    border:1px solid var(--border);
+    background:#152318;
+    color:#ddd;
+    cursor:pointer;
+}
+
+.saved-item .favorite{
+    max-width:300px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.unsave-btn{
+    background:rgba(90,30,30,.75);
+    border:1px solid rgba(220,100,100,.35);
+    color:#ffd4d4;
+    padding:9px 13px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.unsave-btn:hover{
+    background:rgba(150,45,45,.8);
+    transform:translateY(-2px);
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:500;
+    background:#000d;
+    backdrop-filter:blur(9px);
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modalbox{
+    width:min(1100px,97vw);
+    max-height:93vh;
+    overflow-y:auto;
+    background:
+    linear-gradient(rgba(7,16,10,.97),rgba(7,16,10,.98)),
+    url("https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=80")
+    center/cover;
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 30px 100px #000;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:18px;
+    top:17px;
+    z-index:10;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#081009dd;
+    border:1px solid var(--border);
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.modaltop{
+    display:grid;
+    grid-template-columns:42% 58%;
+    min-height:350px;
+}
+
+.modalimg{
+    width:100%;
+    height:100%;
+    min-height:350px;
+    object-fit:cover;
+    background:#121b15;
+}
+
+.modalintro{
+    padding:45px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.tag{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.modalintro h2{
+    font-size:46px;
+    color:var(--gold2);
+    margin:13px 0;
+}
+
+.description{
+    color:#aeb6aa;
+    font-size:16px;
+    line-height:1.6;
+}
+
+.modalbody{
+    padding:35px 45px 50px;
+}
+
+.infoblock{
+    margin-bottom:35px;
+}
+
+.infoblock h3{
+    color:var(--gold2);
+    font-size:24px;
+    padding-bottom:9px;
+    border-bottom:1px solid #e5c47722;
+    margin-bottom:14px;
+}
+
+.infoblock p{
+    font-size:16px;
+    line-height:1.9;
+    color:#d0d3c9;
+}
+
+.facts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:12px;
+    margin-bottom:35px;
+}
+
+.fact{
+    padding:17px;
+    background:#ffffff06;
+    border:1px solid #e5c4771c;
+    border-radius:10px;
+}
+
+.fact strong{
+    display:block;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:6px;
+}
+
+.fact span{
+    color:#ddd;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* ================= LOADER ================= */
+
+.loader{
+    padding:70px;
+    text-align:center;
+    color:var(--gold);
+}
+
+.spinner{
+    width:48px;
+    height:48px;
+    margin:0 auto 20px;
+    border:3px solid #ffffff18;
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translate(-50%,130px);
+    background:#17251a;
+    border:1px solid var(--border);
+    padding:13px 20px;
+    border-radius:30px;
+    z-index:1000;
+    transition:.3s;
+    box-shadow:0 10px 35px #000a;
+}
+
+.toast.show{
+    transform:translate(-50%,0);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:65px 7%;
+    margin-top:100px;
+    text-align:center;
+    background:#030704;
+    border-top:1px solid var(--border);
+}
+
+footer h2{
+    font-size:32px;
+    color:var(--gold);
+    letter-spacing:5px;
+}
+
+footer p{
+    color:#777f76;
+    line-height:1.8;
+    margin-top:12px;
+}
+
+footer small{
+    display:block;
+    color:#555;
+    margin-top:20px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:760px){
+
+    nav{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .navlinks{
+        justify-content:flex-start;
+    }
+
+    .hero{
+        min-height:70vh;
+        padding-top:50px;
+    }
+
+    .hero h1{
+        font-size:65px;
+    }
+
+    .searchbox{
+        flex-direction:column;
+    }
+
+    .searchbox button{
+        height:48px;
+    }
+
+    .rabbit{
+        grid-template-columns:1fr;
+    }
+
+    .quiz-options{
+        grid-template-columns:1fr;
+    }
+
+    .modaltop{
+        grid-template-columns:1fr;
+    }
+
+    .modalimg{
+        min-height:250px;
+        max-height:350px;
+    }
+
+    .modalintro,
+    .modalbody{
+        padding:25px;
+    }
+
+    .modalintro h2{
+        font-size:35px;
+    }
+
+    .saved-item{
+        width:100%;
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
+
+<nav>
+
+<div class="logo">
+CIVITAS
+<small>THE CIVICS ENCYCLOPEDIA</small>
+</div>
+
+<div class="navlinks">
+
+<button class="navbtn" onclick="go('categories')">
+Explore
+</button>
+
+<button class="navbtn" onclick="go('india')">
+India
+</button>
+
+<button class="navbtn" onclick="go('quiz')">
+Quiz
+</button>
+
+<button class="navbtn" onclick="randomTopic()">
+🎲 Surprise Me
+</button>
+
+<button class="navbtn" onclick="showFavorites()">
+❤️ Saved
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+<div class="hero-inner">
+
+<div class="eyebrow">
+Constitution • Democracy • Rights • Government
+</div>
+
+<div class="hero-icons">
+🏛️ ⚖️ 🗳️ 📜 🇮🇳 👥
+</div>
+
+<h1>
+OUR<br>
+<span>DEMOCRACY.</span>
+</h1>
+
+<p>
+A constitution defines a nation's framework.
+Institutions make decisions. Courts interpret laws.
+Citizens vote, question, participate and hold power
+to account. Explore the ideas, institutions, rights
+and systems that shape modern civic life.
+</p>
+
+<button class="goldbtn" onclick="go('categories')">
+EXPLORE CIVICS ↓
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     SEARCH
+========================================================= -->
+
+<section class="searchwrap">
+
+<div class="searchbox">
+
+<input
+id="searchInput"
+placeholder="Search anything... Constitution, Parliament, Supreme Court, elections..."
+onkeydown="if(event.key==='Enter')search()">
+
+<button onclick="search()">
+SEARCH
+</button>
+
+</div>
+
+<div class="status" id="status"></div>
+
+</section>
+
+
+<!-- =========================================================
+     CATEGORIES
+========================================================= -->
+
+<section class="section" id="categories">
+
+<div class="heading">
+
+<small>
+Choose your rabbit hole
+</small>
+
+<h2>
+Explore Civics
+</h2>
+
+<p>
+From constitutional principles and fundamental rights
+to Parliament, courts, elections and local government,
+civics explains how citizens and institutions interact.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80')"
+onclick="category('constitution')">
+
+<div class="emoji">📜</div>
+
+<h3>Constitution</h3>
+
+<p>
+The Constitution of India, its structure,
+principles, features and constitutionalism.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=900&q=80')"
+onclick="category('rights')">
+
+<div class="emoji">⚖️</div>
+
+<h3>Fundamental Rights</h3>
+
+<p>
+Equality, freedom, religious freedom,
+constitutional remedies and more.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80')"
+onclick="category('government')">
+
+<div class="emoji">🏛️</div>
+
+<h3>Government</h3>
+
+<p>
+President, Prime Minister, Council of Ministers,
+ministries and constitutional offices.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1551817958-d9d86fb29431?auto=format&fit=crop&w=900&q=80')"
+onclick="category('parliament')">
+
+<div class="emoji">🏛️</div>
+
+<h3>Parliament</h3>
+
+<p>
+Lok Sabha, Rajya Sabha, bills, debates,
+committees and parliamentary procedure.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=900&q=80')"
+onclick="category('judiciary')">
+
+<div class="emoji">⚖️</div>
+
+<h3>Judiciary</h3>
+
+<p>
+Supreme Court, High Courts, judicial review,
+writs and the justice system.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80')"
+onclick="category('elections')">
+
+<div class="emoji">🗳️</div>
+
+<h3>Elections</h3>
+
+<p>
+Voting, Election Commission, constituencies,
+political parties and representation.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=900&q=80')"
+onclick="category('duties')">
+
+<div class="emoji">🇮🇳</div>
+
+<h3>Fundamental Duties</h3>
+
+<p>
+The responsibilities expected from citizens
+under the Constitution.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=900&q=80')"
+onclick="category('federalism')">
+
+<div class="emoji">🗺️</div>
+
+<h3>Federalism</h3>
+
+<p>
+Union, State and local powers,
+Centre-State relations and cooperation.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=80')"
+onclick="category('local')">
+
+<div class="emoji">🏘️</div>
+
+<h3>Local Government</h3>
+
+<p>
+Panchayats, municipalities, Gram Sabhas
+and grassroots democracy.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80')"
+onclick="category('citizenship')">
+
+<div class="emoji">👥</div>
+
+<h3>Citizenship</h3>
+
+<p>
+Citizenship, identity, nationality and
+the relationship between citizens and state.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80')"
+onclick="category('democracy')">
+
+<div class="emoji">🗳️</div>
+
+<h3>Democracy</h3>
+
+<p>
+Representation, participation, accountability,
+liberty and democratic institutions.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=900&q=80')"
+onclick="category('laws')">
+
+<div class="emoji">📚</div>
+
+<h3>Laws & Justice</h3>
+
+<p>
+Law-making, legal principles, rule of law,
+justice and constitutional governance.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80')"
+onclick="category('social')">
+
+<div class="emoji">🤝</div>
+
+<h3>Social Justice</h3>
+
+<p>
+Equality, affirmative action, inclusion,
+social reform and welfare.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=900&q=80')"
+onclick="category('media')">
+
+<div class="emoji">📰</div>
+
+<h3>Media & Civics</h3>
+
+<p>
+Freedom of expression, press, public opinion,
+information and democratic participation.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80')"
+onclick="category('international')">
+
+<div class="emoji">🌐</div>
+
+<h3>Global Institutions</h3>
+
+<p>
+United Nations, international organizations,
+human rights and global cooperation.
+</p>
+
+</div>
+
+
+<div class="category"
+style="--bg:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80')"
+onclick="category('economy')">
+
+<div class="emoji">💰</div>
+
+<h3>Public Administration</h3>
+
+<p>
+Public policy, bureaucracy, governance,
+budgets and administration.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     INDIA
+========================================================= -->
+
+<section class="section" id="india">
+
+<div class="explorer">
+
+<div style="font-size:45px">
+🇮🇳
+</div>
+
+<h2>
+India: Democracy in Action
+</h2>
+
+<p>
+India's constitutional system connects citizens,
+elected representatives, Parliament, courts,
+government institutions and local bodies.
+Explore the structures that make the world's
+largest democracy function.
+</p>
+
+<button class="goldbtn" onclick="openTopic('Constitution of India')">
+EXPLORE INDIA
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     FACTS
+========================================================= -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Civics at a glance
+</small>
+
+<h2>
+Did You Know?
+</h2>
+
+</div>
+
+<div class="factstrip">
+
+<div class="factbox">
+<b>1950</b>
+<span>Constitution of India came into force</span>
+</div>
+
+<div class="factbox">
+<b>3</b>
+<span>Broad organs of government</span>
+</div>
+
+<div class="factbox">
+<b>2</b>
+<span>Houses of the Indian Parliament</span>
+</div>
+
+<div class="factbox">
+<b>6</b>
+<span>Broad categories of Fundamental Rights</span>
+</div>
+
+<div class="factbox">
+<b>🇮🇳</b>
+<span>India is a constitutional democratic republic</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURED TOPICS
+========================================================= -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Begin exploring
+</small>
+
+<h2>
+Civic Concepts
+</h2>
+
+<p>
+Click any topic to open its civic profile.
+</p>
+
+</div>
+
+<div class="topicgrid" id="topics"></div>
+
+</section>
+
+
+<!-- =========================================================
+     RABBIT HOLES
+========================================================= -->
+
+<section class="section">
+
+<div class="heading">
+
+<small>
+Go deeper
+</small>
+
+<h2>
+Civic Rabbit Holes
+</h2>
+
+<p>
+Start with one question. Follow the connections.
+You may end up understanding the entire system.
+</p>
+
+</div>
+
+
+<div class="rabbit">
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Constitution of India')">
+
+<h3>
+📜 Why does India need a Constitution?
+</h3>
+
+<p>
+Explore constitutionalism, fundamental rights,
+government institutions, separation of powers,
+federalism and the rule of law.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Election Commission of India')">
+
+<h3>
+🗳️ How does an election actually work?
+</h3>
+
+<p>
+Follow voters, constituencies, political parties,
+campaigns, polling, counting and government formation.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Supreme Court of India')">
+
+<h3>
+⚖️ Who protects our rights?
+</h3>
+
+<p>
+Explore Fundamental Rights, courts, writs,
+judicial review and the role of the Supreme Court.
+</p>
+
+</div>
+
+
+<div class="rabbit-card"
+style="--bg:url('https://images.unsplash.com/photo-1551817958-d9d86fb29431?auto=format&fit=crop&w=1000&q=80')"
+onclick="openTopic('Parliament of India')">
+
+<h3>
+🏛️ How does a bill become a law?
+</h3>
+
+<p>
+Follow a proposal from introduction and debate
+through voting, the other House and presidential assent.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     QUIZ
+========================================================= -->
+
+<section class="section" id="quiz">
+
+<div class="heading">
+
+<small>
+Test your brain
+</small>
+
+<h2>
+🏛️ Civics Challenge
+</h2>
+
+<p>
+How well do you understand India's civic system?
+</p>
+
+</div>
+
+
+<div class="quiz" id="quizBox">
+
+<img
+class="quiz-image"
+id="quizImage"
+src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80">
+
+<h3 id="quizQuestion">
+Loading question...
+</h3>
+
+<div class="quiz-options" id="quizOptions"></div>
+
+<div class="quiz-score" id="quizScore">
+Score: 0
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     SAVED
+========================================================= -->
+
+<section class="section" id="saved">
+
+<div class="heading">
+
+<small>
+Your personal civics archive
+</small>
+
+<h2>
+❤️ Saved Topics
+</h2>
+
+<p>
+Save interesting civic concepts and remove them whenever
+you want.
+</p>
+
+</div>
+
+<div class="favorites" id="favorites"></div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<h2>
+CIVITAS
+</h2>
+
+<p>
+Understand the system.<br>
+Understand your rights.<br>
+Understand your role as a citizen.
+</p>
+
+<small>
+Information and topic imagery are retrieved dynamically
+from Wikimedia/Wikipedia when available.
+</small>
+
+</footer>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div class="modal" id="modal">
+
+<div class="modalbox">
+
+<button class="close" onclick="closeModal()">
+×
+</button>
+
+<div id="modalContent">
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Loading civic archive...
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ==========================================================
+   CIVITAS — CIVICS ENCYCLOPEDIA
+========================================================== */
+
+
+/* ================= CIVICS DATABASE ================= */
+
+const data={
+
+constitution:[
+"Constitution of India",
+"Constitutionalism",
+"Preamble to the Constitution of India",
+"Constituent Assembly of India",
+"Basic structure doctrine",
+"Constitutional amendment",
+"Separation of powers",
+"Rule of law",
+"Constitutional supremacy",
+"Federalism",
+"Republic",
+"Sovereignty",
+"Secularism in India",
+"Socialism in India",
+"Democratic republic",
+"Constitutional morality"
+],
+
+rights:[
+"Fundamental Rights in India",
+"Right to Equality",
+"Right to Freedom",
+"Right against Exploitation",
+"Right to Freedom of Religion",
+"Cultural and Educational Rights",
+"Right to Constitutional Remedies",
+"Right to Privacy in India",
+"Freedom of speech in India",
+"Right to life and personal liberty",
+"Article 14 of the Constitution of India",
+"Article 19 of the Constitution of India",
+"Article 21 of the Constitution of India",
+"Article 32 of the Constitution of India",
+"Writ",
+"Habeas corpus",
+"Mandamus",
+"Certiorari",
+"Prohibition",
+"Quo warranto"
+],
+
+government:[
+"President of India",
+"Vice President of India",
+"Prime Minister of India",
+"Council of Ministers of India",
+"Union Council of Ministers",
+"Cabinet of India",
+"Attorney General for India",
+"Comptroller and Auditor General of India",
+"Election Commission of India",
+"Union Public Service Commission",
+"Finance Commission",
+"Government of India",
+"Central Secretariat",
+"Ministry of Home Affairs",
+"Ministry of Finance",
+"Ministry of Law and Justice",
+"Public administration",
+"Bureaucracy"
+],
+
+parliament:[
+"Parliament of India",
+"Lok Sabha",
+"Rajya Sabha",
+"Speaker of the Lok Sabha",
+"Chairman of the Rajya Sabha",
+"Member of Parliament",
+"Parliamentary committee",
+"Bill in India",
+"Money Bill",
+"Finance Bill",
+"Constitution Amendment Bill",
+"Question Hour",
+"Zero Hour",
+"Parliamentary privilege",
+"Joint sitting of Parliament",
+"Budget of India",
+"Motion of no confidence",
+"Whip",
+"Leader of the Opposition",
+"Ordinance"
+],
+
+judiciary:[
+"Supreme Court of India",
+"High Courts of India",
+"District courts of India",
+"Chief Justice of India",
+"Judicial review in India",
+"Judicial activism in India",
+"Public interest litigation in India",
+"Judicial independence",
+"Indian judiciary",
+"Constitutional court",
+"Writ jurisdiction",
+"Appellate jurisdiction",
+"Original jurisdiction",
+"Advisory jurisdiction",
+"Contempt of court",
+"Tribunal"
+],
+
+elections:[
+"Election in India",
+"Election Commission of India",
+"Chief Election Commissioner",
+"Electoral roll",
+"Voter ID",
+"Universal suffrage",
+"Voting",
+"Electronic voting machine",
+"Voter-verified paper audit trail",
+"Lok Sabha elections",
+"State legislative assembly elections",
+"Rajya Sabha elections",
+"Local elections in India",
+"Electoral constituency",
+"Delimitation",
+"Political party",
+"Model Code of Conduct",
+"Election symbol",
+"NOTA",
+"By-election",
+"General election"
+],
+
+duties:[
+"Fundamental Duties",
+"Article 51A",
+"Respect for the Constitution",
+"National symbols of India",
+"Environmental protection in India",
+"Scientific temper",
+"Public property",
+"National integration",
+"Women's dignity in India",
+"Education as a duty"
+],
+
+federalism:[
+"Federalism in India",
+"Union List",
+"State List",
+"Concurrent List",
+"Seventh Schedule to the Constitution of India",
+"Inter-State Council",
+"Centre-State relations",
+"Governor of an Indian state",
+"State government in India",
+"Chief Minister of India",
+"State Legislative Assembly",
+"State Legislative Council",
+"President's Rule",
+"Finance Commission of India",
+"Goods and Services Tax Council",
+"Cooperative federalism"
+],
+
+local:[
+"Panchayati Raj",
+"73rd Amendment of the Constitution of India",
+"74th Amendment of the Constitution of India",
+"Gram Sabha",
+"Gram Panchayat",
+"Panchayat Samiti",
+"Zila Parishad",
+"Municipal corporation",
+"Municipality",
+"Nagar Panchayat",
+"Mayor",
+"Local government in India",
+"Urban local body",
+"Rural local body",
+"Local self-government"
+],
+
+citizenship:[
+"Citizenship in India",
+"Citizenship Act 1955",
+"Indian nationality law",
+"Citizenship by birth",
+"Citizenship by descent",
+"Citizenship by registration",
+"Citizenship by naturalisation",
+"Overseas Citizenship of India",
+"Dual citizenship",
+"National identity",
+"Immigration",
+"Refugee",
+"Statelessness"
+],
+
+democracy:[
+"Democracy",
+"Representative democracy",
+"Direct democracy",
+"Parliamentary system",
+"Presidential system",
+"Majority rule",
+"Political representation",
+"Political participation",
+"Accountability",
+"Transparency",
+"Political party",
+"Coalition government",
+"Opposition",
+"Public opinion",
+"Civil society",
+"Separation of powers",
+"Checks and balances",
+"Political equality"
+],
+
+laws:[
+"Rule of law",
+"Indian Penal Code",
+"Bharatiya Nyaya Sanhita",
+"Code of Criminal Procedure",
+"Bharatiya Nagarik Suraksha Sanhita",
+"Indian Evidence Act",
+"Bharatiya Sakshya Adhiniyam",
+"Legislation",
+"Act of Parliament",
+"Ordinance",
+"Judicial precedent",
+"Due process",
+"Natural justice",
+"Legal rights",
+"Public law",
+"Private law",
+"Constitutional law",
+"Administrative law"
+],
+
+social:[
+"Social justice",
+"Equality before law",
+"Reservation in India",
+"Affirmative action",
+"Scheduled Castes",
+"Scheduled Tribes",
+"Other Backward Classes",
+"National Commission for Scheduled Castes",
+"National Commission for Scheduled Tribes",
+"National Commission for Women",
+"National Human Rights Commission of India",
+"Social reform in India",
+"Gender equality",
+"Child rights",
+"Human rights in India",
+"Minority rights"
+],
+
+media:[
+"Freedom of the press in India",
+"Freedom of speech in India",
+"Right to Information",
+"Right to Information Act 2005",
+"Press Council of India",
+"Public broadcasting",
+"Media regulation",
+"Digital media",
+"Social media and politics",
+"Disinformation",
+"Political communication",
+"Public opinion",
+"Freedom of expression",
+"Defamation in India"
+],
+
+international:[
+"United Nations",
+"United Nations Security Council",
+"United Nations General Assembly",
+"Universal Declaration of Human Rights",
+"International Court of Justice",
+"World Trade Organization",
+"World Health Organization",
+"International Monetary Fund",
+"World Bank",
+"UNESCO",
+"International human rights law",
+"International relations",
+"International law",
+"Human rights",
+"Global governance"
+],
+
+economy:[
+"Public administration",
+"Public policy",
+"Government budget",
+"Union Budget of India",
+"Public expenditure",
+"Public finance",
+"Taxation in India",
+"Goods and Services Tax",
+"Public sector",
+"Fiscal policy",
+"Monetary policy",
+"Reserve Bank of India",
+"Central bank",
+"Governance",
+"E-governance",
+"Digital India",
+"Public service"
+]
+
+};
+
+
+/* ================= FEATURED ================= */
+
+const featured=[
+
+"Constitution of India",
+"Preamble to the Constitution of India",
+"Fundamental Rights in India",
+"Parliament of India",
+"Supreme Court of India",
+"Election Commission of India",
+"Federalism in India",
+"Fundamental Duties",
+"Panchayati Raj",
+"Right to Information",
+"Democracy",
+"Rule of law"
+
+];
+
+
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modalContent");
+const status=document.getElementById("status");
+
+
+/* ================= NAVIGATION ================= */
+
+function go(id){
+
+const el=document.getElementById(id);
+
+if(el){
+
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+}
+
+
+/* ================= FEATURED ================= */
+
+function renderFeatured(){
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+featured.forEach(topic=>{
+
+const card=document.createElement("div");
+
+card.className="topic";
+
+card.innerHTML=`
+
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg"
+alt="${escapeHTML(topic)}">
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(topic)}
+</h3>
+
+<p>
+Explore the history, meaning, institutions,
+principles and civic significance of this topic.
+</p>
+
+</div>
+`;
+
+card.onclick=()=>openTopic(topic);
+
+box.appendChild(card);
+
+loadImage(topic,card.querySelector("img"));
+
+});
+
+}
+
+
+/* ================= CATEGORY ================= */
+
+function category(type){
+
+const list=data[type];
+
+if(!list)return;
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+list.forEach(topic=>{
+
+const card=document.createElement("div");
+
+card.className="topic";
+
+card.innerHTML=`
+
+<img
+src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg"
+alt="${escapeHTML(topic)}">
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(topic)}
+</h3>
+
+<p>
+Click to explore ${escapeHTML(topic)}.
+</p>
+
+</div>
+`;
+
+card.onclick=()=>openTopic(topic);
+
+box.appendChild(card);
+
+loadImage(topic,card.querySelector("img"));
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+showToast("🏛️ Civic topics loaded.");
+
+}
+
+
+/* ================= WIKIMEDIA IMAGE ================= */
+
+async function loadImage(topic,img){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=thumbnail"+
+"&pithumbsize=700"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const page=Object.values(json.query.pages)[0];
+
+if(page.thumbnail&&page.thumbnail.source){
+
+img.src=page.thumbnail.source;
+
+}
+
+}
+
+}catch(e){
+
+console.log("Image unavailable:",topic);
+
+}
+
+}
+
+
+/* ================= SEARCH ================= */
+
+async function search(){
+
+const input=document.getElementById("searchInput");
+
+const query=input.value.trim();
+
+if(!query){
+
+showToast("Type a civic topic first 🏛️");
+
+return;
+
+}
+
+status.textContent="🔎 Searching the civic archive...";
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(query)+
+"&gsrlimit=10"+
+"&prop=pageimages|extracts|info"+
+"&exintro=1"+
+"&explaintext=1"+
+"&exchars=300"+
+"&piprop=thumbnail"+
+"&pithumbsize=600"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+const json=await response.json();
+
+if(!json.query||!json.query.pages){
+
+status.textContent="Nothing found.";
+
+return;
+
+}
+
+const pages=Object.values(json.query.pages);
+
+status.textContent=pages.length+" results found.";
+
+renderSearchResults(pages);
+
+}catch(e){
+
+status.textContent=
+"Could not connect to the civic archive.";
+
+}
+
+}
+
+
+/* ================= SEARCH RESULTS ================= */
+
+function renderSearchResults(pages){
+
+const box=document.getElementById("topics");
+
+box.innerHTML="";
+
+pages.forEach(page=>{
+
+const card=document.createElement("div");
+
+card.className="topic";
+
+const image=page.thumbnail
+?
+page.thumbnail.source
+:
+"https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg";
+
+card.innerHTML=`
+
+<img
+src="${image}"
+alt="${escapeHTML(page.title)}">
+
+<div class="topicbody">
+
+<h3>
+${escapeHTML(page.title)}
+</h3>
+
+<p>
+${escapeHTML(
+page.extract||"Click to explore this topic."
+)}
+</p>
+
+</div>
+`;
+
+card.onclick=()=>openTopic(page.title);
+
+box.appendChild(card);
+
+});
+
+box.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+}
+
+
+/* ================= OPEN TOPIC ================= */
+
+async function openTopic(topic){
+
+modal.classList.add("show");
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div class="spinner"></div>
+
+Researching
+<b>${escapeHTML(topic)}</b>...
+
+</div>
+`;
+
+try{
+
+const url=
+"https://en.wikipedia.org/api/rest_v1/page/summary/"+
+encodeURIComponent(topic.replace(/ /g,"_"));
+
+const response=await fetch(url);
+
+if(!response.ok){
+
+throw new Error("Article not found");
+
+}
+
+const article=await response.json();
+
+let image=
+article.originalimage?.source||
+article.thumbnail?.source||
+"";
+
+if(!image){
+
+image=await findImage(topic);
+
+}
+
+renderArticle(article,topic,image);
+
+}catch(e){
+
+try{
+
+const result=await fallbackSearch(topic);
+
+if(result){
+
+renderArticle(
+result,
+topic,
+result.thumbnail?.source||""
+);
+
+}else{
+
+showError(topic);
+
+}
+
+}catch(err){
+
+showError(topic);
+
+}
+
+}
+
+}
+
+
+/* ================= FIND IMAGE ================= */
+
+async function findImage(topic){
+
+try{
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=pageimages"+
+"&piprop=original"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const page=
+Object.values(json.query.pages)[0];
+
+if(page.original){
+
+return page.original.source;
+
+}
+
+}
+
+}catch(e){}
+
+return "";
+
+}
+
+
+/* ================= FALLBACK ================= */
+
+async function fallbackSearch(topic){
+
+const url=
+"https://en.wikipedia.org/w/api.php"+
+"?action=query"+
+"&generator=search"+
+"&gsrsearch="+encodeURIComponent(topic)+
+"&gsrlimit=1"+
+"&prop=extracts|pageimages|info"+
+"&explaintext=1"+
+"&exintro=1"+
+"&exchars=3500"+
+"&piprop=thumbnail|original"+
+"&pithumbsize=1000"+
+"&inprop=url"+
+"&format=json"+
+"&origin=*";
+
+const response=await fetch(url);
+
+const json=await response.json();
+
+if(json.query&&json.query.pages){
+
+const p=Object.values(json.query.pages)[0];
+
+return{
+
+title:p.title,
+
+extract:p.extract,
+
+thumbnail:p.thumbnail,
+
+originalimage:p.original,
+
+content_urls:{
+desktop:{
+page:
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+p.title.replace(/ /g,"_")
+)
+}
+}
+
+};
+
+}
+
+return null;
+
+}
+
+
+/* ================= ARTICLE ================= */
+
+function renderArticle(article,topic,image){
+
+const title=article.title||topic;
+
+const description=
+article.description||
+"Civics topic";
+
+const text=
+article.extract||
+"No summary is available.";
+
+const wiki=
+article.content_urls?.desktop?.page||
+"https://en.wikipedia.org/wiki/"+
+encodeURIComponent(
+title.replace(/ /g,"_")
+);
+
+const paragraphs=makeParagraphs(text);
+
+modalContent.innerHTML=`
+
+<div class="modaltop">
+
+<div>
+
+${
+image
+?
+`
+<img
+class="modalimg"
+src="${image}"
+alt="${escapeHTML(title)}">
+`
+:
+`
+<div
+class="modalimg"
+style="
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:80px;
+background:linear-gradient(145deg,#173b29,#08100a)">
+🏛️
+</div>
+`
+}
+
+</div>
+
+
+<div class="modalintro">
+
+<div class="tag">
+CIVIC ARCHIVE
+</div>
+
+<h2>
+${escapeHTML(title)}
+</h2>
+
+<div class="description">
+${escapeHTML(description)}
+</div>
+
+<br>
+
+<div class="actions">
+
+<button
+id="saveButton"
+class="goldbtn">
+❤️ Save
+</button>
+
+<button
+class="smallbtn"
+onclick="window.open('${escapeJS(wiki)}','_blank')">
+📖 Full Article
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="modalbody">
+
+
+<div class="facts">
+
+<div class="fact">
+
+<strong>
+Topic
+</strong>
+
+<span>
+${escapeHTML(title)}
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Category
+</strong>
+
+<span>
+Civics
+</span>
+
+</div>
+
+
+<div class="fact">
+
+<strong>
+Archive
+</strong>
+
+<span>
+Democracy & civic knowledge
+</span>
+
+</div>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🏛️ Civic Overview
+</h3>
+
+${paragraphs.map(p=>`
+
+<p style="margin-bottom:15px">
+${escapeHTML(p)}
+</p>
+
+`).join("")}
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+⚖️ Understand Its Civic Significance
+</h3>
+
+<p>
+
+To understand
+${escapeHTML(title)},
+consider how it connects citizens,
+rights, institutions, laws and government.
+
+Civics is interconnected:
+constitutions establish principles,
+institutions exercise authority,
+laws regulate society,
+courts interpret those laws,
+and citizens participate in the democratic process.
+
+</p>
+
+</div>
+
+
+<div class="infoblock">
+
+<h3>
+🔎 Keep Exploring
+</h3>
+
+<p>
+
+The most interesting part is following
+connections.
+
+From this topic, search for related
+constitutional articles, institutions,
+political concepts, landmark events,
+laws, courts, elections and civic movements.
+
+Build your own chain of civic discovery.
+
+</p>
+
+</div>
+
+
+<div class="actions">
+
+<button
+class="goldbtn"
+onclick="rabbitHole('${escapeJS(title)}')">
+
+🕳️ Go Down the Rabbit Hole
+
+</button>
+
+
+<button
+class="smallbtn"
+onclick="window.open('${escapeJS(wiki)}','_blank')">
+
+🌐 Open Wikipedia
+
+</button>
+
+</div>
+
+
+</div>
+`;
+
+
+/* IMPORTANT:
+   Automatically switches Save / Unsave
+*/
+
+updateSaveButton(title);
+
+}
+
+
+/* ================= RABBIT HOLE ================= */
+
+function rabbitHole(topic){
+
+const connections={
+
+"Constitution of India":[
+"Preamble to the Constitution of India",
+"Fundamental Rights in India",
+"Parliament of India",
+"Supreme Court of India",
+"Federalism in India",
+"Constitutional amendment"
+],
+
+"Election Commission of India":[
+"Election in India",
+"Electoral roll",
+"Voting",
+"Political party",
+"Lok Sabha elections",
+"Model Code of Conduct"
+],
+
+"Supreme Court of India":[
+"Fundamental Rights in India",
+"Judicial review in India",
+"Public interest litigation in India",
+"Writ",
+"Article 32 of the Constitution of India",
+"Judicial independence"
+],
+
+"Parliament of India":[
+"Lok Sabha",
+"Rajya Sabha",
+"Bill in India",
+"Money Bill",
+"Question Hour",
+"Parliamentary committee"
+],
+
+"Fundamental Rights in India":[
+"Right to Equality",
+"Right to Freedom",
+"Right to Privacy in India",
+"Article 21 of the Constitution of India",
+"Article 32 of the Constitution of India",
+"Supreme Court of India"
+],
+
+"Federalism in India":[
+"Union List",
+"State List",
+"Concurrent List",
+"Centre-State relations",
+"Governor of an Indian state",
+"Cooperative federalism"
+],
+
+"Democracy":[
+"Representative democracy",
+"Political participation",
+"Political representation",
+"Election in India",
+"Political party",
+"Accountability"
+]
+
+};
+
+const choices=
+connections[topic]||
+[
+"Constitution of India",
+"Fundamental Rights in India",
+"Parliament of India",
+"Democracy",
+"Supreme Court of India",
+"Election in India"
+];
+
+const next=
+choices[
+Math.floor(Math.random()*choices.length)
+];
+
+closeModal();
+
+setTimeout(
+()=>openTopic(next),
+250
+);
+
+}
+
+
+/* ================= ERROR ================= */
+
+function showError(topic){
+
+modalContent.innerHTML=`
+
+<div class="loader">
+
+<div style="font-size:60px">
+🏛️
+</div>
+
+<h2 style="margin:18px;color:#e5c477">
+
+${escapeHTML(topic)}
+
+</h2>
+
+<p style="color:#999;line-height:1.8">
+
+We couldn't retrieve this civic article.
+
+Try another spelling or search for
+a broader civic concept.
+
+</p>
+
+<br>
+
+<button
+class="goldbtn"
+onclick="searchFor('${escapeJS(topic)}')">
+
+SEARCH THE WEB
+
+</button>
+
+</div>
+`;
+
+}
+
+
+function searchFor(topic){
+
+window.open(
+"https://www.google.com/search?q="+
+encodeURIComponent(topic+" civics"),
+"_blank"
+);
+
+}
+
+
+/* ==========================================================
+   SAVE / UNSAVE SYSTEM
+========================================================== */
+
+
+/* Get saved topics */
+
+function getFavorites(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("civitasFavorites")
+)||[];
+
+}catch(e){
+
+return[];
+
+}
+
+}
+
+
+/* Check saved */
+
+function isFavorite(topic){
+
+return getFavorites().includes(topic);
+
+}
+
+
+/* Save */
+
+function saveFavorite(topic){
+
+let favorites=getFavorites();
+
+if(!favorites.includes(topic)){
+
+favorites.push(topic);
+
+localStorage.setItem(
+"civitasFavorites",
+JSON.stringify(favorites)
+);
+
+showToast("❤️ Saved to your civic archive.");
+
+}else{
+
+showToast("Already saved ❤️");
+
+}
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+/* Unsave */
+
+function unsaveFavorite(topic){
+
+let favorites=getFavorites();
+
+favorites=favorites.filter(
+item=>item!==topic
+);
+
+localStorage.setItem(
+"civitasFavorites",
+JSON.stringify(favorites)
+);
+
+showToast("🗑️ Removed from your archive.");
+
+renderFavorites();
+
+updateSaveButton(topic);
+
+}
+
+
+/* Change Save button */
+
+function updateSaveButton(topic){
+
+const button=
+document.getElementById("saveButton");
+
+if(!button)return;
+
+
+if(isFavorite(topic)){
+
+button.textContent="💔 Unsave";
+
+button.onclick=function(){
+
+unsaveFavorite(topic);
+
+};
+
+button.style.background=
+"linear-gradient(135deg,#6f3434,#c76c6c)";
+
+button.style.color="#fff";
+
+}else{
+
+button.textContent="❤️ Save";
+
+button.onclick=function(){
+
+saveFavorite(topic);
+
+};
+
+button.style.background=
+"linear-gradient(135deg,#987237,#ebca7b)";
+
+button.style.color="#171108";
+
+}
+
+}
+
+
+/* ================= DISPLAY SAVED ================= */
+
+function renderFavorites(){
+
+const box=
+document.getElementById("favorites");
+
+const favorites=getFavorites();
+
+if(!favorites.length){
+
+box.innerHTML=`
+
+<p style="
+color:#777;
+text-align:center;
+width:100%;
+padding:25px;
+">
+
+Your civic archive is empty.<br>
+
+Open a topic and click ❤️ Save.
+
+</p>
+
+`;
+
+return;
+
+}
+
+box.innerHTML="";
+
+favorites.forEach(topic=>{
+
+const wrapper=
+document.createElement("div");
+
+wrapper.className="saved-item";
+
+
+const openButton=
+document.createElement("button");
+
+openButton.className="favorite";
+
+openButton.innerHTML=
+"🏛️ "+escapeHTML(topic);
+
+openButton.onclick=function(){
+
+openTopic(topic);
+
+};
+
+
+const removeButton=
+document.createElement("button");
+
+removeButton.className="unsave-btn";
+
+removeButton.innerHTML="✕ Unsave";
+
+removeButton.title=
+"Remove "+topic+" from your saved topics";
+
+removeButton.onclick=function(event){
+
+event.stopPropagation();
+
+unsaveFavorite(topic);
+
+};
+
+
+wrapper.appendChild(openButton);
+
+wrapper.appendChild(removeButton);
+
+box.appendChild(wrapper);
+
+});
+
+}
+
+
+/* ================= SHOW FAVORITES ================= */
+
+function showFavorites(){
+
+renderFavorites();
+
+document
+.getElementById("saved")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* ================= QUIZ ================= */
+
+const questions=[
+
+{
+q:"When did the Constitution of India come into force?",
+a:[
+"15 August 1947",
+"26 January 1950",
+"26 November 1949",
+"2 October 1950"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"How many Houses does the Parliament of India have?",
+a:[
+"One",
+"Two",
+"Three",
+"Four"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1551817958-d9d86fb29431?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which is the lower house of Parliament?",
+a:[
+"Rajya Sabha",
+"Lok Sabha",
+"Vidhan Parishad",
+"Gram Sabha"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which institution conducts elections in India?",
+a:[
+"Supreme Court",
+"Parliament",
+"Election Commission of India",
+"Finance Commission"
+],
+correct:2,
+image:
+"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which Fundamental Right deals with equality before law?",
+a:[
+"Article 14",
+"Article 19",
+"Article 21",
+"Article 32"
+],
+correct:0,
+image:
+"https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which is the highest court in India?",
+a:[
+"High Court",
+"District Court",
+"Supreme Court",
+"Constitutional Tribunal"
+],
+correct:2,
+image:
+"https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Who is the constitutional head of the Union of India?",
+a:[
+"Prime Minister",
+"President",
+"Chief Justice",
+"Speaker"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which amendment is associated with Panchayati Raj institutions?",
+a:[
+"42nd Amendment",
+"44th Amendment",
+"73rd Amendment",
+"86th Amendment"
+],
+correct:2,
+image:
+"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"What is the constitutional remedy associated with Article 32?",
+a:[
+"Right to Property",
+"Right to Constitutional Remedies",
+"Right to Education",
+"Right to Vote"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1200&q=80"
+},
+
+{
+q:"Which chamber represents the states of India?",
+a:[
+"Lok Sabha",
+"Rajya Sabha",
+"Gram Sabha",
+"Legislative Assembly"
+],
+correct:1,
+image:
+"https://images.unsplash.com/photo-1551817958-d9d86fb29431?auto=format&fit=crop&w=1200&q=80"
+}
+
+];
+
+
+let quizIndex=0;
+
+let score=0;
+
+
+function loadQuiz(){
+
+const q=
+questions[
+quizIndex%questions.length
+];
+
+document.getElementById(
+"quizQuestion"
+).textContent=q.q;
+
+document.getElementById(
+"quizImage"
+).src=q.image;
+
+const options=
+document.getElementById(
+"quizOptions"
+);
+
+options.innerHTML="";
+
+q.a.forEach((answer,index)=>{
+
+const button=
+document.createElement("button");
+
+button.className="quiz-option";
+
+button.textContent=answer;
+
+button.onclick=()=>{
+answerQuiz(index);
+};
+
+options.appendChild(button);
+
+});
+
+document.getElementById(
+"quizScore"
+).textContent=
+"Score: "+score;
+
+}
+
+
+function answerQuiz(index){
+
+const q=
+questions[
+quizIndex%questions.length
+];
+
+if(index===q.correct){
+
+score++;
+
+showToast("🎉 Correct!");
+
+}else{
+
+showToast(
+"Not quite! The answer was "+
+q.a[q.correct]
+);
+
+}
+
+quizIndex++;
+
+setTimeout(
+loadQuiz,
+700
+);
+
+}
+
+
+/* ================= RANDOM TOPIC ================= */
+
+const allTopics=
+Object.values(data).flat();
+
+function randomTopic(){
+
+const topic=
+allTopics[
+Math.floor(
+Math.random()*allTopics.length
+)
+];
+
+openTopic(topic);
+
+}
+
+
+/* ================= TEXT ================= */
+
+function makeParagraphs(text){
+
+const sentences=
+text.match(/[^.!?]+[.!?]+/g);
+
+if(!sentences)return[text];
+
+const paragraphs=[];
+
+let current="";
+
+sentences.forEach(sentence=>{
+
+current+=sentence;
+
+if(current.length>500){
+
+paragraphs.push(
+current.trim()
+);
+
+current="";
+
+}
+
+});
+
+if(current.trim()){
+
+paragraphs.push(
+current.trim()
+);
+
+}
+
+return paragraphs;
+
+}
+
+
+/* ================= SECURITY ================= */
+
+function escapeHTML(value){
+
+return String(value)
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+function escapeJS(value){
+
+return String(value)
+.replace(/\\/g,"\\\\")
+.replace(/'/g,"\\'")
+.replace(/"/g,'\\"')
+.replace(/\n/g," ");
+
+}
+
+
+/* ================= MODAL ================= */
+
+function closeModal(){
+
+modal.classList.remove("show");
+
+}
+
+
+modal.addEventListener(
+"click",
+e=>{
+
+if(e.target===modal){
+
+closeModal();
+
+}
+
+});
+
+
+document.addEventListener(
+"keydown",
+e=>{
+
+if(e.key==="Escape"){
+
+closeModal();
+
+}
+
+});
+
+
+/* ================= TOAST ================= */
+
+function showToast(message){
+
+const toast=
+document.getElementById("toast");
+
+toast.textContent=message;
+
+toast.classList.add("show");
+
+setTimeout(
+()=>toast.classList.remove("show"),
+2500
+);
+
+}
+
+
+/* ================= PARTICLES ================= */
+
+const particles=[
+"📜",
+"⚖️",
+"✦",
+"🏛️",
+"🗳️",
+"·"
+];
+
+
+function particle(){
+
+const p=
+document.createElement("div");
+
+p.className="particle";
+
+p.textContent=
+particles[
+Math.floor(
+Math.random()*particles.length
+)
+];
+
+p.style.left=
+Math.random()*100+"%";
+
+p.style.fontSize=
+(8+Math.random()*16)+"px";
+
+p.style.animationDuration=
+(8+Math.random()*12)+"s";
+
+document.body.appendChild(p);
+
+setTimeout(
+()=>p.remove(),
+20000
+);
+
+}
+
+
+setInterval(
+particle,
+850
+);
+
+
+/* ================= INIT ================= */
+
+renderFeatured();
+
+renderFavorites();
+
+loadQuiz();
+
+setTimeout(
+()=>{
+showToast("🏛️ Welcome to CIVITAS.");
+},
+1200
+);
+
+</script>
+
+</body>
+</html>
