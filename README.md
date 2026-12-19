@@ -43,7 +43,7 @@ KnowledgeVerse encourages users to go beyond the information presented on the pl
 
 - Visit Wikipedia to explore topics in greater depth.
 - Access other relevant search results.
-- Compare information across multiple sources.
+- Save important topics.
 - Independently verify facts and investigate subjects further.
 
 ### 🧭 5. Learn Through Exploration
@@ -67,8 +67,8 @@ We believe that knowledge becomes more meaningful when people actively engage wi
 
 ## 🛠️ Technologies Used
 
-- HTML5
-- CSS3
+- HTML
+- CSS
 - JavaScript
 
 The platform uses web technologies to deliver an interactive browser-based experience.
